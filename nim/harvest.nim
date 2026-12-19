@@ -43,7 +43,7 @@ const RealSources = [
   Source(name: "tpm", kind: kFile, device: "/dev/hwrng", note: "TPM RNG via kernel hwrng"),
   Source(name: "jitter", kind: kJitter,
          note: "CPU timing jitter: bits 1-8 of the TSC delta around a 64-step data-dependent walk of a 16 MiB buffer"),
-  Source(name: "hdd", kind: kDisk, device: "/run/media/tessa/JG-Backups",
+  Source(name: "hdd", kind: kDisk, device: "/run/media/USER/BACKUP-DISK",
          note: "spinning WD5000 seek time: bits 4-11 of the ns latency of 4 KiB O_DIRECT reads at random offsets in big files (read only)"),
   Source(name: "sys", kind: kSys,
          note: "stir only: per-line /proc/interrupts deltas, hwmon temperature and Wi-Fi level changes, every 100 ms"),

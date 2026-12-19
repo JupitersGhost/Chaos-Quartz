@@ -5,16 +5,119 @@
 Entropy harvester utilizing machine + environment with NIST 800-90B tests. Built with Nim,
 Rattle, Julia and Embassy on x86_64 and embedded hardware (ESP32-P4 RISC-V, ESP32 Xtensa).
 
-An entropy harvester for a home lab, with its health tests checked three ways and its output put
-through the standard randomness test batteries. Four languages, each with one job:
+## Why
 
-| Folder | Language | Job |
+Every key, nonce and session token starts as random bits, and most computers get them from a
+source you can't look inside. Chaos Quartz is a home lab built to answer a plain question
+honestly: **how much real randomness can one ordinary PC and a few cheap boards collect from
+the physical world, and how do you prove it?**
+
+So the goal isn't just "make random bytes". It is to:
+
+- **Collect** noise from physical processes: microphones, a webcam, analog inputs, CPU timing
+  jitter, a spinning hard disk, a TPM, GPU shader-clock races, ESP32 sensor boards, Wi-Fi radio
+  channel measurements.
+- **Measure** each source the way NIST SP 800-90B says to, and give it credit only for the
+  min-entropy it has earned in testing, with a margin.
+- **Watch** every source live with the standard health tests, so a broken or unplugged
+  source stops counting within seconds instead of quietly pouring predictable data in.
+- **Check the checker**: the health tests are re-implemented in a second language and formally
+  proved in a third, and all of them must agree on the same raw samples.
+- **Test the output** with every standard battery that's freely available, not only the
+  ones that are easy to pass.
+
+It is also a learning project and a showcase: one person's lab, written in four languages,
+each picked for the job it does best. The next step is to offer the pool as a small entropy
+service, protected with post-quantum cryptography (ML-KEM-1024, ML-DSA-87, SLH-DSA).
+
+## What it does
+
+```
+ physical sources ──▶ per-source sampler ──▶ online health tests (RCT, APT) ──▶ credit
+   (mic, cam, ADC,        (raw samples,          a failing source is benched     │
+    TPM, disk, jitter,     never leave           for 60 s and earns nothing      ▼
+    GPU, ESP32 boards)     the machine)                                  round-robin pool
+                                                                        (4096 samples/block)
+ stir-only sources ─────────────────────────────────────────────────────────┤
+   (sys, RDRAND, RDSEED, experimental lane: no credit, can only add)        ▼
+                                                    SHA3-512 conditioning, only when the
+                                                    block holds ≥ 1024 credited bits
+                                                                             │
+                                                                             ▼
+                                                    64-byte full-entropy output blocks
+                                                    (SP 800-90B 3.1.5.1.2: 2x oversampled)
+```
+
+1. **Sampling.** Each source has its own thread and keeps only the bits that testing showed
+   to be noisy (for example the low byte of a USB microphone, or bits 4-11 of a disk's seek
+   latency in nanoseconds).
+2. **Health tests.** Every sample goes through the SP 800-90B Repetition Count Test and
+   Adaptive Proportion Test, with cutoffs from the source's claimed min-entropy at a false
+   alarm rate of 2^-30. A source that fails sits out for 60 seconds.
+3. **Credit.** A sample is credited at the smaller of its assessed claim and the 99% lower
+   confidence bound of its last 8192 samples, and only while the source is warm and healthy.
+4. **Pool and conditioning.** Sources are interleaved into 4096-sample blocks. A block is
+   conditioned with SHA3-512 only once it carries at least 1024 credited bits, twice the 512
+   bits that come out, so each output block is full entropy by the 90B rule.
+5. **Output.** Conditioned bytes are served once each over a local Unix socket, at about
+   2.3 kB/s. Nothing raw is served, and no camera frame or audio ever leaves the machine.
+
+### Two lanes
+
+- **Credited (frozen baseline):** sources whose claims passed NIST's `ea_non_iid` and restart
+  tests. Their claims, conditioning and tests are frozen once assessed.
+- **Experimental lane:** new sources and ideas are stir-only. They mix into the pool but earn
+  zero credit, so they can't weaken it. They move over only after the full test suite passes.
+
+## Sources
+
+Claims are min-entropy in bits per sample, from NIST `ea_non_iid` (and restart tests where
+noted), rounded down.
+
+| Source | What it samples | Bits used | Claim | Lane |
+|---|---|---|---|---|
+| `mic-usb` | USB microphone, room noise | low byte | 3.67 | credited |
+| `mic-cam` | webcam microphone, left+right average | low byte | 3.50 | credited |
+| `alc892` | onboard audio input (Realtek ALC892) | low 4 bits | 3.55 | credited |
+| `rear` | onboard rear line-in, checked independent of `alc892` | low 4 bits | 3.49 | credited |
+| `cam` | webcam video, frame-to-frame luma change | 4 bits | 0.29 | credited (provisional, dim light) |
+| `tpm` | TPM hardware RNG | 8 bits | 6.63 | credited |
+| `jitter` | CPU timing jitter around a data-dependent DRAM/L3 walk | TSC delta bits 1-8 | 2.63 | credited |
+| `hdd` | spinning WD 500 GB disk: seek latency of random 4 KiB direct reads | ns bits 4-11 | 6.63 | credited |
+| `p4` | ChaosWatcher ESP32-P4 board (its own mic, camera, ADC, timing), conditioned on the board, sent over USB or the post-quantum Wi-Fi link | 8 bits | 2.0/byte fixed | credited, conservatively |
+| `sys` | `/proc/interrupts` deltas, temperatures, Wi-Fi level changes | | 0 | stir |
+| `rdrand`, `rdseed` | the CPU's own RNG instructions | 64-bit | 0 | stir (black box) |
+| `gpu-w5500` | GPU race: shader-clock cycles of workgroups contending on atomics, Radeon Pro W5500 | low byte | 0 (tests at about 7.0) | experimental |
+| `gpu-rx470` | the same race on an RX 470 (its clock counts in steps of 4, so bits 2-9) | bits 2-9 | 0 (tests at about 7.1) | experimental |
+| `csi` | Wi-Fi channel state information from an ESP32 sensor | low 2 bits of I values + timing | 0 | experimental |
+| `p4-usbtime` | arrival time jitter of the P4 board's USB records | ns bits 6-13 | 0 | experimental |
+| `p4-wifi` | P4 blocks over plain Wi-Fi before pairing | | 0 | stir; refused once paired |
+
+The board link (CWL1) is a hybrid post-quantum channel: X25519 + ML-KEM-1024 key exchange,
+ML-DSA-87 signatures and AES-256-GCM, using mlkem-native and mldsa-native in C on the board.
+Once a board is paired, plain-text Wi-Fi blocks are refused.
+
+## How it's checked
+
+| Layer | Language | What it shows |
 |---|---|---|
-| `nim/` | Nim | The harvester: sources (webcam, mic, ADC, ESP32 boards, GPU shader-clock races, Wi-Fi CSI), the SP 800-90B online health tests (RCT, APT), conditioning, the pool. |
-| `julia/` | Julia | Statistical validator: SP 800-90B min-entropy estimators, IID permutation tests, autocorrelation and spectra, plots. Checked against NIST's `ea_non_iid` on every sample file. |
-| `rattle/` | Rattle | A formally proved re-implementation of the RCT and APT health tests that replays the same raw samples and must agree with the Nim harvester on every count. |
-| `embassy/` | Rust + Embassy | Firmware for the ESP32 sensor boards (early: a template that builds). |
-| `tests/` | C, Python, shell | The output test suites (ent, FIPS 140-2, NIST STS, TestU01, PractRand, Dieharder) and an SP 800-90A HMAC_DRBG (SHA-512) checked against NIST's CAVP vectors. |
+| Live health tests | Nim | RCT and APT on every sample, in the harvester itself (`nim/daemon.nim`). |
+| Assessment | NIST C++ (`ea_non_iid`) | The reference min-entropy estimate for each source's sample files. |
+| Statistical validator | Julia | All ten SP 800-90B non-IID estimators re-implemented and compared with NIST's tool, estimator by estimator, on every sample file, plus IID permutation tests, autocorrelation, spectra and drift. On the latest run, 296 of 296 estimates agree over 37 files. |
+| Proved health tests | Rattle | RCT and APT written in Rattle, with the theorem checker proving they match a mathematical spec and can't overflow. Replayed on 36 raw dumps, it agrees with the Nim logic on every count. |
+| Output batteries | C, Python, shell | ent, FIPS 140-2, NIST SP 800-22 STS, TestU01 (Rabbit, Alphabit, SmallCrush, Crush, BigCrush), PractRand and Dieharder. |
+
+### Output test results so far
+
+On 64 MiB of conditioned output: ent, FIPS 140-2, TestU01 Rabbit and Alphabit, and PractRand
+pass. NIST STS flags 1 of its 188 tests at 95/100 against a 96 minimum, about what chance
+gives. The larger batteries need more data than the pool makes in a day, so a capture to
+1 GiB is running.
+
+The big batteries also run on an SP 800-90A HMAC_DRBG (SHA-512) seeded and reseeded from the
+pool, checked first against NIST's CAVP vectors (240/240). That tests the construction a
+service would actually serve, not the sources. TestU01 Crush: pass. BigCrush, Dieharder and
+PractRand to 1 TB are running.
 
 ## What is proved (Rattle)
 
@@ -31,22 +134,46 @@ raw dump; the latest result is in `rattle/replay.json`.
 
 To build it, link your Rattle checkout next to the module: `ln -s /path/to/rattle rattle/validator/rattle-src`.
 
-## Results
+## Hardware
 
-- `julia/results/summary.json` and `julia/results/plots/`: the Julia estimators against NIST's
-  tool, file by file.
-- `rattle/replay.json`: Rattle against the Nim health-test logic, dump by dump.
+- **Host:** Intel i5-9600K, 32 GB RAM, Fedora-based Linux. Onboard Realtek ALC892 audio, a TPM,
+  a WD 500 GB spinning disk, a USB microphone and a webcam.
+- **GPUs:** Radeon Pro W5500 and Radeon RX 470. They run the lab's local LLM (split across
+  both cards) and, when idle, the GPU race sources. The race backs off whenever anything else
+  uses the card.
+- **Boards:** a Waveshare ESP32-P4 ("ChaosWatcher", RISC-V) with its own sensors and
+  post-quantum link, and ESP32 boards for Wi-Fi CSI sensing (Xtensa, firmware moving to
+  Embassy/Rust).
+
+## Folders
+
+| Folder | Language | Job |
+|---|---|---|
+| `nim/` | Nim | The harvester: samplers, health tests, credit, pool, conditioning, socket. |
+| `julia/` | Julia | The statistical validator and its results (`julia/results/`). |
+| `rattle/` | Rattle | The proved health tests and the replay harness. |
+| `embassy/` | Rust + Embassy | ESP32 firmware (early: a template that builds). |
+| `tests/` | C, Python, shell | The output test suites, the capture tool and the HMAC_DRBG. |
 
 ## The control room
 
-A read-only page on the tailnet that shows the harvester live.
+A read-only page on the lab's private network that shows the harvester live.
 
 | | |
 |---|---|
 | ![Entropy tab](docs/images/entropy.png) | ![Movement tab](docs/images/movement.png) |
 | **Entropy**: the pool, conditioned output, credit by source, and every source's live health tests. Credited sources in green, stir-only (experimental) in violet. | **Movement**: Wi-Fi CSI presence sensing from two links, with live subcarrier waterfalls. |
 | ![Brain tab](docs/images/brain.png) | ![Validator per-file results](docs/images/validators-files.png) |
-| **Brain**: the local LLM split across a Radeon Pro W5500 and an RX 470. The W5500 also runs a GPU shader-clock race source (stir only); the RX 470's is in testing. | **Validators**: Julia against NIST `ea_non_iid`, file by file, with each source's min-entropy against its claim. |
+| **Brain**: the local LLM split across a Radeon Pro W5500 and an RX 470. | **Validators**: Julia against NIST `ea_non_iid`, file by file, with each source's min-entropy against its claim. |
+
+## Roadmap
+
+- Finish the two remaining Rattle theorems and show the Rattle check on the dashboard.
+- Complete the 1 GiB capture and run SmallCrush on the pool's own output. (Crush and BigCrush
+  need 128 GiB and 1 TiB, years of output at 2.3 kB/s, which is why they run on the DRBG.)
+- Move the ESP32 sensor firmware to Embassy (Rust), and add a third board.
+- Offer the pool as an entropy service over a post-quantum channel (ML-KEM-1024, ML-DSA-87,
+  SLH-DSA), with NIST ACVP vectors for FIPS 203, 204 and 205.
 
 ## License
 
@@ -58,6 +185,3 @@ Apache-2.0, see `LICENSE`.
   keeps an allowlist of files and removes machine paths, addresses and IDs. Paths in the code
   point at the author's layout under `~`; adjust them for yours.
 - No raw samples, keys or device credentials are in this repository.
-- The harvester's credited sources and claims are a frozen, assessed baseline. New sources and
-  methods start in an experimental lane (stir only, never credited) until the full test suite
-  passes.
