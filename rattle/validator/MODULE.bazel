@@ -1,0 +1,7 @@
+"""Chaos Quartz proven health-test replay, built against the local Rattle checkout."""
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "rattle-src",
+)

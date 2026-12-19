@@ -1,0 +1,50 @@
+// Chaos Quartz: SP 800-90B 4.4.1 Repetition Count Test, exactly as the Nim harvester runs it.
+//
+// DRAFT, not compiled yet. Modelled on docs/REFERENCE.md "A loop" (count_above: a `for &x in`
+// loop over a slice, `ensures` against a spec, invariant in proofs/Invariants.antt) and
+// docs/GUIDE.md "Contracts" (`#[total]`, `requires`, `ensures`, `result`).
+//
+// The cutoff is C = 1 + ceil(-log2(alpha) / H). It is computed outside (Julia, and the same
+// formula as tessa-harvest/score.nim:50) and passed in, so this file has no floating point.
+
+/// Feeds one block of samples to the test. The state (last sample, run length, failures)
+/// carries from block to block, so a stream can be checked in pieces.
+#[total]
+pub fn rct_block(samples: &[u8], cut: u32, last: u32, run: u32, fails: u64) -> (u32, u32, u64)
+    requires { 2 ≤ cut }
+    requires { run < cut }
+    requires { last ≤ specs.NONE }
+    requires { fails + length samples.now ≤ 18446744073709551615 }
+    ensures { result ≡ specs.rct_fold cut (last , run , fails) samples.now }
+{
+    let mut l = last;
+    let mut r = run;
+    let mut f = fails;
+    for &x in samples {
+        let v = x as u32;
+        if v == l {
+            if r + 1 >= cut {
+                f += 1;
+                r = 1;
+            } else {
+                r += 1;
+            }
+        } else {
+            l = v;
+            r = 1;
+        }
+    }
+    (l, r, f)
+}
+
+/// The block on its own, from a fresh start: it fails exactly when some `cut` neighbouring
+/// samples are equal. This is the property the online test exists for.
+#[total]
+pub fn rct_flags(samples: &[u8], cut: u32) -> bool
+    requires { 2 ≤ cut }
+    requires { length samples.now ≤ 18446744073709551615 }
+    // TODO(proof), not yet checked: ensures { (result ≡ true) ↔ specs.HasRun cut samples.now }
+{
+    let (_, _, f) = rct_block(samples, cut, 256, 0, 0);
+    f > 0
+}

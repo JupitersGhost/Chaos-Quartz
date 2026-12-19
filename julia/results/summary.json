@@ -1,0 +1,5438 @@
+{
+ "claims": {
+  "alc892": {
+   "claim_h": 3.55,
+   "claim_within": true,
+   "file": "dumps/alc892-20261216-052656.bin",
+   "julia_h": 3.553301901550616,
+   "role": "credit"
+  },
+  "cam": {
+   "claim_h": 0.29,
+   "claim_within": false,
+   "file": "dumps/cam-20261216-055940.bin",
+   "julia_h": 0.28959164655222397,
+   "role": "credit"
+  },
+  "jitter": {
+   "claim_h": 2.63,
+   "claim_within": true,
+   "file": "dumps/jitter-20261216-153531.bin",
+   "julia_h": 2.658787357730122,
+   "role": "credit"
+  },
+  "mic-cam": {
+   "claim_h": 3.5,
+   "claim_within": true,
+   "file": "dumps/mic-cam-20261216-060127.bin",
+   "julia_h": 3.5056812371440644,
+   "role": "credit"
+  },
+  "mic-usb": {
+   "claim_h": 3.67,
+   "claim_within": true,
+   "file": "dumps/mic-usb-20261216-052349.bin",
+   "julia_h": 3.671440730843541,
+   "role": "credit"
+  },
+  "rdrand": {
+   "claim_h": 7.06,
+   "claim_within": true,
+   "file": "dumps/rdrand-20261216-051236.bin",
+   "julia_h": 7.063003848956299,
+   "role": "stir"
+  },
+  "rdseed": {
+   "claim_h": 7.2,
+   "claim_within": true,
+   "file": "dumps/rdseed-20261216-051236.bin",
+   "julia_h": 7.201653883420182,
+   "role": "stir"
+  },
+  "tpm": {
+   "claim_h": 6.63,
+   "claim_within": true,
+   "file": "dumps/tpm-20261216-050943.bin",
+   "julia_h": 6.638399372084616,
+   "role": "credit"
+  }
+ },
+ "files": [
+  {
+   "autocorr_flagged_lags": [
+    8,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.012269848235137859,
+   "bits": 8,
+   "chisq_p": 0.1330913647306855,
+   "compare": {
+    "H": {
+     "diff": -4.591542412946126e-7,
+     "julia": 3.391172540845759,
+     "nist": 3.391173,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -4.3239428015873216e-7,
+     "julia": 0.42389656760571987,
+     "nist": 0.423897,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 3.282322094122492e-7,
+     "julia": 5.814189328232209,
+     "nist": 5.814189,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 4.4141583432910636e-7,
+     "julia": 0.5788234414158343,
+     "nist": 0.578823,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -4.3239428015873216e-7,
+     "julia": 0.42389656760571987,
+     "nist": 0.423897,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 4.697003301856739e-7,
+     "julia": 5.93247446970033,
+     "nist": 5.932474,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -2.2641513319765494e-7,
+     "julia": 0.6758847735848668,
+     "nist": 0.675885,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": -1.943922107727758e-7,
+     "julia": 5.967167805607789,
+     "nist": 5.967168,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": 8.091607717197746e-9,
+     "julia": 0.8076260080916077,
+     "nist": 0.807626,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": 4.162075732949688e-7,
+     "julia": 5.9870454162075735,
+     "nist": 5.987045,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": -2.1953890161352518e-7,
+     "julia": 0.6770837804610984,
+     "nist": 0.677084,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -1.646885030570644e-7,
+     "julia": 0.6225748353114969,
+     "nist": 0.622575,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": 2.681747970356696e-7,
+     "julia": 5.949303268174797,
+     "nist": 5.949303,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -3.445370789778579e-7,
+     "julia": 0.677081655462921,
+     "nist": 0.677082,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": -1.9156982666856948e-7,
+     "julia": 5.9529988084301735,
+     "nist": 5.952999,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": -1.332631972550402e-7,
+     "julia": 0.6771178667368027,
+     "nist": 0.677118,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": -3.2274487438144206e-7,
+     "julia": 5.942115677255126,
+     "nist": 5.942116,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -1.2387570080818477e-8,
+     "julia": 0.6772069876124299,
+     "nist": 0.677207,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": 3.282322094122492e-7,
+     "julia": 5.814189328232209,
+     "nist": 5.814189,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": 4.019592834136887e-7,
+     "julia": 0.6491274019592834,
+     "nist": 0.649127,
+     "verdict": "agree"
+    }
+   },
+   "file": "data/gpu-rx470-clock-noshift.bin",
+   "julia": {
+    "H": 3.391172540845759,
+    "H_bitstring": 0.42389656760571987,
+    "H_original": 5.814189328232209,
+    "collision_bits": 0.5788234414158343,
+    "compression_bits": 0.42389656760571987,
+    "lag": 5.93247446970033,
+    "lag_bits": 0.6758847735848668,
+    "lrs": 5.967167805607789,
+    "lrs_bits": 0.8076260080916077,
+    "lz78y": 5.9870454162075735,
+    "lz78y_bits": 0.6770837804610984,
+    "markov_bits": 0.6225748353114969,
+    "mcv": 5.949303268174797,
+    "mcv_bits": 0.677081655462921,
+    "multi_mcw": 5.9529988084301735,
+    "multi_mcw_bits": 0.6771178667368027,
+    "multi_mmc": 5.942115677255126,
+    "multi_mmc_bits": 0.6772069876124299,
+    "t_tuple": 5.814189328232209,
+    "t_tuple_bits": 0.6491274019592834
+   },
+   "k": 64,
+   "nist_from": "data/ea-gpu-rx470-clock-noshift.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": false,
+     "rank": 170,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 199,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 7,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 64,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 161,
+     "ties": 37
+    },
+    "runs about the median": {
+     "flag": false,
+     "rank": 51,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 1,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "gpu-rx470-clock-noshift",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 10.747017882689866,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    3,
+    5,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    29,
+    30,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.03611414027269035,
+   "bits": 8,
+   "chisq_p": 0.525815589321008,
+   "compare": {
+    "H": {
+     "diff": 4.358816854121983e-7,
+     "julia": 7.160817435881685,
+     "nist": 7.160817,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 1.7948521069399703e-7,
+     "julia": 0.8951021794852106,
+     "nist": 0.895102,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -3.2752553824622055e-7,
+     "julia": 7.314319672474462,
+     "nist": 7.31432,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": -3.320723260813452e-7,
+     "julia": 0.9404146679276739,
+     "nist": 0.940415,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": 1.7948521069399703e-7,
+     "julia": 0.8951021794852106,
+     "nist": 0.895102,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 1.2173152885708305e-7,
+     "julia": 7.598327121731529,
+     "nist": 7.598327,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": 1.6695861204674145e-7,
+     "julia": 0.9860321669586121,
+     "nist": 0.986032,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": -4.793762755639364e-7,
+     "julia": 7.9379895206237245,
+     "nist": 7.93799,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": 2.699284976648286e-7,
+     "julia": 0.9961592699284977,
+     "nist": 0.996159,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -3.570217455006741e-8,
+     "julia": 7.873350964297826,
+     "nist": 7.873351,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": 2.2524913401156255e-7,
+     "julia": 0.9983302252491341,
+     "nist": 0.99833,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -7.767579801587488e-9,
+     "julia": 0.9989479922324201,
+     "nist": 0.998948,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": 4.943943165969245e-7,
+     "julia": 7.878214494394316,
+     "nist": 7.878214,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": 4.269147838575904e-7,
+     "julia": 0.9982414269147839,
+     "nist": 0.998241,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": -4.901752319597108e-7,
+     "julia": 7.876393509824768,
+     "nist": 7.876394,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": -2.458816206196701e-8,
+     "julia": 0.9960569754118379,
+     "nist": 0.996057,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": -2.9668917100877934e-7,
+     "julia": 7.873717703310829,
+     "nist": 7.873718,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -2.7201725516512454e-7,
+     "julia": 0.9952337279827448,
+     "nist": 0.995234,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -3.2752553824622055e-7,
+     "julia": 7.314319672474462,
+     "nist": 7.31432,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": 2.443037778743218e-7,
+     "julia": 0.9335692443037779,
+     "nist": 0.933569,
+     "verdict": "agree"
+    }
+   },
+   "file": "data/gpu-rx470-clock.bin",
+   "julia": {
+    "H": 7.160817435881685,
+    "H_bitstring": 0.8951021794852106,
+    "H_original": 7.314319672474462,
+    "collision_bits": 0.9404146679276739,
+    "compression_bits": 0.8951021794852106,
+    "lag": 7.598327121731529,
+    "lag_bits": 0.9860321669586121,
+    "lrs": 7.9379895206237245,
+    "lrs_bits": 0.9961592699284977,
+    "lz78y": 7.873350964297826,
+    "lz78y_bits": 0.9983302252491341,
+    "markov_bits": 0.9989479922324201,
+    "mcv": 7.878214494394316,
+    "mcv_bits": 0.9982414269147839,
+    "multi_mcw": 7.876393509824768,
+    "multi_mcw_bits": 0.9960569754118379,
+    "multi_mmc": 7.873717703310829,
+    "multi_mmc_bits": 0.9952337279827448,
+    "t_tuple": 7.314319672474462,
+    "t_tuple_bits": 0.9335692443037779
+   },
+   "k": 256,
+   "nist_from": "data/ea-gpu-rx470-clock.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 105,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 5,
+     "ties": 117
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 5,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "gpu-rx470-clock",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 13.318564448064507,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.03260175551551608,
+   "bits": 8,
+   "chisq_p": 0.33946920293080773,
+   "compare": {
+    "H": {
+     "diff": -3.3539237342949946e-7,
+     "julia": 7.106262664607627,
+     "nist": 7.106263,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -1.6692404669615968e-7,
+     "julia": 0.8882828330759533,
+     "nist": 0.888283,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 1.2997640919110154e-7,
+     "julia": 7.718814129976409,
+     "nist": 7.718814,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": -1.0076993417484914e-7,
+     "julia": 0.9496598992300658,
+     "nist": 0.94966,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -1.6692404669615968e-7,
+     "julia": 0.8882828330759533,
+     "nist": 0.888283,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 3.254489531201443e-7,
+     "julia": 7.916815325448953,
+     "nist": 7.916815,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": 1.1578868563955069e-7,
+     "julia": 0.9983421157886856,
+     "nist": 0.998342,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 1.2997640919110154e-7,
+     "julia": 7.718814129976409,
+     "nist": 7.718814,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": -3.736651549290926e-7,
+     "julia": 0.9969316263348451,
+     "nist": 0.996932,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -4.3277568817501333e-7,
+     "julia": 7.860298567224312,
+     "nist": 7.860299,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": -1.4448242158238145e-7,
+     "julia": 0.9981288555175785,
+     "nist": 0.998129,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -2.705364086086348e-7,
+     "julia": 0.9991977294635914,
+     "nist": 0.999198,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": 3.0800088079985244e-7,
+     "julia": 7.895281308000881,
+     "nist": 7.895281,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -4.030267102272944e-7,
+     "julia": 0.9986135969732898,
+     "nist": 0.998614,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": -3.624579338890044e-7,
+     "julia": 7.940036637542066,
+     "nist": 7.940037,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 2.1789880200184797e-7,
+     "julia": 0.999099217898802,
+     "nist": 0.999099,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 2.0612833839805944e-7,
+     "julia": 7.860320206128338,
+     "nist": 7.86032,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": 4.2369933350716593e-7,
+     "julia": 0.9811634236993335,
+     "nist": 0.981163,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": 3.0800088079985244e-7,
+     "julia": 7.895281308000881,
+     "nist": 7.895281,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": 2.443037778743218e-7,
+     "julia": 0.9335692443037779,
+     "nist": 0.933569,
+     "verdict": "agree"
+    }
+   },
+   "file": "data/gpu-w5500-clock-igpubusy.bin",
+   "julia": {
+    "H": 7.106262664607627,
+    "H_bitstring": 0.8882828330759533,
+    "H_original": 7.718814129976409,
+    "collision_bits": 0.9496598992300658,
+    "compression_bits": 0.8882828330759533,
+    "lag": 7.916815325448953,
+    "lag_bits": 0.9983421157886856,
+    "lrs": 7.718814129976409,
+    "lrs_bits": 0.9969316263348451,
+    "lz78y": 7.860298567224312,
+    "lz78y_bits": 0.9981288555175785,
+    "markov_bits": 0.9991977294635914,
+    "mcv": 7.895281308000881,
+    "mcv_bits": 0.9986135969732898,
+    "multi_mcw": 7.940036637542066,
+    "multi_mcw_bits": 0.999099217898802,
+    "multi_mmc": 7.860320206128338,
+    "multi_mmc_bits": 0.9811634236993335,
+    "t_tuple": 7.895281308000881,
+    "t_tuple_bits": 0.9335692443037779
+   },
+   "k": 256,
+   "nist_from": "data/ea-gpu-w5500-clock-igpubusy.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 119,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 23,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 3,
+     "ties": 136
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 4,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "gpu-w5500-clock-igpubusy",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 12.645781848861105,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.01431800730280183,
+   "bits": 8,
+   "chisq_p": 0.510237340683146,
+   "compare": {
+    "H": {
+     "diff": -6.980395905742398e-8,
+     "julia": 7.194177930196041,
+     "nist": 7.194178,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 2.412745051527665e-7,
+     "julia": 0.8992722412745051,
+     "nist": 0.899272,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 9.466224692999958e-8,
+     "julia": 7.295390094662247,
+     "nist": 7.29539,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 2.796987857989208e-7,
+     "julia": 0.9482582796987858,
+     "nist": 0.948258,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": 2.412745051527665e-7,
+     "julia": 0.8992722412745051,
+     "nist": 0.899272,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 2.53759590229663e-7,
+     "julia": 7.8945792537595905,
+     "nist": 7.894579,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": 4.3787602277411963e-7,
+     "julia": 0.9951724378760227,
+     "nist": 0.995172,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 2.454216048164426e-7,
+     "julia": 7.934080245421605,
+     "nist": 7.93408,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": 2.6784657602973994e-8,
+     "julia": 0.9819150267846576,
+     "nist": 0.981915,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -4.44924415532455e-7,
+     "julia": 7.890010555075585,
+     "nist": 7.890011,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": 2.8993556810963383e-7,
+     "julia": 0.9980452899355681,
+     "nist": 0.998045,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": 2.37328285912497e-8,
+     "julia": 0.9989680237328286,
+     "nist": 0.998968,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": -3.595876041373458e-8,
+     "julia": 7.881333964041239,
+     "nist": 7.881334,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": 1.3714370972195411e-8,
+     "julia": 0.9976900137143709,
+     "nist": 0.99769,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": 8.565697307005848e-8,
+     "julia": 7.944382085656973,
+     "nist": 7.944382,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 1.889454623871245e-7,
+     "julia": 0.9982271889454624,
+     "nist": 0.998227,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 1.9399843154133123e-7,
+     "julia": 7.890032193998431,
+     "nist": 7.890032,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -3.038596717575004e-7,
+     "julia": 0.9940586961403283,
+     "nist": 0.994059,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": 9.466224692999958e-8,
+     "julia": 7.295390094662247,
+     "nist": 7.29539,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": 3.696816023301963e-7,
+     "julia": 0.9255763696816023,
+     "nist": 0.925576,
+     "verdict": "agree"
+    }
+   },
+   "file": "data/gpu-w5500-clock-load.bin",
+   "julia": {
+    "H": 7.194177930196041,
+    "H_bitstring": 0.8992722412745051,
+    "H_original": 7.295390094662247,
+    "collision_bits": 0.9482582796987858,
+    "compression_bits": 0.8992722412745051,
+    "lag": 7.8945792537595905,
+    "lag_bits": 0.9951724378760227,
+    "lrs": 7.934080245421605,
+    "lrs_bits": 0.9819150267846576,
+    "lz78y": 7.890010555075585,
+    "lz78y_bits": 0.9980452899355681,
+    "markov_bits": 0.9989680237328286,
+    "mcv": 7.881333964041239,
+    "mcv_bits": 0.9976900137143709,
+    "multi_mcw": 7.944382085656973,
+    "multi_mcw_bits": 0.9982271889454624,
+    "multi_mmc": 7.890032193998431,
+    "multi_mmc_bits": 0.9940586961403283,
+    "t_tuple": 7.295390094662247,
+    "t_tuple_bits": 0.9255763696816023
+   },
+   "k": 256,
+   "nist_from": "data/ea-gpu-w5500-clock-load.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 190,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 18,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 109,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 6,
+     "ties": 121
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 3,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "gpu-w5500-clock-load",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 14.4647863109572,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.4838140029243095,
+   "bits": 8,
+   "chisq_p": 1.1672929255254193e-20,
+   "compare": {
+    "H": {
+     "diff": -4.246974676380688e-7,
+     "julia": 0.9916725753025324,
+     "nist": 0.991673,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -1.5956006405026812e-8,
+     "julia": 0.4182789840439936,
+     "nist": 0.418279,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -4.246974676380688e-7,
+     "julia": 0.9916725753025324,
+     "nist": 0.991673,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 0.0,
+     "julia": 1.0,
+     "nist": 1.0,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": 0.0,
+     "julia": 1.0,
+     "nist": 1.0,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": -4.246974676380688e-7,
+     "julia": 0.9916725753025324,
+     "nist": 0.991673,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -1.5956006405026812e-8,
+     "julia": 0.4182789840439936,
+     "nist": 0.418279,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": -3.063296230010337e-7,
+     "julia": 4.241237693670377,
+     "nist": 4.241238,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": -4.456092428384295e-7,
+     "julia": 0.5973905543907572,
+     "nist": 0.597391,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -4.838162125375689e-7,
+     "julia": 0.9927745161837874,
+     "nist": 0.992775,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": -3.3665747789513034e-7,
+     "julia": 0.6870226633425222,
+     "nist": 0.687023,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": 1.4452485019855743e-7,
+     "julia": 0.9995421445248502,
+     "nist": 0.999542,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": -1.4220828958855236e-8,
+     "julia": 7.813238985779171,
+     "nist": 7.813239,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -3.3195605164682007e-7,
+     "julia": 0.9983026680439484,
+     "nist": 0.998303,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": -2.2422971390767543e-7,
+     "julia": 5.3062307757702865,
+     "nist": 5.306231,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 4.5603798082272107e-7,
+     "julia": 0.6870224560379808,
+     "nist": 0.687022,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 1.6108228861888563e-7,
+     "julia": 0.9927731610822886,
+     "nist": 0.992773,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": 4.083228470896927e-7,
+     "julia": 0.4183684083228471,
+     "nist": 0.418368,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": 1.0549747386789932e-7,
+     "julia": 4.4163061054974735,
+     "nist": 4.416306,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": 3.440944310595384e-7,
+     "julia": 0.550546344094431,
+     "nist": 0.550546,
+     "verdict": "agree"
+    }
+   },
+   "file": "data/gpu-w5500-clock-perwave32.bin",
+   "julia": {
+    "H": 0.9916725753025324,
+    "H_bitstring": 0.4182789840439936,
+    "H_original": 0.9916725753025324,
+    "collision_bits": 1.0,
+    "compression_bits": 1.0,
+    "lag": 0.9916725753025324,
+    "lag_bits": 0.4182789840439936,
+    "lrs": 4.241237693670377,
+    "lrs_bits": 0.5973905543907572,
+    "lz78y": 0.9927745161837874,
+    "lz78y_bits": 0.6870226633425222,
+    "markov_bits": 0.9995421445248502,
+    "mcv": 7.813238985779171,
+    "mcv_bits": 0.9983026680439484,
+    "multi_mcw": 5.3062307757702865,
+    "multi_mcw_bits": 0.6870224560379808,
+    "multi_mmc": 0.9927731610822886,
+    "multi_mmc_bits": 0.4183684083228471,
+    "t_tuple": 4.4163061054974735,
+    "t_tuple_bits": 0.550546344094431
+   },
+   "k": 256,
+   "nist_from": "data/ea-gpu-w5500-clock-perwave32.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 41,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 175,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 5,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "gpu-w5500-clock-perwave32",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 16.631409893880996,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.031078851449299415,
+   "bits": 8,
+   "chisq_p": 0.12517277944438882,
+   "compare": {
+    "H": {
+     "diff": -1.9070627033102028e-7,
+     "julia": 7.05459580929373,
+     "nist": 7.054596,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 4.7616171616748915e-7,
+     "julia": 0.8818244761617162,
+     "nist": 0.881824,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -1.2741591604026326e-7,
+     "julia": 7.333765872584084,
+     "nist": 7.333766,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 1.785604631932003e-7,
+     "julia": 0.9387471785604632,
+     "nist": 0.938747,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": 4.7616171616748915e-7,
+     "julia": 0.8818244761617162,
+     "nist": 0.881824,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": -6.246158079648012e-8,
+     "julia": 7.956855937538419,
+     "nist": 7.956856,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -4.900911098060234e-7,
+     "julia": 0.9989745099088901,
+     "nist": 0.998975,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 1.2997640919110154e-7,
+     "julia": 7.718814129976409,
+     "nist": 7.718814,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": 4.937502806612315e-8,
+     "julia": 0.992629049375028,
+     "nist": 0.992629,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -4.3998826448898853e-7,
+     "julia": 7.826175560011736,
+     "nist": 7.826176,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": -9.557501257084766e-8,
+     "julia": 0.9991969044249874,
+     "nist": 0.999197,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -4.742752272024475e-7,
+     "julia": 0.9994875257247728,
+     "nist": 0.999488,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": -2.2191021464834648e-7,
+     "julia": 7.869240778089785,
+     "nist": 7.869241,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -1.0211353684841384e-7,
+     "julia": 0.9982878978864631,
+     "nist": 0.998288,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": 2.1457125942703215e-7,
+     "julia": 7.962999214571259,
+     "nist": 7.962999,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": -3.0011338303381763e-7,
+     "julia": 0.998861699886617,
+     "nist": 0.998862,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 3.8979780470072e-7,
+     "julia": 7.825863389797805,
+     "nist": 7.825863,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -9.132015776902591e-8,
+     "julia": 0.9816829086798422,
+     "nist": 0.981683,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -1.2741591604026326e-7,
+     "julia": 7.333765872584084,
+     "nist": 7.333766,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": 3.2683430517543854e-8,
+     "julia": 0.9274970326834305,
+     "nist": 0.927497,
+     "verdict": "agree"
+    }
+   },
+   "file": "data/gpu-w5500-clock-warm.bin",
+   "julia": {
+    "H": 7.05459580929373,
+    "H_bitstring": 0.8818244761617162,
+    "H_original": 7.333765872584084,
+    "collision_bits": 0.9387471785604632,
+    "compression_bits": 0.8818244761617162,
+    "lag": 7.956855937538419,
+    "lag_bits": 0.9989745099088901,
+    "lrs": 7.718814129976409,
+    "lrs_bits": 0.992629049375028,
+    "lz78y": 7.826175560011736,
+    "lz78y_bits": 0.9991969044249874,
+    "markov_bits": 0.9994875257247728,
+    "mcv": 7.869240778089785,
+    "mcv_bits": 0.9982878978864631,
+    "multi_mcw": 7.962999214571259,
+    "multi_mcw_bits": 0.998861699886617,
+    "multi_mmc": 7.825863389797805,
+    "multi_mmc_bits": 0.9816829086798422,
+    "t_tuple": 7.333765872584084,
+    "t_tuple_bits": 0.9274970326834305
+   },
+   "k": 256,
+   "nist_from": "data/ea-gpu-w5500-clock-warm.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 193,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 131,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 7,
+     "ties": 126
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 4,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "gpu-w5500-clock-warm",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 12.254648638088838,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.03276187787734537,
+   "bits": 8,
+   "chisq_p": 0.823129045929927,
+   "compare": {
+    "H": {
+     "diff": 3.986403047662179e-7,
+     "julia": 7.024439398640305,
+     "nist": 7.024439,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -7.5169961921695e-8,
+     "julia": 0.8780549248300381,
+     "nist": 0.878055,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -1.2741591604026326e-7,
+     "julia": 7.333765872584084,
+     "nist": 7.333766,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 7.419357972437979e-8,
+     "julia": 0.9344280741935798,
+     "nist": 0.934428,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -7.5169961921695e-8,
+     "julia": 0.8780549248300381,
+     "nist": 0.878055,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 9.4407490713877e-8,
+     "julia": 7.941573094407491,
+     "nist": 7.941573,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -3.7184612156071495e-7,
+     "julia": 0.9990736281538785,
+     "nist": 0.999074,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 1.2997640919110154e-7,
+     "julia": 7.718814129976409,
+     "nist": 7.718814,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": -1.6638391930889895e-7,
+     "julia": 0.9980288336160807,
+     "nist": 0.998029,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": 8.26050499114217e-8,
+     "julia": 7.82317408260505,
+     "nist": 7.823174,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": 5.188742990824835e-8,
+     "julia": 0.9986530518874299,
+     "nist": 0.998653,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": 2.21342713380146e-7,
+     "julia": 0.9994542213427133,
+     "nist": 0.999454,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": 2.032286596787003e-7,
+     "julia": 7.87752220322866,
+     "nist": 7.877522,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -3.1682526135945466e-7,
+     "julia": 0.9981376831747386,
+     "nist": 0.998138,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": -1.9602846723643097e-7,
+     "julia": 7.944744803971533,
+     "nist": 7.944745,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": -4.7307930151063715e-7,
+     "julia": 0.9993025269206985,
+     "nist": 0.999303,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 1.7166433075033183e-7,
+     "julia": 7.823862171664331,
+     "nist": 7.823862,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -4.712117422922546e-7,
+     "julia": 0.9812645287882578,
+     "nist": 0.981265,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -1.2741591604026326e-7,
+     "julia": 7.333765872584084,
+     "nist": 7.333766,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": -3.008269096049787e-7,
+     "julia": 0.9314906991730904,
+     "nist": 0.931491,
+     "verdict": "agree"
+    }
+   },
+   "file": "data/gpu-w5500-clock.bin",
+   "julia": {
+    "H": 7.024439398640305,
+    "H_bitstring": 0.8780549248300381,
+    "H_original": 7.333765872584084,
+    "collision_bits": 0.9344280741935798,
+    "compression_bits": 0.8780549248300381,
+    "lag": 7.941573094407491,
+    "lag_bits": 0.9990736281538785,
+    "lrs": 7.718814129976409,
+    "lrs_bits": 0.9980288336160807,
+    "lz78y": 7.82317408260505,
+    "lz78y_bits": 0.9986530518874299,
+    "markov_bits": 0.9994542213427133,
+    "mcv": 7.87752220322866,
+    "mcv_bits": 0.9981376831747386,
+    "multi_mcw": 7.944744803971533,
+    "multi_mcw_bits": 0.9993025269206985,
+    "multi_mmc": 7.823862171664331,
+    "multi_mmc_bits": 0.9812645287882578,
+    "t_tuple": 7.333765872584084,
+    "t_tuple_bits": 0.9314906991730904
+   },
+   "k": 256,
+   "nist_from": "data/ea-gpu-w5500-clock.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 72,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 4,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 141,
+     "ties": 53
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 4,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "gpu-w5500-clock",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 12.51199803447146,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.5965060996336996,
+   "bits": 8,
+   "chisq_p": 1.0,
+   "compare": {
+    "H": {
+     "diff": 2.4410859803364836e-7,
+     "julia": 0.00010824410859803364,
+     "nist": 0.000108,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -4.926653941637027e-7,
+     "julia": 1.5507334605836297e-5,
+     "nist": 1.6e-5,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 2.4410859803364836e-7,
+     "julia": 0.00010824410859803364,
+     "nist": 0.000108,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 4.63616748103135e-7,
+     "julia": 0.5844454636167481,
+     "nist": 0.584445,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -3.103017288674792e-7,
+     "julia": 0.45347868969827115,
+     "nist": 0.453479,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 3.3102113999872174e-7,
+     "julia": 0.37606833102114,
+     "nist": 0.376068,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -3.054103504540606e-7,
+     "julia": 0.5850076945896495,
+     "nist": 0.585008,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 2.4410859803364836e-7,
+     "julia": 0.00010824410859803364,
+     "nist": 0.000108,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": -4.926653941637027e-7,
+     "julia": 1.5507334605836297e-5,
+     "nist": 1.6e-5,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": 2.3253408176771018e-7,
+     "julia": 0.8770232325340818,
+     "nist": 0.877023,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": -3.170654937489914e-7,
+     "julia": 0.6770566829345063,
+     "nist": 0.677057,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -4.1028497621553583e-7,
+     "julia": 0.6219305897150238,
+     "nist": 0.621931,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": -4.5639752244142073e-7,
+     "julia": 5.9708015436024775,
+     "nist": 5.970802,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -4.41966133690741e-7,
+     "julia": 0.6770545580338663,
+     "nist": 0.677055,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": 0.0,
+     "julia": 6.0,
+     "nist": 6.0,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 3.090896266710885e-7,
+     "julia": 0.6770873090896267,
+     "nist": 0.677087,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 4.934345134901402e-7,
+     "julia": 0.01545049343451349,
+     "nist": 0.01545,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": 3.0309629148184136e-7,
+     "julia": 0.07616530309629148,
+     "nist": 0.076165,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": 1.7472938811737048e-7,
+     "julia": 0.00013117472938811738,
+     "nist": 0.000131,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": -4.94236039738098e-7,
+     "julia": 2.05057639602619e-5,
+     "nist": 2.1e-5,
+     "verdict": "agree"
+    }
+   },
+   "file": "data/gpu-w5500-ticket.bin",
+   "julia": {
+    "H": 0.00010824410859803364,
+    "H_bitstring": 1.5507334605836297e-5,
+    "H_original": 0.00010824410859803364,
+    "collision_bits": 0.5844454636167481,
+    "compression_bits": 0.45347868969827115,
+    "lag": 0.37606833102114,
+    "lag_bits": 0.5850076945896495,
+    "lrs": 0.00010824410859803364,
+    "lrs_bits": 1.5507334605836297e-5,
+    "lz78y": 0.8770232325340818,
+    "lz78y_bits": 0.6770566829345063,
+    "markov_bits": 0.6219305897150238,
+    "mcv": 5.9708015436024775,
+    "mcv_bits": 0.6770545580338663,
+    "multi_mcw": 6.0,
+    "multi_mcw_bits": 0.6770873090896267,
+    "multi_mmc": 0.01545049343451349,
+    "multi_mmc_bits": 0.07616530309629148,
+    "t_tuple": 0.00013117472938811738,
+    "t_tuple_bits": 2.05057639602619e-5
+   },
+   "k": 64,
+   "nist_from": "data/ea-gpu-w5500-ticket.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 195,
+     "ties": 5
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 6,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "gpu-w5500-ticket",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 3898.6087749038134,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.7580911845677594,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {
+    "H": {
+     "diff": -3.1052963933575484e-7,
+     "julia": 2.4330726894703605,
+     "nist": 2.433073,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 8.618379504499174e-8,
+     "julia": 0.30413408618379506,
+     "nist": 0.304134,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -3.271276751704022e-7,
+     "julia": 2.631424672872325,
+     "nist": 2.631425,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 0.0,
+     "julia": 1.0,
+     "nist": 1.0,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": 8.618379504499174e-8,
+     "julia": 0.30413408618379506,
+     "nist": 0.304134,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": -3.014391749545098e-7,
+     "julia": 2.938417698560825,
+     "nist": 2.938418,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -3.1453799370639857e-7,
+     "julia": 0.4537446854620063,
+     "nist": 0.453745,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 1.4514365620499348e-7,
+     "julia": 2.9948291451436564,
+     "nist": 2.994829,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": -4.322294392955506e-7,
+     "julia": 0.4043855677705607,
+     "nist": 0.404386,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": 3.5349462734757253e-7,
+     "julia": 3.3818663534946274,
+     "nist": 3.381866,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": 2.454929737272238e-7,
+     "julia": 0.8547402454929738,
+     "nist": 0.85474,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -4.6687524302146954e-7,
+     "julia": 0.9059085331247569,
+     "nist": 0.905909,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": -1.616223590517052e-7,
+     "julia": 3.816757838377641,
+     "nist": 3.816758,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": 4.3994799947544294e-7,
+     "julia": 0.8547374399479994,
+     "nist": 0.854737,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": 3.966451966874729e-7,
+     "julia": 3.7798613966451966,
+     "nist": 3.779861,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 3.041294838190822e-8,
+     "julia": 0.8550000304129484,
+     "nist": 0.855,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": -3.271276751704022e-7,
+     "julia": 2.631424672872325,
+     "nist": 2.631425,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": 4.853156058692853e-7,
+     "julia": 0.35272048531560585,
+     "nist": 0.35272,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -3.413520150985505e-7,
+     "julia": 2.768468658647985,
+     "nist": 2.768469,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": -2.4591052799616264e-7,
+     "julia": 0.37760675408947203,
+     "nist": 0.377607,
+     "verdict": "agree"
+    }
+   },
+   "file": "data/p4-adc-d7.bin",
+   "julia": {
+    "H": 2.4330726894703605,
+    "H_bitstring": 0.30413408618379506,
+    "H_original": 2.631424672872325,
+    "collision_bits": 1.0,
+    "compression_bits": 0.30413408618379506,
+    "lag": 2.938417698560825,
+    "lag_bits": 0.4537446854620063,
+    "lrs": 2.9948291451436564,
+    "lrs_bits": 0.4043855677705607,
+    "lz78y": 3.3818663534946274,
+    "lz78y_bits": 0.8547402454929738,
+    "markov_bits": 0.9059085331247569,
+    "mcv": 3.816757838377641,
+    "mcv_bits": 0.8547374399479994,
+    "multi_mcw": 3.7798613966451966,
+    "multi_mcw_bits": 0.8550000304129484,
+    "multi_mmc": 2.631424672872325,
+    "multi_mmc_bits": 0.35272048531560585,
+    "t_tuple": 2.768468658647985,
+    "t_tuple_bits": 0.37760675408947203
+   },
+   "k": 256,
+   "nist_from": "data/ea-p4-adc-d7.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 21,
+     "ties": 1
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 197,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 192,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 4,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "p4-adc-d7",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 408.42032904937173,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.0023997259331352988,
+   "bits": 8,
+   "chisq_p": 1.3990373387247282e-6,
+   "compare": {
+    "H": {
+     "diff": -9.845208204239952e-8,
+     "julia": 7.283736901547918,
+     "nist": 7.283737,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 1.126934897621723e-7,
+     "julia": 0.9104671126934898,
+     "nist": 0.910467,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -1.2741591604026326e-7,
+     "julia": 7.333765872584084,
+     "nist": 7.333766,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": -4.3069432964504273e-7,
+     "julia": 0.9344975693056704,
+     "nist": 0.934498,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": 1.126934897621723e-7,
+     "julia": 0.9104671126934898,
+     "nist": 0.910467,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": -1.780649494520503e-8,
+     "julia": 7.951378982193505,
+     "nist": 7.951379,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": 4.3802360938371976e-7,
+     "julia": 0.9912294380236094,
+     "nist": 0.991229,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": -3.4091041545281087e-7,
+     "julia": 7.928187659089584,
+     "nist": 7.928188,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": -4.524567119856826e-7,
+     "julia": 0.987506547543288,
+     "nist": 0.987507,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -4.716274606408888e-7,
+     "julia": 7.93217052837254,
+     "nist": 7.932171,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": -8.186253930286824e-8,
+     "julia": 0.9933349181374607,
+     "nist": 0.993335,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -3.585516877846473e-7,
+     "julia": 0.9939206414483123,
+     "nist": 0.993921,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": 3.1013054346828994e-8,
+     "julia": 7.842653031013055,
+     "nist": 7.842653,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": 4.6344245119289695e-7,
+     "julia": 0.9932514634424512,
+     "nist": 0.993251,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": 3.2295797591785913e-7,
+     "julia": 7.960796322957976,
+     "nist": 7.960796,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": -3.470940208583073e-7,
+     "julia": 0.9976606529059792,
+     "nist": 0.997661,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 1.6732175645017833e-7,
+     "julia": 7.932192167321756,
+     "nist": 7.932192,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": 1.439808096082018e-7,
+     "julia": 0.9934101439808096,
+     "nist": 0.99341,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -1.2741591604026326e-7,
+     "julia": 7.333765872584084,
+     "nist": 7.333766,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": -3.008269096049787e-7,
+     "julia": 0.9314906991730904,
+     "nist": 0.931491,
+     "verdict": "agree"
+    }
+   },
+   "file": "data/p4-camera-d8.bin",
+   "julia": {
+    "H": 7.283736901547918,
+    "H_bitstring": 0.9104671126934898,
+    "H_original": 7.333765872584084,
+    "collision_bits": 0.9344975693056704,
+    "compression_bits": 0.9104671126934898,
+    "lag": 7.951378982193505,
+    "lag_bits": 0.9912294380236094,
+    "lrs": 7.928187659089584,
+    "lrs_bits": 0.987506547543288,
+    "lz78y": 7.93217052837254,
+    "lz78y_bits": 0.9933349181374607,
+    "markov_bits": 0.9939206414483123,
+    "mcv": 7.842653031013055,
+    "mcv_bits": 0.9932514634424512,
+    "multi_mcw": 7.960796322957976,
+    "multi_mcw_bits": 0.9976606529059792,
+    "multi_mmc": 7.932192167321756,
+    "multi_mmc_bits": 0.9934101439808096,
+    "t_tuple": 7.333765872584084,
+    "t_tuple_bits": 0.9314906991730904
+   },
+   "k": 256,
+   "nist_from": "data/ea-p4-camera-d8.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": false,
+     "rank": 118,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 30,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 121,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 121,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 10,
+     "ties": 1
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 199,
+     "ties": 1
+    },
+    "runs about the median": {
+     "flag": false,
+     "rank": 53,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 0,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "p4-camera-d8",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 29.53061525269044,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [],
+   "autocorr_limit": 0.00894427190999916,
+   "autocorr_max": 0.005643321704763066,
+   "bits": 8,
+   "chisq_p": 0.15820054453169882,
+   "compare": {
+    "H": {
+     "diff": 2.848375819652915e-7,
+     "julia": 7.437788284837582,
+     "nist": 7.437788,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -4.6439530221320524e-7,
+     "julia": 0.9297235356046978,
+     "nist": 0.929724,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 2.8083506187215335e-8,
+     "julia": 7.722642028083506,
+     "nist": 7.722642,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": -4.6439530221320524e-7,
+     "julia": 0.9297235356046978,
+     "nist": 0.929724,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": 0.0,
+     "julia": 1.0,
+     "nist": 1.0,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 2.59027049587246e-7,
+     "julia": 7.772797259027049,
+     "nist": 7.772797,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -3.515969073664138e-7,
+     "julia": 0.9981426484030926,
+     "nist": 0.998143,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": -9.525323463321911e-8,
+     "julia": 7.8484659047467655,
+     "nist": 7.848466,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": -1.0852275522665877e-8,
+     "julia": 0.9837249891477244,
+     "nist": 0.983725,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -1.3908474727486464e-7,
+     "julia": 7.901972860915253,
+     "nist": 7.901973,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": 3.471014276001938e-7,
+     "julia": 0.9966143471014276,
+     "nist": 0.996614,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": 4.887102230677343e-7,
+     "julia": 0.999478488710223,
+     "nist": 0.999478,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": 2.8083506187215335e-8,
+     "julia": 7.722642028083506,
+     "nist": 7.722642,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -4.0944666701570043e-7,
+     "julia": 0.996800590553333,
+     "nist": 0.996801,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": 4.935728412647222e-7,
+     "julia": 7.824361493572841,
+     "nist": 7.824361,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": -1.3903048479146918e-7,
+     "julia": 0.9991858609695152,
+     "nist": 0.999186,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 4.3207597588690305e-7,
+     "julia": 7.905696432075976,
+     "nist": 7.905696,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": 1.1094287899471311e-7,
+     "julia": 0.997137110942879,
+     "nist": 0.997137,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": 2.8083506187215335e-8,
+     "julia": 7.722642028083506,
+     "nist": 7.722642,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": 3.03855207772763e-7,
+     "julia": 0.9400603038552078,
+     "nist": 0.94006,
+     "verdict": "agree"
+    }
+   },
+   "file": "data/p4-mic-d1.bin",
+   "julia": {
+    "H": 7.437788284837582,
+    "H_bitstring": 0.9297235356046978,
+    "H_original": 7.722642028083506,
+    "collision_bits": 0.9297235356046978,
+    "compression_bits": 1.0,
+    "lag": 7.772797259027049,
+    "lag_bits": 0.9981426484030926,
+    "lrs": 7.8484659047467655,
+    "lrs_bits": 0.9837249891477244,
+    "lz78y": 7.901972860915253,
+    "lz78y_bits": 0.9966143471014276,
+    "markov_bits": 0.999478488710223,
+    "mcv": 7.722642028083506,
+    "mcv_bits": 0.996800590553333,
+    "multi_mcw": 7.824361493572841,
+    "multi_mcw_bits": 0.9991858609695152,
+    "multi_mmc": 7.905696432075976,
+    "multi_mmc_bits": 0.997137110942879,
+    "t_tuple": 7.722642028083506,
+    "t_tuple_bits": 0.9400603038552078
+   },
+   "k": 256,
+   "nist_from": "data/ea-p4mic.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": false,
+     "rank": 117,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 10,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 61,
+     "ties": 1
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 1,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 90,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 123,
+     "ties": 64
+    },
+    "runs about the median": {
+     "flag": false,
+     "rank": 111,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 0,
+   "samples": 200000,
+   "seconds": 0.0,
+   "source": "p4-mic-d1",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 10.959430994027437,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.001565719682888679,
+   "bits": 8,
+   "chisq_p": 0.5154441164415378,
+   "compare": {
+    "H": {
+     "diff": -4.963472211017006e-7,
+     "julia": 7.107478503652779,
+     "nist": 7.107479,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -1.8704340265518482e-7,
+     "julia": 0.8884348129565973,
+     "nist": 0.888435,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -2.6687877419107053e-7,
+     "julia": 7.353757733121226,
+     "nist": 7.353758,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": -2.4960665867546084e-7,
+     "julia": 0.9347437503933413,
+     "nist": 0.934744,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -1.8704340265518482e-7,
+     "julia": 0.8884348129565973,
+     "nist": 0.888435,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 6.499373483848103e-8,
+     "julia": 7.9307560649937345,
+     "nist": 7.930756,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -3.483778041601937e-7,
+     "julia": 0.9989586516221959,
+     "nist": 0.998959,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 1.2292296958094084e-7,
+     "julia": 7.90282012292297,
+     "nist": 7.90282,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": -2.0248680354661985e-7,
+     "julia": 0.9893097975131965,
+     "nist": 0.98931,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -3.914505946056579e-7,
+     "julia": 7.905101608549406,
+     "nist": 7.905102,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": -2.6790340634796905e-7,
+     "julia": 0.9989597320965936,
+     "nist": 0.99896,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -1.4717164142918904e-7,
+     "julia": 0.9993318528283586,
+     "nist": 0.999332,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": 1.4839619311146635e-8,
+     "julia": 7.8896860148396195,
+     "nist": 7.889686,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -1.2368114854499623e-7,
+     "julia": 0.9986128763188514,
+     "nist": 0.998613,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": 2.1457125942703215e-7,
+     "julia": 7.962999214571259,
+     "nist": 7.962999,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 2.403680775531214e-7,
+     "julia": 0.9991792403680776,
+     "nist": 0.999179,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 4.754825448927136e-7,
+     "julia": 7.904770475482545,
+     "nist": 7.90477,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -3.819421001693968e-9,
+     "julia": 0.998738996180579,
+     "nist": 0.998739,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -2.6687877419107053e-7,
+     "julia": 7.353757733121226,
+     "nist": 7.353758,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": -3.008269096049787e-7,
+     "julia": 0.9314906991730904,
+     "nist": 0.931491,
+     "verdict": "agree"
+    }
+   },
+   "file": "data/p4-mic-d6.bin",
+   "julia": {
+    "H": 7.107478503652779,
+    "H_bitstring": 0.8884348129565973,
+    "H_original": 7.353757733121226,
+    "collision_bits": 0.9347437503933413,
+    "compression_bits": 0.8884348129565973,
+    "lag": 7.9307560649937345,
+    "lag_bits": 0.9989586516221959,
+    "lrs": 7.90282012292297,
+    "lrs_bits": 0.9893097975131965,
+    "lz78y": 7.905101608549406,
+    "lz78y_bits": 0.9989597320965936,
+    "markov_bits": 0.9993318528283586,
+    "mcv": 7.8896860148396195,
+    "mcv_bits": 0.9986128763188514,
+    "multi_mcw": 7.962999214571259,
+    "multi_mcw_bits": 0.9991792403680776,
+    "multi_mmc": 7.904770475482545,
+    "multi_mmc_bits": 0.998738996180579,
+    "t_tuple": 7.353757733121226,
+    "t_tuple_bits": 0.9314906991730904
+   },
+   "k": 256,
+   "nist_from": "data/ea-p4-mic-d6.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": false,
+     "rank": 162,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 164,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 62,
+     "ties": 1
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 42,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 129,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 4,
+     "ties": 122
+    },
+    "runs about the median": {
+     "flag": false,
+     "rank": 33,
+     "ties": 1
+    }
+   },
+   "permutation_flags": 0,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "p4-mic-d6",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 11.657226061344037,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [],
+   "autocorr_limit": 0.0282842712474619,
+   "autocorr_max": 0.017909432921574035,
+   "bits": 8,
+   "chisq_p": 0.27054398805602553,
+   "compare": {
+    "H": {
+     "diff": -5.908796119058479e-8,
+     "julia": 6.227782940912038,
+     "nist": 6.227783,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -1.3238599516629534e-7,
+     "julia": 0.7784728676140048,
+     "nist": 0.778473,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 4.651288225687722e-7,
+     "julia": 6.969357465128822,
+     "nist": 6.969357,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 4.647747845476502e-7,
+     "julia": 0.8836184647747846,
+     "nist": 0.883618,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -1.3238599516629534e-7,
+     "julia": 0.7784728676140048,
+     "nist": 0.778473,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 1.9869762102331379e-7,
+     "julia": 7.617341198697621,
+     "nist": 7.617341,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -3.727485660132146e-7,
+     "julia": 0.992756627251434,
+     "nist": 0.992757,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 4.2432351321508577e-7,
+     "julia": 7.614145424323513,
+     "nist": 7.614145,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": -9.185691418611697e-8,
+     "julia": 0.8962039081430858,
+     "nist": 0.896204,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": 9.748143359189498e-8,
+     "julia": 7.5684280974814335,
+     "nist": 7.568428,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": 2.735565282074859e-7,
+     "julia": 0.9935102735565282,
+     "nist": 0.99351,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": 3.335380098778984e-7,
+     "julia": 0.9989323335380099,
+     "nist": 0.998932,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": 2.6324923751985807e-7,
+     "julia": 7.288289263249237,
+     "nist": 7.288289,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": 3.9352452996244125e-7,
+     "julia": 0.98900239352453,
+     "nist": 0.989002,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": 4.651288225687722e-7,
+     "julia": 6.969357465128822,
+     "nist": 6.969357,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": -3.0356206459636326e-7,
+     "julia": 0.9946236964379354,
+     "nist": 0.994624,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 9.022393054891609e-8,
+     "julia": 7.617269090223931,
+     "nist": 7.617269,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -4.920374683248241e-7,
+     "julia": 0.9883045079625317,
+     "nist": 0.988305,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": 2.6324923751985807e-7,
+     "julia": 7.288289263249237,
+     "nist": 7.288289,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": 3.377996222742041e-7,
+     "julia": 0.9173413377996222,
+     "nist": 0.917341,
+     "verdict": "agree"
+    }
+   },
+   "file": "data/p4-timing-d2.bin",
+   "julia": {
+    "H": 6.227782940912038,
+    "H_bitstring": 0.7784728676140048,
+    "H_original": 6.969357465128822,
+    "collision_bits": 0.8836184647747846,
+    "compression_bits": 0.7784728676140048,
+    "lag": 7.617341198697621,
+    "lag_bits": 0.992756627251434,
+    "lrs": 7.614145424323513,
+    "lrs_bits": 0.8962039081430858,
+    "lz78y": 7.5684280974814335,
+    "lz78y_bits": 0.9935102735565282,
+    "markov_bits": 0.9989323335380099,
+    "mcv": 7.288289263249237,
+    "mcv_bits": 0.98900239352453,
+    "multi_mcw": 6.969357465128822,
+    "multi_mcw_bits": 0.9946236964379354,
+    "multi_mmc": 7.617269090223931,
+    "multi_mmc_bits": 0.9883045079625317,
+    "t_tuple": 7.288289263249237,
+    "t_tuple_bits": 0.9173413377996222
+   },
+   "k": 256,
+   "nist_from": "data/ea-p4-timing-d2.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": false,
+     "rank": 153,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 99,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 135,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 1,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 26,
+     "ties": 4
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 1,
+     "ties": 90
+    },
+    "runs about the median": {
+     "flag": false,
+     "rank": 73,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 0,
+   "samples": 20000,
+   "seconds": 0.0,
+   "source": "p4-timing-d2",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 8.49812027103608,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.0018328695898331626,
+   "bits": 4,
+   "chisq_p": 0.0004358963196238612,
+   "compare": {
+    "H": {
+     "diff": -9.844938375636048e-8,
+     "julia": 3.553301901550616,
+     "nist": 3.553302,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 4.7538765401977656e-7,
+     "julia": 0.888325475387654,
+     "nist": 0.888325,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -3.057673580997289e-7,
+     "julia": 3.687753694232642,
+     "nist": 3.687754,
+     "verdict": "agree"
+    }
+   },
+   "file": "dumps/alc892-20261216-052656.bin",
+   "julia": {
+    "H": 3.553301901550616,
+    "H_bitstring": 0.888325475387654,
+    "H_original": 3.687753694232642,
+    "collision_bits": 0.917387925041318,
+    "compression_bits": 0.888325475387654,
+    "lag": 3.7798743179482415,
+    "lag_bits": 0.9973620433581565,
+    "lrs": 3.872577932559578,
+    "lrs_bits": 0.9809782039255477,
+    "lz78y": 3.970692536634508,
+    "lz78y_bits": 0.9960046951490225,
+    "markov_bits": 0.9970244613927037,
+    "mcv": 3.9596928364153166,
+    "mcv_bits": 0.9974272079054012,
+    "multi_mcw": 3.9874030181959883,
+    "multi_mcw_bits": 0.9973944190706213,
+    "multi_mmc": 3.9713051142513907,
+    "multi_mmc_bits": 0.9964065205396081,
+    "t_tuple": 3.687753694232642,
+    "t_tuple_bits": 0.9294337363877716
+   },
+   "k": 16,
+   "nist_from": "assess-1c.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": false,
+     "rank": 26,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 62,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 18,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 73,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 18,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 0,
+     "ties": 124
+    },
+    "runs about the median": {
+     "flag": false,
+     "rank": 57,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 0,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "alc892",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 10.893627000403745,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    24,
+    25,
+    26,
+    27,
+    28,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.060781170656371335,
+   "bits": 4,
+   "chisq_p": 0.0,
+   "compare": {
+    "H": {
+     "diff": -3.5344777604695565e-7,
+     "julia": 0.28959164655222397,
+     "nist": 0.289592,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -8.836194401173891e-8,
+     "julia": 0.07239791163805599,
+     "nist": 0.072398,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -3.343938817512715e-7,
+     "julia": 0.38639866560611824,
+     "nist": 0.386399,
+     "verdict": "agree"
+    }
+   },
+   "file": "dumps/cam-20261216-055940.bin",
+   "julia": {
+    "H": 0.28959164655222397,
+    "H_bitstring": 0.07239791163805599,
+    "H_original": 0.38639866560611824,
+    "collision_bits": 0.07656977376306869,
+    "compression_bits": 0.07239791163805599,
+    "lag": 0.6255543068392095,
+    "lag_bits": 0.11075802506550833,
+    "lrs": 0.6733321850109428,
+    "lrs_bits": 0.17089315621086243,
+    "lz78y": 0.4162254877068674,
+    "lz78y_bits": 0.1107579979362412,
+    "markov_bits": 0.10228216693508763,
+    "mcv": 0.41618652240863646,
+    "mcv_bits": 0.23547514263953648,
+    "multi_mcw": 0.41625346763704607,
+    "multi_mcw_bits": 0.11023654996977585,
+    "multi_mmc": 0.4162317014471759,
+    "multi_mmc_bits": 0.11075802325688716,
+    "t_tuple": 0.38639866560611824,
+    "t_tuple_bits": 0.08796563387584891
+   },
+   "k": 16,
+   "nist_from": "assess-1f.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 11,
+     "ties": 1
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 143,
+     "ties": 11
+    },
+    "runs about the median": {
+     "flag": false,
+     "rank": 0,
+     "ties": 200
+    }
+   },
+   "permutation_flags": 4,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "cam",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 619.3126368849954,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.8121923855335121,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {},
+   "file": "dumps/jitter-20261216-150711.bin",
+   "julia": {
+    "H": 2.5781033967239746,
+    "H_bitstring": 0.3222629245904968,
+    "H_original": 2.5910814428794446,
+    "collision_bits": 1.0,
+    "compression_bits": 0.3326507499427647,
+    "lag": 2.5910814428794446,
+    "lag_bits": 0.3460624216547543,
+    "lrs": 2.6958036752624848,
+    "lrs_bits": 0.36499655795961766,
+    "lz78y": 2.929459497825324,
+    "lz78y_bits": 0.8435455716170787,
+    "markov_bits": 0.9146155762491012,
+    "mcv": 4.758091733132969,
+    "mcv_bits": 0.843543135047261,
+    "multi_mcw": 3.894074597371729,
+    "multi_mcw_bits": 0.8438900184300543,
+    "multi_mmc": 2.631424672872325,
+    "multi_mmc_bits": 0.3222629245904968,
+    "t_tuple": 2.9053289892021743,
+    "t_tuple_bits": 0.3994762283676513
+   },
+   "k": 128,
+   "nist_from": null,
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 0,
+     "ties": 30
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 6,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "jitter",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 1414.7323839824141,
+   "worst": "julia only"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.6088732866904448,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {},
+   "file": "dumps/jitter-20261216-150819.bin",
+   "julia": {
+    "H": 2.251916064470382,
+    "H_bitstring": 0.28148950805879774,
+    "H_original": 2.6538583518583927,
+    "collision_bits": 1.0,
+    "compression_bits": 0.28148950805879774,
+    "lag": 2.6538583518583927,
+    "lag_bits": 0.4049635041807333,
+    "lrs": 2.9797113560917845,
+    "lrs_bits": 0.3961413938749762,
+    "lz78y": 3.194509503731871,
+    "lz78y_bits": 0.6665722424777385,
+    "markov_bits": 0.6692434335114714,
+    "mcv": 4.087200980159474,
+    "mcv_bits": 0.9474170355622893,
+    "multi_mcw": 3.8786015864355643,
+    "multi_mcw_bits": 0.9487924909684777,
+    "multi_mmc": 2.9667414908569922,
+    "multi_mmc_bits": 0.3336239071475069,
+    "t_tuple": 3.248345809250207,
+    "t_tuple_bits": 0.43401499219213485
+   },
+   "k": 128,
+   "nist_from": null,
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 28,
+     "ties": 149
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 6,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "jitter",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 4186.763762761307,
+   "worst": "julia only"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.573668736513325,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {},
+   "file": "dumps/jitter-20261216-153528.bin",
+   "julia": {
+    "H": 2.631424672872325,
+    "H_bitstring": 0.3431557191244853,
+    "H_original": 2.631424672872325,
+    "collision_bits": 1.0,
+    "compression_bits": 0.3554077507142712,
+    "lag": 2.7533679778995945,
+    "lag_bits": 0.43219891371736924,
+    "lrs": 3.11730519897288,
+    "lrs_bits": 0.41979331886786325,
+    "lz78y": 3.39060126891337,
+    "lz78y_bits": 0.8026212587632053,
+    "markov_bits": 0.8965742742147046,
+    "mcv": 4.319452631854871,
+    "mcv_bits": 0.8025409790183403,
+    "multi_mcw": 4.072084229488396,
+    "multi_mcw_bits": 0.8027475859713132,
+    "multi_mmc": 2.631424672872325,
+    "multi_mmc_bits": 0.3431557191244853,
+    "t_tuple": 2.9124268638342645,
+    "t_tuple_bits": 0.39486838041881456
+   },
+   "k": 256,
+   "nist_from": null,
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 0,
+     "ties": 41
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 6,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "jitter",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 3475.6035637264563,
+   "worst": "julia only"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.652169423396689,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {},
+   "file": "dumps/jitter-20261216-153531.bin",
+   "julia": {
+    "H": 2.658787357730122,
+    "H_bitstring": 0.3323484197162653,
+    "H_original": 2.8073550939286673,
+    "collision_bits": 1.0,
+    "compression_bits": 0.3323484197162653,
+    "lag": 2.8073550939286673,
+    "lag_bits": 0.44218467170626485,
+    "lrs": 3.6735625203818025,
+    "lrs_bits": 0.4983352825549604,
+    "lz78y": 3.776188513267218,
+    "lz78y_bits": 0.7843957802427468,
+    "markov_bits": 0.7866265523218444,
+    "mcv": 4.714063122687538,
+    "mcv_bits": 0.9611408686059837,
+    "multi_mcw": 4.495378543763364,
+    "multi_mcw_bits": 0.9266078034099341,
+    "multi_mmc": 3.301738045943553,
+    "multi_mmc_bits": 0.40054973499628815,
+    "t_tuple": 3.5526049746100328,
+    "t_tuple_bits": 0.472297871639111
+   },
+   "k": 256,
+   "nist_from": null,
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 16,
+     "ties": 137
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 6,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "jitter",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 994.1375149746681,
+   "worst": "julia only"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.606076437818367,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {},
+   "file": "dumps/mic-cam-20261216-060127.bin",
+   "julia": {
+    "H": 3.5056812371440644,
+    "H_bitstring": 0.43821015464300805,
+    "H_original": 3.746156444737605,
+    "collision_bits": 0.9138026246060256,
+    "compression_bits": 0.521773497154808,
+    "lag": 3.746156444737605,
+    "lag_bits": 0.6382789499733957,
+    "lrs": 4.302037832570723,
+    "lrs_bits": 0.5999204899325662,
+    "lz78y": 3.8207407882402524,
+    "lz78y_bits": 0.5958453186255743,
+    "markov_bits": 0.9973693612775777,
+    "mcv": 5.720580652808588,
+    "mcv_bits": 0.9943608082752209,
+    "multi_mcw": 4.416481908935604,
+    "multi_mcw_bits": 0.7435816545609448,
+    "multi_mmc": 3.7781170558157884,
+    "multi_mmc_bits": 0.43821015464300805,
+    "t_tuple": 4.3174330466933775,
+    "t_tuple_bits": 0.5257032199991298
+   },
+   "k": 143,
+   "nist_from": null,
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 7,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "mic-cam",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 179.5023151693045,
+   "worst": "julia only"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.6946083924360028,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {
+    "H": {
+     "diff": -2.6915645934266763e-7,
+     "julia": 3.671440730843541,
+     "nist": 3.671441,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 9.135544259963879e-8,
+     "julia": 0.4589300913554426,
+     "nist": 0.45893,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 2.197666439940349e-7,
+     "julia": 5.236459219766644,
+     "nist": 5.236459,
+     "verdict": "agree"
+    }
+   },
+   "file": "dumps/mic-usb-20261216-052349.bin",
+   "julia": {
+    "H": 3.671440730843541,
+    "H_bitstring": 0.4589300913554426,
+    "H_original": 5.236459219766644,
+    "collision_bits": 0.7319438984169171,
+    "compression_bits": 0.4589300913554426,
+    "lag": 5.236459219766644,
+    "lag_bits": 0.7218725397684366,
+    "lrs": 6.041135576525092,
+    "lrs_bits": 0.7821547437966825,
+    "lz78y": 5.275377228936847,
+    "lz78y_bits": 0.9252864132322174,
+    "markov_bits": 0.9267299847447076,
+    "mcv": 7.200370804156047,
+    "mcv_bits": 0.9982871773948478,
+    "multi_mcw": 5.97464594817431,
+    "multi_mcw_bits": 0.8262278971177957,
+    "multi_mmc": 5.275455176703208,
+    "multi_mmc_bits": 0.6299367898483857,
+    "t_tuple": 6.092061982667633,
+    "t_tuple_bits": 0.7297353285255136
+   },
+   "k": 256,
+   "nist_from": "assess-1b.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 10,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 194,
+     "ties": 5
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 5,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "mic-usb",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 503.1267654362472,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.20253924208001017,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {
+    "H": {
+     "diff": 4.604932966056907e-7,
+     "julia": 1.4124014604932966,
+     "nist": 1.412401,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 1.82561662065428e-7,
+     "julia": 0.17655018256166208,
+     "nist": 0.17655,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 1.4314860408148888e-8,
+     "julia": 2.85409001431486,
+     "nist": 2.85409,
+     "verdict": "agree"
+    }
+   },
+   "file": "dumps/old/alc892-20261216-050922.bin",
+   "julia": {
+    "H": 1.4124014604932966,
+    "H_bitstring": 0.17655018256166208,
+    "H_original": 2.85409001431486,
+    "collision_bits": 0.17655018256166208,
+    "compression_bits": 0.1796567590135327,
+    "lag": 3.2172230594677336,
+    "lag_bits": 0.3497059944283664,
+    "lrs": 3.3775283060226475,
+    "lrs_bits": 0.4631538788870745,
+    "lz78y": 2.965849170160061,
+    "lz78y_bits": 0.349704948811012,
+    "markov_bits": 0.3474968472796199,
+    "mcv": 3.065535021204113,
+    "mcv_bits": 0.9699464723770838,
+    "multi_mcw": 3.0151020790445333,
+    "multi_mcw_bits": 0.5255960860852069,
+    "multi_mmc": 2.960849177320284,
+    "multi_mmc_bits": 0.29742084495211696,
+    "t_tuple": 2.85409001431486,
+    "t_tuple_bits": 0.3811380165029904
+   },
+   "k": 37,
+   "nist_from": "assess-1.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 2,
+     "ties": 142
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 6,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "alc892",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 2747.934471513077,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.11880651586817154,
+   "bits": 4,
+   "chisq_p": 0.0,
+   "compare": {
+    "H": {
+     "diff": 1.0895094915142067e-7,
+     "julia": 1.7828561089509491,
+     "nist": 1.782856,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 2.7237737287855168e-8,
+     "julia": 0.4457140272377373,
+     "nist": 0.445714,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 1.4314860408148888e-8,
+     "julia": 2.85409001431486,
+     "nist": 2.85409,
+     "verdict": "agree"
+    }
+   },
+   "file": "dumps/old/alc892-20261216-052412.bin",
+   "julia": {
+    "H": 1.7828561089509491,
+    "H_bitstring": 0.4457140272377373,
+    "H_original": 2.85409001431486,
+    "collision_bits": 0.5196799344156692,
+    "compression_bits": 0.4457140272377373,
+    "lag": 3.222009673090643,
+    "lag_bits": 0.7999820760425354,
+    "lrs": 3.2278369952715664,
+    "lrs_bits": 0.8704557949029106,
+    "lz78y": 2.929459497825324,
+    "lz78y_bits": 0.799984471515586,
+    "markov_bits": 0.7954041751545429,
+    "mcv": 3.0589114682686325,
+    "mcv_bits": 0.9877225680729252,
+    "multi_mcw": 3.020810437567039,
+    "multi_mcw_bits": 0.8041613353820309,
+    "multi_mmc": 2.929461943546604,
+    "multi_mmc_bits": 0.746695789123515,
+    "t_tuple": 2.85409001431486,
+    "t_tuple_bits": 0.7206610967578156
+   },
+   "k": 16,
+   "nist_from": "assess-1b.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 162,
+     "ties": 36
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 6,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "alc892",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 702.2130993718356,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.6131305559245439,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {
+    "H": {
+     "diff": -6.069678715192595e-8,
+     "julia": 3.484082939303213,
+     "nist": 3.484083,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 3.6741290160291484e-7,
+     "julia": 0.4355103674129016,
+     "nist": 0.43551,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -2.0344115636561355e-7,
+     "julia": 3.7388847965588434,
+     "nist": 3.738885,
+     "verdict": "agree"
+    }
+   },
+   "file": "dumps/old/mic-cam-20261216-050900.bin",
+   "julia": {
+    "H": 3.484082939303213,
+    "H_bitstring": 0.4355103674129016,
+    "H_original": 3.7388847965588434,
+    "collision_bits": 0.9095034043609098,
+    "compression_bits": 0.5254019745835898,
+    "lag": 3.7388847965588434,
+    "lag_bits": 0.5154296817736804,
+    "lrs": 4.126930012870597,
+    "lrs_bits": 0.5831798183198962,
+    "lz78y": 3.809015705068693,
+    "lz78y_bits": 0.834750482884073,
+    "markov_bits": 0.9958064743686671,
+    "mcv": 5.725579571269823,
+    "mcv_bits": 0.9936525103131478,
+    "multi_mcw": 4.416481908935604,
+    "multi_mcw_bits": 0.7435816545609448,
+    "multi_mmc": 3.7656882541645222,
+    "multi_mmc_bits": 0.4355103674129016,
+    "t_tuple": 4.29823021449751,
+    "t_tuple_bits": 0.5648719639973063
+   },
+   "k": 138,
+   "nist_from": "assess-1.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 7,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "mic-cam",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 81.70038517103065,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.6117929651963995,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {
+    "H": {
+     "diff": 7.160786186233281e-8,
+     "julia": 3.548125071607862,
+     "nist": 3.548125,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -3.66049017264114e-7,
+     "julia": 0.44351563395098276,
+     "nist": 0.443516,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -3.608351923922726e-7,
+     "julia": 3.7506346391648075,
+     "nist": 3.750635,
+     "verdict": "agree"
+    }
+   },
+   "file": "dumps/old/mic-cam-20261216-052621.bin",
+   "julia": {
+    "H": 3.548125071607862,
+    "H_bitstring": 0.44351563395098276,
+    "H_original": 3.7506346391648075,
+    "collision_bits": 0.898013055517104,
+    "compression_bits": 0.5278543660262836,
+    "lag": 3.7506346391648075,
+    "lag_bits": 0.6537600745104372,
+    "lrs": 4.302037832570723,
+    "lrs_bits": 0.6091034586778772,
+    "lz78y": 3.789490082195395,
+    "lz78y_bits": 0.5958453186255743,
+    "markov_bits": 0.993966761210574,
+    "mcv": 5.75311426146963,
+    "mcv_bits": 0.9944039208076455,
+    "multi_mcw": 4.416481908935604,
+    "multi_mcw_bits": 0.7049197638100045,
+    "multi_mmc": 3.781101670799747,
+    "multi_mmc_bits": 0.44351563395098276,
+    "t_tuple": 4.32136784765617,
+    "t_tuple_bits": 0.5554203050996565
+   },
+   "k": 176,
+   "nist_from": "assess-1c.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 7,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "mic-cam",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 62.00618188458655,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    27
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.45217668286713647,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {
+    "H": {
+     "diff": -4.7417960757911715e-7,
+     "julia": 2.727637525820392,
+     "nist": 2.727638,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -3.0927245098233414e-7,
+     "julia": 0.340954690727549,
+     "nist": 0.340955,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -2.299894141799541e-8,
+     "julia": 3.2253209770010587,
+     "nist": 3.225321,
+     "verdict": "agree"
+    }
+   },
+   "file": "dumps/old/mic-cam-20261216-053226.bin",
+   "julia": {
+    "H": 2.727637525820392,
+    "H_bitstring": 0.340954690727549,
+    "H_original": 3.2253209770010587,
+    "collision_bits": 1.0,
+    "compression_bits": 0.49460309537436603,
+    "lag": 3.2866328873249224,
+    "lag_bits": 0.6234960290258242,
+    "lrs": 3.7730780058218265,
+    "lrs_bits": 0.5055908336137622,
+    "lz78y": 3.3069675353218564,
+    "lz78y_bits": 0.653760006522597,
+    "markov_bits": 0.9923799145979841,
+    "mcv": 5.44127571816603,
+    "mcv_bits": 0.9895879700950309,
+    "multi_mcw": 4.416481908935604,
+    "multi_mcw_bits": 0.6699893522548955,
+    "multi_mmc": 3.2253209770010587,
+    "multi_mmc_bits": 0.340954690727549,
+    "t_tuple": 3.6056068786944886,
+    "t_tuple_bits": 0.4903755428748058
+   },
+   "k": 124,
+   "nist_from": "assess-1d.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 7,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "mic-cam",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 61.58017415819444,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.6963287964046965,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {
+    "H": {
+     "diff": -2.496206872315554e-7,
+     "julia": 3.6811577503793127,
+     "nist": 3.681158,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -2.812025859388889e-7,
+     "julia": 0.4601447187974141,
+     "nist": 0.460145,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 3.002738742097222e-7,
+     "julia": 5.248180300273874,
+     "nist": 5.24818,
+     "verdict": "agree"
+    }
+   },
+   "file": "dumps/old/mic-usb-20261216-050838.bin",
+   "julia": {
+    "H": 3.6811577503793127,
+    "H_bitstring": 0.4601447187974141,
+    "H_original": 5.248180300273874,
+    "collision_bits": 0.7480856953130841,
+    "compression_bits": 0.4601447187974141,
+    "lag": 5.248180300273874,
+    "lag_bits": 0.7219379637154288,
+    "lrs": 5.526911411402785,
+    "lrs_bits": 0.7551703782266861,
+    "lz78y": 5.275940443935493,
+    "lz78y_bits": 0.9187775283504163,
+    "markov_bits": 0.9332281301451202,
+    "mcv": 7.246804419364368,
+    "mcv_bits": 0.9970822989546252,
+    "multi_mcw": 5.993371274353333,
+    "multi_mcw_bits": 0.832742630317328,
+    "multi_mmc": 5.276074749638125,
+    "multi_mmc_bits": 0.630685523728643,
+    "t_tuple": 6.127574470888379,
+    "t_tuple_bits": 0.7242718934248914
+   },
+   "k": 256,
+   "nist_from": "assess-1.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 188,
+     "ties": 11
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 6,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "mic-usb",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 738.0520461984171,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.0031586402302528037,
+   "bits": 8,
+   "chisq_p": 0.9434788793686081,
+   "compare": {
+    "H": {
+     "diff": -1.5104370110208265e-7,
+     "julia": 7.063003848956299,
+     "nist": 7.063004,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 4.811195374321287e-7,
+     "julia": 0.8828754811195374,
+     "nist": 0.882875,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 1.2997640919110154e-7,
+     "julia": 7.718814129976409,
+     "nist": 7.718814,
+     "verdict": "agree"
+    }
+   },
+   "file": "dumps/rdrand-20261216-051236.bin",
+   "julia": {
+    "H": 7.063003848956299,
+    "H_bitstring": 0.8828754811195374,
+    "H_original": 7.718814129976409,
+    "collision_bits": 0.9428522579630483,
+    "compression_bits": 0.8828754811195374,
+    "lag": 7.920733568905743,
+    "lag_bits": 0.9982808729758296,
+    "lrs": 7.718814129976409,
+    "lrs_bits": 0.9983319131748695,
+    "lz78y": 7.972650911135196,
+    "lz78y_bits": 0.9987002569303296,
+    "markov_bits": 0.9997302770912903,
+    "mcv": 7.888290610082056,
+    "mcv_bits": 0.9985091058411628,
+    "multi_mcw": 7.912109049342144,
+    "multi_mcw_bits": 0.9977506787172253,
+    "multi_mmc": 7.973412555929008,
+    "multi_mmc_bits": 0.9994108614512786,
+    "t_tuple": 7.888290610082056,
+    "t_tuple_bits": 0.9314906991730904
+   },
+   "k": 256,
+   "nist_from": "assess-1.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 86,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 161,
+     "ties": 1
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 46,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 75,
+     "ties": 1
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 2,
+     "ties": 117
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 2,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "rdrand",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 11.91891008010061,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.0021961326076995473,
+   "bits": 8,
+   "chisq_p": 0.2979335420038867,
+   "compare": {
+    "H": {
+     "diff": -1.1657981868751222e-7,
+     "julia": 7.201653883420182,
+     "nist": 7.201654,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -2.645724772598612e-7,
+     "julia": 0.9002067354275227,
+     "nist": 0.900207,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -2.6687877419107053e-7,
+     "julia": 7.353757733121226,
+     "nist": 7.353758,
+     "verdict": "agree"
+    }
+   },
+   "file": "dumps/rdseed-20261216-051236.bin",
+   "julia": {
+    "H": 7.201653883420182,
+    "H_bitstring": 0.9002067354275227,
+    "H_original": 7.353757733121226,
+    "collision_bits": 0.9402866072266582,
+    "compression_bits": 0.9002067354275227,
+    "lag": 7.951014597730233,
+    "lag_bits": 0.9981702822530751,
+    "lrs": 7.522372516431798,
+    "lrs_bits": 0.9953513079934885,
+    "lz78y": 7.926429011537093,
+    "lz78y_bits": 0.998526939126235,
+    "markov_bits": 0.9993202896963136,
+    "mcv": 7.887941971818611,
+    "mcv_bits": 0.9981589356244441,
+    "multi_mcw": 7.914593181535559,
+    "multi_mcw_bits": 0.9984703671121109,
+    "multi_mmc": 7.926092571028164,
+    "multi_mmc_bits": 0.9989361258958291,
+    "t_tuple": 7.353757733121226,
+    "t_tuple_bits": 0.9335692443037779
+   },
+   "k": 256,
+   "nist_from": "assess-1.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": false,
+     "rank": 44,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 80,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 74,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 64,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 76,
+     "ties": 1
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 133,
+     "ties": 56
+    },
+    "runs about the median": {
+     "flag": false,
+     "rank": 146,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 0,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "rdseed",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 10.21412260718225,
+   "worst": "agree"
+  },
+  {
+   "autocorr_flagged_lags": [],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.0027591851833040676,
+   "bits": 4,
+   "chisq_p": 0.542151046320921,
+   "compare": {},
+   "file": "dumps/restart-alc892-20261216-063131.bin",
+   "julia": {
+    "H": 3.57172780376043,
+    "H_bitstring": 0.8929319509401075,
+    "H_original": 3.883929204334065,
+    "collision_bits": 0.9386127504928821,
+    "compression_bits": 0.8929319509401075,
+    "lag": 3.986274457617362,
+    "lag_bits": 0.997759554429891,
+    "lrs": 3.9853502316572906,
+    "lrs_bits": 0.9948879672356833,
+    "lz78y": 3.9869866433478487,
+    "lz78y_bits": 0.9970783717237583,
+    "markov_bits": 0.9980507268316374,
+    "mcv": 3.9751550638792317,
+    "mcv_bits": 0.9966648641617484,
+    "multi_mcw": 3.977345425266721,
+    "multi_mcw_bits": 0.9986471422112612,
+    "multi_mmc": 3.986939330129513,
+    "multi_mmc_bits": 0.9976972557027285,
+    "t_tuple": 3.883929204334065,
+    "t_tuple_bits": 0.9294337363877716
+   },
+   "k": 16,
+   "nist_from": null,
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 134,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 174,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 75,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 50,
+     "ties": 1
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 0,
+     "ties": 100
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 2,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "restart-alc892",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 11.672896734961968,
+   "worst": "julia only"
+  },
+  {
+   "autocorr_flagged_lags": [],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.0024697201755013464,
+   "bits": 8,
+   "chisq_p": 0.950922037153828,
+   "compare": {},
+   "file": "dumps/restart-hdd-20261216-190723.bin",
+   "julia": {
+    "H": 7.272604809630909,
+    "H_bitstring": 0.9090756012038637,
+    "H_original": 7.718814129976409,
+    "collision_bits": 0.9415544754561617,
+    "compression_bits": 0.9090756012038637,
+    "lag": 7.9289611665860384,
+    "lag_bits": 0.9981940567413261,
+    "lrs": 7.718814129976409,
+    "lrs_bits": 0.9880265399691638,
+    "lz78y": 7.931451575016303,
+    "lz78y_bits": 0.9994139260645745,
+    "markov_bits": 0.9994432327048636,
+    "mcv": 7.885155925351058,
+    "mcv_bits": 0.9982468304391637,
+    "multi_mcw": 7.925646580941808,
+    "multi_mcw_bits": 0.9985510753044101,
+    "multi_mmc": 7.931832645395547,
+    "multi_mmc_bits": 0.9986099935214396,
+    "t_tuple": 7.885155925351058,
+    "t_tuple_bits": 0.9294675887066988
+   },
+   "k": 256,
+   "nist_from": null,
+   "permutation": {
+    "covariance lag 1": {
+     "flag": false,
+     "rank": 185,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 149,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 104,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 147,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 66,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 6,
+     "ties": 119
+    },
+    "runs about the median": {
+     "flag": false,
+     "rank": 82,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 0,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "restart-hdd",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 9.807934487836294,
+   "worst": "julia only"
+  },
+  {
+   "autocorr_flagged_lags": [],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.0020838100542507902,
+   "bits": 8,
+   "chisq_p": 0.49222289474447367,
+   "compare": {},
+   "file": "dumps/restart-jitter-20261216-150746.bin",
+   "julia": {
+    "H": 4.536463442545243,
+    "H_bitstring": 0.5670579303181553,
+    "H_original": 6.62903960647085,
+    "collision_bits": 0.9416854977831721,
+    "compression_bits": 0.5670579303181553,
+    "lag": 6.931042118998705,
+    "lag_bits": 0.8288006285828744,
+    "lrs": 6.943697820593036,
+    "lrs_bits": 0.9325390558804126,
+    "lz78y": 6.97287108338848,
+    "lz78y_bits": 0.8291058861029247,
+    "markov_bits": 0.8477748458110526,
+    "mcv": 6.919484190373847,
+    "mcv_bits": 0.8290996602019681,
+    "multi_mcw": 6.985917999401567,
+    "multi_mcw_bits": 0.8292741171685435,
+    "multi_mmc": 6.9756531451368815,
+    "multi_mmc_bits": 0.8292437827825047,
+    "t_tuple": 6.62903960647085,
+    "t_tuple_bits": 0.8290996602019681
+   },
+   "k": 128,
+   "nist_from": null,
+   "permutation": {
+    "covariance lag 1": {
+     "flag": false,
+     "rank": 36,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 18,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 14,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 178,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 75,
+     "ties": 1
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 138,
+     "ties": 55
+    },
+    "runs about the median": {
+     "flag": false,
+     "rank": 134,
+     "ties": 1
+    }
+   },
+   "permutation_flags": 0,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "restart-jitter",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 9.888766417155564,
+   "worst": "julia only"
+  },
+  {
+   "autocorr_flagged_lags": [],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.002887128107008232,
+   "bits": 8,
+   "chisq_p": 0.023517867009441085,
+   "compare": {},
+   "file": "dumps/restart-jitter-20261216-153554.bin",
+   "julia": {
+    "H": 7.451925593384723,
+    "H_bitstring": 0.9314906991730904,
+    "H_original": 7.872685538226306,
+    "collision_bits": 0.9445295060916323,
+    "compression_bits": 0.9493865925390078,
+    "lag": 7.952108030209215,
+    "lag_bits": 0.9985118079987145,
+    "lrs": 7.93112170548029,
+    "lrs_bits": 0.972872107076943,
+    "lz78y": 7.928220756929313,
+    "lz78y_bits": 0.9998184954808724,
+    "markov_bits": 0.999600958677735,
+    "mcv": 7.872685538226306,
+    "mcv_bits": 0.9985328859157829,
+    "multi_mcw": 7.959696150371668,
+    "multi_mcw_bits": 0.9986494445242822,
+    "multi_mmc": 7.929318523238025,
+    "multi_mmc_bits": 0.998636297595848,
+    "t_tuple": 7.872685538226306,
+    "t_tuple_bits": 0.9314906991730904
+   },
+   "k": 256,
+   "nist_from": null,
+   "permutation": {
+    "covariance lag 1": {
+     "flag": false,
+     "rank": 110,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 88,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 15,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 129,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 196,
+     "ties": 1
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 134,
+     "ties": 60
+    },
+    "runs about the median": {
+     "flag": false,
+     "rank": 133,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 0,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "restart-jitter",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 10.380332673315829,
+   "worst": "julia only"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.46754446489114615,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {},
+   "file": "dumps/restart-mic-cam-20261216-061506.bin",
+   "julia": {
+    "H": 4.1187880259474845,
+    "H_bitstring": 0.5554203050996565,
+    "H_original": 4.1187880259474845,
+    "collision_bits": 0.876515648500576,
+    "compression_bits": 0.5933268691572952,
+    "lag": 4.1187880259474845,
+    "lag_bits": 0.7049200558865473,
+    "lrs": 4.743915185446895,
+    "lrs_bits": 0.6623049531392285,
+    "lz78y": 4.27621185638933,
+    "lz78y_bits": 0.834750482884073,
+    "markov_bits": 0.9933822082947433,
+    "mcv": 6.065429640954427,
+    "mcv_bits": 0.9945602145484109,
+    "multi_mcw": 4.416481908935604,
+    "multi_mcw_bits": 0.8347502257432305,
+    "multi_mmc": 4.172180825169991,
+    "multi_mmc_bits": 0.5599833869165484,
+    "t_tuple": 4.549979878104994,
+    "t_tuple_bits": 0.5554203050996565
+   },
+   "k": 256,
+   "nist_from": null,
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 7,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "restart-mic-cam",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 104.78692064514235,
+   "worst": "julia only"
+  },
+  {
+   "autocorr_flagged_lags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.6906933270667303,
+   "bits": 8,
+   "chisq_p": 0.0,
+   "compare": {},
+   "file": "dumps/restart-mic-usb-20261216-060701.bin",
+   "julia": {
+    "H": 3.7431708715170013,
+    "H_bitstring": 0.46789635893962517,
+    "H_original": 5.250779570554173,
+    "collision_bits": 0.7428040104578276,
+    "compression_bits": 0.46789635893962517,
+    "lag": 5.250779570554173,
+    "lag_bits": 0.7239654961363997,
+    "lrs": 5.385276944978776,
+    "lrs_bits": 0.7423642747819214,
+    "lz78y": 5.305651142104067,
+    "lz78y_bits": 0.9301836137885329,
+    "markov_bits": 0.9257668391352962,
+    "mcv": 7.239255337203965,
+    "mcv_bits": 0.9918406081098112,
+    "multi_mcw": 6.015923789542702,
+    "multi_mcw_bits": 0.8342850177177871,
+    "multi_mmc": 5.30285756452215,
+    "multi_mmc_bits": 0.6333859259473428,
+    "t_tuple": 6.116734439611521,
+    "t_tuple_bits": 0.7301182289640508
+   },
+   "k": 256,
+   "nist_from": null,
+   "permutation": {
+    "covariance lag 1": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": true,
+     "rank": 200,
+     "ties": 0
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 195,
+     "ties": 5
+    },
+    "runs about the median": {
+     "flag": true,
+     "rank": 0,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 6,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "restart-mic-usb",
+   "spectral_flag": true,
+   "spectral_peak_ratio": 353.7626143894091,
+   "worst": "julia only"
+  },
+  {
+   "autocorr_flagged_lags": [],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.002124083306101345,
+   "bits": 8,
+   "chisq_p": 0.9246071725095131,
+   "compare": {},
+   "file": "dumps/restart-tpm-20261216-063934.bin",
+   "julia": {
+    "H": 7.073944942616471,
+    "H_bitstring": 0.8842431178270589,
+    "H_original": 7.353757733121226,
+    "collision_bits": 0.9566838202090934,
+    "compression_bits": 0.8842431178270589,
+    "lag": 7.957221815958245,
+    "lag_bits": 0.9983975968184935,
+    "lrs": 7.718814129976409,
+    "lrs_bits": 0.9822961939980027,
+    "lz78y": 7.922137972948988,
+    "lz78y_bits": 0.9988782806950209,
+    "markov_bits": 0.9994705664453929,
+    "mcv": 7.871306637017019,
+    "mcv_bits": 0.9981971187789475,
+    "multi_mcw": 7.944382085656973,
+    "multi_mcw_bits": 0.9984364998417784,
+    "multi_mmc": 7.92323116330025,
+    "multi_mmc_bits": 0.998293661570057,
+    "t_tuple": 7.353757733121226,
+    "t_tuple_bits": 0.9314906991730904
+   },
+   "k": 256,
+   "nist_from": null,
+   "permutation": {
+    "covariance lag 1": {
+     "flag": false,
+     "rank": 134,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 50,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 30,
+     "ties": 0
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 45,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 72,
+     "ties": 2
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 133,
+     "ties": 61
+    },
+    "runs about the median": {
+     "flag": false,
+     "rank": 109,
+     "ties": 2
+    }
+   },
+   "permutation_flags": 0,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "restart-tpm",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 12.1181888696463,
+   "worst": "julia only"
+  },
+  {
+   "autocorr_flagged_lags": [],
+   "autocorr_limit": 0.004,
+   "autocorr_max": 0.002275874616298408,
+   "bits": 8,
+   "chisq_p": 0.43311465759644685,
+   "compare": {
+    "H": {
+     "diff": 3.7208461645121815e-7,
+     "julia": 6.638399372084616,
+     "nist": 6.638399,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -3.408578026498077e-7,
+     "julia": 0.8894056591421974,
+     "nist": 0.889406,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 3.7208461645121815e-7,
+     "julia": 6.638399372084616,
+     "nist": 6.638399,
+     "verdict": "agree"
+    }
+   },
+   "file": "dumps/tpm-20261216-050943.bin",
+   "julia": {
+    "H": 6.638399372084616,
+    "H_bitstring": 0.8894056591421974,
+    "H_original": 6.638399372084616,
+    "collision_bits": 0.9508517396150542,
+    "compression_bits": 0.8894056591421974,
+    "lag": 7.941935077106216,
+    "lag_bits": 0.9991136378127615,
+    "lrs": 7.522372516431798,
+    "lrs_bits": 0.9913885624181766,
+    "lz78y": 6.638399372084616,
+    "lz78y_bits": 0.9984462327494119,
+    "markov_bits": 0.9993441394464883,
+    "mcv": 7.875792942002377,
+    "mcv_bits": 0.9982900593634704,
+    "multi_mcw": 7.928513014487272,
+    "multi_mcw_bits": 0.9983140078485115,
+    "multi_mmc": 6.638404796348693,
+    "multi_mmc_bits": 0.9977559124834728,
+    "t_tuple": 7.314319672474462,
+    "t_tuple_bits": 0.9294675887066988
+   },
+   "k": 256,
+   "nist_from": "assess-1.txt",
+   "permutation": {
+    "covariance lag 1": {
+     "flag": false,
+     "rank": 24,
+     "ties": 0
+    },
+    "covariance lag 8": {
+     "flag": false,
+     "rank": 80,
+     "ties": 0
+    },
+    "directional runs": {
+     "flag": false,
+     "rank": 115,
+     "ties": 1
+    },
+    "excursion": {
+     "flag": false,
+     "rank": 166,
+     "ties": 0
+    },
+    "increases/decreases": {
+     "flag": false,
+     "rank": 151,
+     "ties": 1
+    },
+    "longest directional run": {
+     "flag": false,
+     "rank": 121,
+     "ties": 69
+    },
+    "runs about the median": {
+     "flag": false,
+     "rank": 156,
+     "ties": 0
+    }
+   },
+   "permutation_flags": 0,
+   "samples": 1000000,
+   "seconds": 0.0,
+   "source": "tpm",
+   "spectral_flag": false,
+   "spectral_peak_ratio": 12.46766056863702,
+   "worst": "agree"
+  }
+ ],
+ "nim_live": {
+  "alc892": {
+   "apt_fails": 0,
+   "healthy": true,
+   "rct_fails": 0,
+   "status": "credited"
+  },
+  "cam": {
+   "apt_fails": 0,
+   "healthy": true,
+   "rct_fails": 0,
+   "status": "dark"
+  },
+  "csi": {
+   "apt_fails": 0,
+   "healthy": false,
+   "rct_fails": 0,
+   "status": "stir only"
+  },
+  "gpu-w5500": {
+   "apt_fails": 0,
+   "healthy": true,
+   "rct_fails": 0,
+   "status": "stir only"
+  },
+  "hdd": {
+   "apt_fails": 0,
+   "healthy": true,
+   "rct_fails": 0,
+   "status": "credited"
+  },
+  "jitter": {
+   "apt_fails": 0,
+   "healthy": true,
+   "rct_fails": 0,
+   "status": "credited"
+  },
+  "mic-cam": {
+   "apt_fails": 0,
+   "healthy": true,
+   "rct_fails": 0,
+   "status": "credited"
+  },
+  "mic-usb": {
+   "apt_fails": 0,
+   "healthy": true,
+   "rct_fails": 0,
+   "status": "credited"
+  },
+  "p4": {
+   "apt_fails": 0,
+   "healthy": true,
+   "rct_fails": 0,
+   "status": "credited"
+  },
+  "p4-usbtime": {
+   "apt_fails": 0,
+   "healthy": false,
+   "rct_fails": 0,
+   "status": "stir only"
+  },
+  "p4-wifi": {
+   "apt_fails": 0,
+   "healthy": true,
+   "rct_fails": 0,
+   "status": "paired: plaintext refused"
+  },
+  "rdrand": {
+   "apt_fails": 0,
+   "healthy": true,
+   "rct_fails": 0,
+   "status": "stir only"
+  },
+  "rdseed": {
+   "apt_fails": 0,
+   "healthy": true,
+   "rct_fails": 0,
+   "status": "stir only"
+  },
+  "rear": {
+   "apt_fails": 0,
+   "healthy": true,
+   "rct_fails": 0,
+   "status": "credited"
+  },
+  "sys": {
+   "apt_fails": 0,
+   "healthy": false,
+   "rct_fails": 0,
+   "status": "stir only"
+  },
+  "tpm": {
+   "apt_fails": 0,
+   "healthy": true,
+   "rct_fails": 0,
+   "status": "credited"
+  }
+ },
+ "note": "Read-only. Screens use the first 100k symbols and 200 shuffles: screening, not the 90B IID claim.",
+ "seconds": 18.4,
+ "shared_structure": {
+  "dumps/jitter-20261216-150711.bin ~ dumps/jitter-20261216-150819.bin": {
+   "bias": 0.05817307078624523,
+   "mi_bits": 1.227832756828912
+  },
+  "dumps/jitter-20261216-150711.bin ~ dumps/jitter-20261216-153528.bin": {
+   "bias": 0.11680419724797271,
+   "mi_bits": 0.5940183791996675
+  },
+  "dumps/jitter-20261216-150711.bin ~ dumps/jitter-20261216-153531.bin": {
+   "bias": 0.11680419724797271,
+   "mi_bits": 0.5268277640208374
+  },
+  "dumps/jitter-20261216-150819.bin ~ dumps/jitter-20261216-153528.bin": {
+   "bias": 0.11680419724797271,
+   "mi_bits": 0.671979605948175
+  },
+  "dumps/jitter-20261216-150819.bin ~ dumps/jitter-20261216-153531.bin": {
+   "bias": 0.11680419724797271,
+   "mi_bits": 0.5377418326568564
+  }
+ },
+ "utc": "2026-12-19T10:34:42Z",
+ "validators": {
+  "julia": {
+   "agree": 296,
+   "close": 0,
+   "differ": 0,
+   "files": 37,
+   "state": "agree"
+  },
+  "nim_live": {
+   "note": "harvester's own RCT/APT, live",
+   "state": "ok"
+  },
+  "nist_cpp": {
+   "runs": 25,
+   "state": "reference"
+  },
+  "rattle": {
+   "note": "proven RCT/APT replay: compiler bootstrap first",
+   "state": "pending"
+  }
+ }
+}

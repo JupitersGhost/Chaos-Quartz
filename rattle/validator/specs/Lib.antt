@@ -1,0 +1,93 @@
+-- Chaos Quartz: what the SP 800-90B health tests mean, as the Nim harvester runs them online
+-- (tessa-harvest/daemon.nim, feedHealth). Contracts in src/ are stated with these.
+--
+-- DRAFT, not compiled yet (the compiler is still bootstrapping). Modelled on
+--   examples/chunks/specs/Lib.antt          (imports, `mod _ where`, abbrev pub, Σ as `(x : A) × B`)
+--   docs/REFERENCE.md "A loop" (`above`)    (recursive definitions over a list with `cond`)
+--   tests/programs/separate/a/specs/Lib.antt (`cond (ltb x y) ..`)
+-- TODO(syntax): pattern matching on a triple in a definition's arguments, `(a , b , c)`, is not
+--   shown in any example I read; if AnTT refuses it, use `record { last; run; fails }` instead.
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌<◌, ◌≤◌
+from native.Bool use eqb, leb
+from native.List use drop, length, take
+from std.Bool use cond
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+
+pub from native.List use get_or
+
+-- Samples are bytes, so 256 never equals one: it is "no previous sample" (Nim's rctLast = -1).
+abbrev pub NONE : ℕ
+NONE = 256
+
+------------------------------------------------------------------------------------------------
+-- 4.4.1 Repetition Count Test, online form.
+-- State: (last sample, length of its current run, failures so far).
+-- A run that reaches the cutoff counts one failure, and the run starts again at 1 (daemon.nim:576-586).
+
+abbrev pub rct_step : ℕ → ℕ × ℕ × ℕ → ℕ → ℕ × ℕ × ℕ
+rct_step cut (last , run , fails) x =
+  cond (eqb x last)
+    (cond (leb cut (run + 1)) (last , 1 , fails + 1) (last , run + 1 , fails))
+    (x , 1 , fails)
+
+abbrev pub rct_fold : ℕ → ℕ × ℕ × ℕ → List ℕ → ℕ × ℕ × ℕ
+rct_fold cut s [] = s
+rct_fold cut s (x ∷ rest) = rct_fold cut (rct_step cut s x) rest
+
+-- The plain-English property: some `cut` neighbouring samples are all the same.
+abbrev pub HasRun : ℕ → List ℕ → Type 0
+HasRun cut xs =
+  (i : ℕ) × (i + cut ≤ length xs) × ((j : ℕ) → j < cut → get_or xs (i + j) 0 ≡ get_or xs i 0)
+
+------------------------------------------------------------------------------------------------
+-- 4.4.2 Adaptive Proportion Test, online form.
+-- Windows of `w` samples back to back from the start. The first sample of a window is its
+-- reference; each later sample equal to it is a hit (the reference counts as hit 1). A window
+-- whose hits reach the cutoff counts one failure (daemon.nim:587-598). The cutoff itself is a
+-- binomial quantile, computed offline in Julia and given to the program as a number: the proof
+-- covers the counting, not the quantile.
+-- State: (position in window, reference, hits, failures so far).
+
+abbrev pub next : ℕ → ℕ → ℕ
+next w pos = cond (leb w (pos + 1)) 0 (pos + 1)
+
+abbrev pub apt_step : ℕ → ℕ → ℕ × ℕ × ℕ × ℕ → ℕ → ℕ × ℕ × ℕ × ℕ
+apt_step w cut (pos , ref , hits , fails) x =
+  cond (eqb pos 0)
+    (next w 0 , x , 1 , fails)
+    (cond (eqb x ref)
+      (cond (leb w hits)
+        (next w pos , ref , hits , fails)
+        (next w pos , ref , hits + 1 , cond (eqb (hits + 1) cut) (fails + 1) fails))
+      (next w pos , ref , hits , fails))
+
+abbrev pub apt_fold : ℕ → ℕ → ℕ × ℕ × ℕ × ℕ → List ℕ → ℕ × ℕ × ℕ × ℕ
+apt_fold w cut s [] = s
+apt_fold w cut s (x ∷ rest) = apt_fold w cut (apt_step w cut s x) rest
+
+-- How many of `xs` equal `v`.
+abbrev pub count_eq : ℕ → List ℕ → ℕ
+count_eq v [] = 0
+count_eq v (x ∷ rest) = cond (eqb x v) 1 0 + count_eq v rest
+
+-- The plain-English property for window k (the last one may be short).
+abbrev pub window : ℕ → ℕ → List ℕ → List ℕ
+window w k xs = take w (drop (k * w) xs)
+
+abbrev pub WindowFails : ℕ → ℕ → ℕ → List ℕ → Type 0
+WindowFails w cut k xs =
+  (k * w < length xs) × (cut ≤ count_eq (get_or xs (k * w) 0) (window w k xs))
+
+-- How many windows fail, counting windows 0 .. k-1.
+abbrev pub fails_below : ℕ → ℕ → ℕ → List ℕ → ℕ
+fails_below w cut zero xs = 0
+fails_below w cut (suc k) xs =
+  fails_below w cut k xs
+  + cond (leb cut (count_eq (get_or xs (k * w) 0) (window w k xs))) 1 0
+
+-- Every window, the last one possibly short: ceil(length / w) of them.
+-- (◌/◌ on ℕ comes from Prim.Native.Nat, as antt/lib/native/src/DivMod.antt:9 imports it.)
+abbrev pub count_windows : ℕ → ℕ → List ℕ → ℕ
+count_windows w cut xs = fails_below w cut ((length xs + w - 1) / w) xs

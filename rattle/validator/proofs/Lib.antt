@@ -1,0 +1,18 @@
+-- Proofs for the crate. DRAFT, not checked yet.
+-- Modelled on tests/programs/separate/a/proofs/Lib.antt (header, `needs` record) and the
+-- default tactic line from docs/GUIDE.md "Proofs".
+
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+-- Try every goal not proved by hand. The loop bodies' goals (each branch keeps the fold
+-- equation, the bounds and no overflow) should fall to this, as count_above's do.
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+
+-- Still to prove by hand (the default tactic leaves them; the build lists each goal):
+-- 1. rct-rct_flags returns: (fails of rct_fold cut (NONE , 0 , 0) xs > 0) ↔ HasRun cut xs.
+--    (→) induction on xs, carrying "the current run of r copies of v ends at the head";
+--    (←) a run of cut equal samples at i: by position i + cut - 1 the fold has either failed
+--        already or its run counter reached cut. Needs 2 ≤ cut, as in Nim.
+-- 2. apt-apt_fails returns: the failures of apt_fold w cut (0 , 0 , 0 , 0) xs ≡ count_windows w cut xs.
+--    induction on windows: after k·w samples the state is (0 , _ , _ , fails_below w cut k xs).

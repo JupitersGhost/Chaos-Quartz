@@ -1,0 +1,98 @@
+// Chaos Quartz: proven replay of the harvester's online health tests.
+//
+//   quartz-health BITS RCT_CUT APT_CUT [BLOCK] < raw-samples.bin
+//
+// Reads raw samples (one per byte, masked to BITS) from standard input and prints one JSON line
+// per block, then a total line:
+//   {"block":0,"samples":4096,"rct_fails":0,"apt_fails":0,"healthy":true}
+//   {"total":true,"samples":1048576,"rct_cut":32,"apt_cut":410,"rct_fails":0,"apt_fails":0,"healthy":true}
+// The field names are the harvester's (status.json "rct_fails", "apt_fails", score.nim
+// "rct_cutoff"/"apt_cutoff"), so a replay diff against Nim is a line compare.
+// The cutoffs come from Julia (same formulas as score.nim:50 and :52), with H and alpha logged
+// beside them by the wrapper; see ../README.md.
+//
+// DRAFT, not compiled yet. Modelled on tests/programs/cat/src/main.rt (io::read on fd 0 into a
+// 4096-byte buffer, `count == 0` is the end) and tests/alignment/main.rt
+// (`std::env::args().nth(1).map(|it| it.parse::<usize>())`, `fn main() -> u8`).
+// What is proved: rct_block and apt_block (their contracts). What is trusted: reading stdin,
+// the argument parsing and println!, which are the library's and have no functional contract.
+
+mod rct;
+mod apt;
+
+use std::io;
+
+const INPUT: u32 = 0;
+
+fn arg(n: usize) -> Option<u32> {
+    match std::env::args().nth(n).map(|it| it.parse::<u32>()) {
+        Some(Ok(v)) => Some(v),
+        _ => None,
+    }
+}
+
+#[unconfined]
+fn main() -> u8 {
+    let (bits, rct_cut, apt_cut) = match (arg(1), arg(2), arg(3)) {
+        (Some(b), Some(r), Some(a)) => (b, r, a),
+        _ => {
+            println!("usage: quartz-health BITS RCT_CUT APT_CUT [BLOCK] < samples");
+            return 2;
+        }
+    };
+    let block = arg(4).unwrap_or(4096);
+    let w: u32 = if bits == 1 { 1024 } else { 512 };
+    // The contracts need these; check them at run time instead of trusting the caller.
+    if bits < 1 || bits > 8 || rct_cut < 2 || apt_cut < 2 || apt_cut > w || block < 1 || block > 4096 {
+        println!("{{\"error\":\"bad parameters\"}}");
+        return 2;
+    }
+    let mask: u8 = if bits == 8 { 255 } else { ((1u32 << bits) - 1) as u8 };
+
+    // state carried from block to block, like the harvester's Live record
+    let (mut last, mut run, mut rfails) = (256u32, 0u32, 0u64);
+    let (mut pos, mut reference, mut hits, mut afails) = (0u32, 0u32, 0u32, 0u64);
+    let mut total: u64 = 0;
+    let mut n: u64 = 0;
+    let mut buffer = [0u8; 4096];
+    loop {
+        // TODO: io::read may return fewer bytes than asked; a short read just makes a short
+        // block, which changes only how the per-block lines are cut, never the totals.
+        let count = match io::read(INPUT, buffer.split_at_mut(block as usize).0) {
+            Ok(c) => c,
+            Err(_) => return 1,
+        };
+        if count == 0 {
+            break;
+        }
+        let chunk = buffer.split_at_mut(count).0;
+        for b in chunk.iter_mut() {
+            *b = *b & mask;
+        }
+        // TODO(proof): the overflow requires need total < 2^64 - 4096; a 2^64-sample stream
+        // is out of reach, but say so with a check rather than leave the goal open.
+        if total > 18446744073709547519 || n == 18446744073709551615 {
+            return 1;
+        }
+        // The block functions' contracts, checked here rather than carried as loop invariants.
+        // None of these can be false for a state the functions themselves returned.
+        if count > 4096 || run >= rct_cut || last > 256 || pos >= w || hits > w
+            || rfails > 18446744073709547519 || afails > 18446744073709547519 {
+            return 1;
+        }
+        let before = (rfails, afails);
+        let (l2, r2, f2) = rct::rct_block(chunk, rct_cut, last, run, rfails);
+        let (p2, ref2, h2, g2) = apt::apt_block(chunk, w, apt_cut, pos, reference, hits, afails);
+        last = l2; run = r2; rfails = f2;
+        pos = p2; reference = ref2; hits = h2; afails = g2;
+        let healthy = rfails == before.0 && afails == before.1;
+        println!("{{\"block\":{},\"samples\":{},\"rct_fails\":{},\"apt_fails\":{},\"healthy\":{}}}",
+                 n, count, if rfails >= before.0 { rfails - before.0 } else { 0 },
+                 if afails >= before.1 { afails - before.1 } else { 0 }, healthy);
+        total += count as u64;
+        n += 1;
+    }
+    println!("{{\"total\":true,\"samples\":{},\"rct_cut\":{},\"apt_cut\":{},\"rct_fails\":{},\"apt_fails\":{},\"healthy\":{}}}",
+             total, rct_cut, apt_cut, rfails, afails, rfails == 0 && afails == 0);
+    0
+}

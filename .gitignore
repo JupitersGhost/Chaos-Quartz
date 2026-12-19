@@ -1,0 +1,16 @@
+*.bin
+data/
+dumps/
+keys/
+.env
+secrets.h
+__pycache__/
+tests/reports/
+tests/tu01
+tests/drbg
+julia/logs/
+julia/results/cache/
+rattle/validator/bazel-*
+rattle/validator/build/
+rattle/validator/rattle-src
+target/

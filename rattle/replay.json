@@ -1,0 +1,366 @@
+{
+ "files": [
+  {
+   "file": "data/gpu-rx470-clock-noshift.bin",
+   "bits": 8,
+   "h": 3.3912,
+   "rct_cut": 10,
+   "apt_cut": 94,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/gpu-rx470-clock.bin",
+   "bits": 8,
+   "h": 7.1608,
+   "rct_cut": 6,
+   "apt_cut": 21,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/gpu-rx470-raw.bin",
+   "bits": 8,
+   "h": 6.0,
+   "rct_cut": 6,
+   "apt_cut": 31,
+   "rct_fails": 30,
+   "apt_fails": 1074,
+   "agree": true
+  },
+  {
+   "file": "data/gpu-w5500-clock-igpubusy.bin",
+   "bits": 8,
+   "h": 7.1063,
+   "rct_cut": 6,
+   "apt_cut": 21,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/gpu-w5500-clock-load.bin",
+   "bits": 8,
+   "h": 7.1942,
+   "rct_cut": 6,
+   "apt_cut": 20,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/gpu-w5500-clock-perwave32.bin",
+   "bits": 8,
+   "h": 0.9917,
+   "rct_cut": 32,
+   "apt_cut": 325,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/gpu-w5500-clock-restart.bin",
+   "bits": 8,
+   "h": 6.0,
+   "rct_cut": 6,
+   "apt_cut": 31,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/gpu-w5500-clock-warm.bin",
+   "bits": 8,
+   "h": 7.0546,
+   "rct_cut": 6,
+   "apt_cut": 21,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/gpu-w5500-clock.bin",
+   "bits": 8,
+   "h": 7.0244,
+   "rct_cut": 6,
+   "apt_cut": 22,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/gpu-w5500-ticket.bin",
+   "bits": 8,
+   "h": 6.0,
+   "rct_cut": 6,
+   "apt_cut": 31,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/p4-adc-d7.bin",
+   "bits": 8,
+   "h": 2.4331,
+   "rct_cut": 14,
+   "apt_cut": 152,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/p4-camera-d8.bin",
+   "bits": 8,
+   "h": 7.2837,
+   "rct_cut": 6,
+   "apt_cut": 20,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/p4-camera-restart-FAILED-blankframes.bin",
+   "bits": 8,
+   "h": 6.0,
+   "rct_cut": 6,
+   "apt_cut": 31,
+   "rct_fails": 57900,
+   "apt_fails": 562,
+   "agree": true
+  },
+  {
+   "file": "data/p4-camera-restart-d1.bin",
+   "bits": 8,
+   "h": 6.0,
+   "rct_cut": 6,
+   "apt_cut": 31,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/p4-mic-d1.bin",
+   "bits": 8,
+   "h": 7.4378,
+   "rct_cut": 6,
+   "apt_cut": 19,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/p4-mic-d6.bin",
+   "bits": 8,
+   "h": 7.1075,
+   "rct_cut": 6,
+   "apt_cut": 21,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/p4-mic-restart-d1.bin",
+   "bits": 8,
+   "h": 6.0,
+   "rct_cut": 6,
+   "apt_cut": 31,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "data/p4-timing-d2.bin",
+   "bits": 8,
+   "h": 6.2278,
+   "rct_cut": 6,
+   "apt_cut": 28,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/alc892-20261216-052656.bin",
+   "bits": 4,
+   "h": 3.55,
+   "rct_cut": 10,
+   "apt_cut": 87,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/cam-20261216-055940.bin",
+   "bits": 4,
+   "h": 0.29,
+   "rct_cut": 105,
+   "apt_cut": 467,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/jitter-20261216-150711.bin",
+   "bits": 8,
+   "h": 2.63,
+   "rct_cut": 13,
+   "apt_cut": 137,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/jitter-20261216-150819.bin",
+   "bits": 8,
+   "h": 2.63,
+   "rct_cut": 13,
+   "apt_cut": 137,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/jitter-20261216-153528.bin",
+   "bits": 8,
+   "h": 2.63,
+   "rct_cut": 13,
+   "apt_cut": 137,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/jitter-20261216-153531.bin",
+   "bits": 8,
+   "h": 2.63,
+   "rct_cut": 13,
+   "apt_cut": 137,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/mic-cam-20261216-060127.bin",
+   "bits": 8,
+   "h": 3.5,
+   "rct_cut": 10,
+   "apt_cut": 89,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/mic-usb-20261216-052349.bin",
+   "bits": 8,
+   "h": 3.67,
+   "rct_cut": 10,
+   "apt_cut": 82,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/rdrand-20261216-051236.bin",
+   "bits": 8,
+   "h": 7.06,
+   "rct_cut": 6,
+   "apt_cut": 21,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/rdseed-20261216-051236.bin",
+   "bits": 8,
+   "h": 7.2,
+   "rct_cut": 6,
+   "apt_cut": 20,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/restart-alc892-20261216-063131.bin",
+   "bits": 4,
+   "h": 3.5717,
+   "rct_cut": 10,
+   "apt_cut": 86,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/restart-hdd-20261216-190723.bin",
+   "bits": 8,
+   "h": 7.2726,
+   "rct_cut": 6,
+   "apt_cut": 20,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/restart-jitter-20261216-150746.bin",
+   "bits": 8,
+   "h": 4.5365,
+   "rct_cut": 8,
+   "apt_cut": 55,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/restart-jitter-20261216-153554.bin",
+   "bits": 8,
+   "h": 7.4519,
+   "rct_cut": 6,
+   "apt_cut": 19,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/restart-mic-cam-20261216-061506.bin",
+   "bits": 8,
+   "h": 4.1188,
+   "rct_cut": 9,
+   "apt_cut": 67,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/restart-mic-usb-20261216-060701.bin",
+   "bits": 8,
+   "h": 3.7432,
+   "rct_cut": 10,
+   "apt_cut": 79,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/restart-tpm-20261216-063934.bin",
+   "bits": 8,
+   "h": 7.0739,
+   "rct_cut": 6,
+   "apt_cut": 21,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  },
+  {
+   "file": "dumps/tpm-20261216-050943.bin",
+   "bits": 8,
+   "h": 6.63,
+   "rct_cut": 6,
+   "apt_cut": 25,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "agree": true
+  }
+ ],
+ "agree": 36,
+ "differ": 0
+}

@@ -1,0 +1,51 @@
+// Chaos Quartz: SP 800-90B 4.4.2 Adaptive Proportion Test, exactly as the Nim harvester runs it.
+//
+// DRAFT, not compiled yet. Same models as rct.rt (docs/REFERENCE.md "A loop").
+//
+// Window W = 512 for samples wider than one bit, 1024 for one-bit samples. The cutoff is
+// 1 + the smallest k with P(X <= k) >= 1 - alpha, X ~ Binomial(W - 1, 2^-H)
+// (tessa-harvest/score.nim:52). A binomial quantile is hard to prove, so Julia computes it and
+// the program takes it as a number. The proof covers the counting given that number.
+
+/// The state is (position in the window, reference sample, hits, failures).
+#[total]
+pub fn apt_block(samples: &[u8], w: u32, cut: u32, pos: u32, reference: u32, hits: u32, fails: u64)
+    -> (u32, u32, u32, u64)
+    requires { 2 ≤ cut × cut ≤ w }
+    requires { pos < w × hits ≤ w × w ≤ 1048576 }
+    requires { fails + length samples.now ≤ 18446744073709551615 }
+    ensures { result ≡ specs.apt_fold w cut (pos , reference , hits , fails) samples.now }
+{
+    let mut p = pos;
+    let mut rf = reference;
+    let mut h = hits;
+    let mut f = fails;
+    for &x in samples {
+        let v = x as u32;
+        if p == 0 {
+            rf = v;
+            h = 1;
+        } else if v == rf && h < w {
+            // h counts hits inside the window, so h <= p < w always holds from a fresh start;
+            // the h < w test only stops the proof from having to carry that fact.
+            h += 1;
+            if h == cut {
+                f += 1;
+            }
+        }
+        p = if p + 1 >= w { 0 } else { p + 1 };
+    }
+    (p, rf, h, f)
+}
+
+/// From a fresh start, the number of failures is the number of windows (the last may be
+/// short) whose first sample appears at least `cut` times in that window.
+#[total]
+pub fn apt_fails(samples: &[u8], w: u32, cut: u32) -> u64
+    requires { 2 ≤ cut × cut ≤ w × w ≤ 1048576 }
+    requires { length samples.now ≤ 18446744073709551615 }
+    // TODO(proof), not yet checked: ensures { result ≡ specs.count_windows w cut samples.now }
+{
+    let (_, _, _, f) = apt_block(samples, w, cut, 0, 0, 0, 0);
+    f
+}

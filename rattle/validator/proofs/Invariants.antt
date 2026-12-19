@@ -1,0 +1,35 @@
+-- Loop invariants for rct_block and apt_block.
+-- DRAFT, not checked yet. Modelled on docs/REFERENCE.md "A loop" (count_above-given, `loop-x`,
+-- `now.x-iterator` = what is left of the slice) and tests/programs/cat/proofs/Invariants.antt.
+-- The idea for both: folding the rest of the slice from the current state gives the same answer
+-- as folding the whole slice from the starting state. When the rest is empty, that IS the
+-- ensures. The bounds parts keep `r + 1`, `h + 1` and `f + 1` from overflowing.
+
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.quartz_health.crate.given use rct-rct_block-given, apt-apt_block-given
+from Rattle.quartz_health.specs use rct_fold, apt_fold, NONE
+from Prim.Native.Nat use ◌+◌, ◌<◌, ◌≤◌
+from native.List use length
+from std.Path use ◌≡◌
+
+-- Field names are the ones the checker printed for rct-rct_block-loop-x: the locals l, r, f, the
+-- iterator x-iterator (what is left of the slice), and args (the call's arguments).
+abbrev pub rct-rct_block {𝓁} : rct-rct_block-given {𝓁, _}
+rct-rct_block = record {
+  loop-x = λ now.
+    (rct_fold now.cut (now.l , now.r , now.f) now.x-iterator
+       ≡ rct_fold now.cut (now.args.last , now.args.run , now.args.fails) now.args.samples.now)
+    × (now.r < now.cut) × (now.l ≤ NONE)
+    × (now.f + length now.x-iterator ≤ now.args.fails + length now.args.samples.now);
+}
+
+abbrev pub apt-apt_block {𝓁} : apt-apt_block-given {𝓁, _}
+apt-apt_block = record {
+  loop-x = λ now.
+    (apt_fold now.w now.cut (now.p , now.rf , now.h , now.f) now.x-iterator
+       ≡ apt_fold now.w now.cut (now.args.pos , now.args.reference , now.args.hits , now.args.fails) now.args.samples.now)
+    × (now.p < now.w) × (now.h ≤ now.w)
+    × (now.f + length now.x-iterator ≤ now.args.fails + length now.args.samples.now);
+}
