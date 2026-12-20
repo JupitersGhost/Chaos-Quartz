@@ -214,4 +214,6 @@ Apache-2.0, see `LICENSE`.
 - This is a periodically synced snapshot of a private workspace, made by an export script that
   keeps an allowlist of files and removes machine paths, addresses and IDs. Paths in the code
   point at the author's layout under `~`; adjust them for yours.
+- "NIST tests" here means NIST's published methods and tools run by the author. This is not a
+  NIST validation: there is no CMVP or ESV certificate, and none is claimed.
 - No raw samples, keys or device credentials are in this repository.
