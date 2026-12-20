@@ -172,10 +172,11 @@ To build it, link your Rattle checkout next to the module: `ln -s /path/to/rattl
   both cards) and, when idle, the GPU race sources. The race backs off whenever anything else
   uses the card.
 - **Boards:** a Waveshare ESP32-P4 ("ChaosWatcher", RISC-V) with its own sensors and
-  post-quantum link, and ESP32 boards for Wi-Fi CSI sensing (Xtensa). Both boards run their
-  firmware today, written in C on ESP-IDF: the ChaosWatcher samples its sensors, conditions them
-  with SHA3-512 and speaks the CWL1 post-quantum link; the sensor streams channel state
-  information. The Rust/Embassy versions are the next step.
+  post-quantum link, and ESP32 boards for Wi-Fi CSI sensing (Xtensa). The ChaosWatcher runs C
+  firmware on ESP-IDF (in `firmware/chaoswatcher-p4/`): it samples its sensors, conditions them
+  with SHA3-512 and speaks the CWL1 post-quantum link. It stays C until Embassy supports the P4.
+  The CSI sensor ran C on ESP-IDF too and has been rewritten in Rust/Embassy
+  (`embassy/csi-sensor/`, same wire format); that build is going onto the board next.
 
 ## Folders
 
@@ -184,7 +185,8 @@ To build it, link your Rattle checkout next to the module: `ln -s /path/to/rattl
 | `nim/` | Nim | The harvester: samplers, health tests, credit, pool, conditioning, socket. |
 | `julia/` | Julia | The statistical validator and its results (`julia/results/`). |
 | `rattle/` | Rattle | The proved health tests and the replay harness. |
-| `embassy/` | Rust + Embassy | The Rust/Embassy port of the board firmware, starting from a project that builds. The firmware running on the boards today is C on ESP-IDF (not in this snapshot yet). |
+| `firmware/chaoswatcher-p4/` | C (ESP-IDF) | The firmware running on the ESP32-P4 ChaosWatcher: sensor sources, on-board health tests and SHA3-512, CHVS framing, the CWL1 post-quantum link, dashboard. Wi-Fi credentials and keys are not included. |
+| `embassy/` | Rust + Embassy | `csi-sensor/`: the ESP32 CSI sensor firmware, rewritten in Embassy. `quartz-blinky/`: the starter project. |
 | `tests/` | C, Python, shell | The output test suites, the capture tool and the HMAC_DRBG. |
 
 ## The control room
@@ -207,7 +209,7 @@ A read-only page on the lab's private network that shows the harvester live.
 - Finish the two remaining Rattle theorems (the folds against the plain-English 90B definitions).
 - Complete the 1 GiB capture and run SmallCrush on the pool's own output. (Crush and BigCrush
   need 128 GiB and 1 TiB, years of output at 2.3 kB/s, which is why they run on the DRBG.)
-- Port the running C board firmware to Embassy (Rust), and add a third board.
+- Run the Embassy CSI sensor on the board, port the P4 to Embassy once it is supported, and add a third board.
 - Offer the pool as an entropy service over a post-quantum channel (ML-KEM-1024, ML-DSA-87,
   SLH-DSA), with NIST ACVP vectors for FIPS 203, 204 and 205.
 

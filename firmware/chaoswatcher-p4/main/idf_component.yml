@@ -1,0 +1,23 @@
+﻿## IDF Component Manager Manifest
+## https://docs.espressif.com/projects/idf-component-manager/
+
+dependencies:
+  idf:
+    version: ">=5.3.0"
+
+  ## WiFi/BT radio lives on the C6 coprocessor â€” esp_wifi_remote shims
+  ## the standard esp_wifi API over the SDIO hosted link on the P4.
+  espressif/esp_wifi_remote:
+    version: "*"
+
+
+
+  ## Camera controller (MIPI-CSI)
+  espressif/esp_cam_sensor:
+    version: ">=0.5.0"
+
+  ## mDNS / .local hostname discovery
+  espressif/mdns:
+    version: ">=1.8.0"
+
+

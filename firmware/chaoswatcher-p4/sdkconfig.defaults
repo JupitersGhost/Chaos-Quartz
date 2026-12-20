@@ -1,0 +1,141 @@
+# ──────────────────────────────────────────────
+# ChaosWatcher — sdkconfig.defaults
+# Target: ESP32-P4 + ESP32-C6-MINI-1 (WiFi 6)
+# ──────────────────────────────────────────────
+
+# Target chip
+CONFIG_IDF_TARGET="esp32p4"
+
+# Partition table
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions/partitions.csv"
+
+# Flash — 32MB NOR
+CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+
+# PSRAM — 32MB onboard
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=4096
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=65536
+# lwIP/WiFi buffers deliberately stay in INTERNAL RAM.
+# With this on, lwIP's control structures (including the sys_timeo
+# list) share the PSRAM heap with the camera's multi-hundred-KB DMA
+# target buffers. Any overrun there lands on lwIP and surfaces as an
+# unexplained load fault in igmp_tmr/sys_untimeout on the tcpip task,
+# nowhere near the actual culprit. Internal RAM is affordable here
+# (~500 KB free) and keeps the two apart.
+# CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP is not set
+
+# CPU — dual-core RISC-V HP
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_400=y
+
+# WiFi (via C6 coprocessor over SDIO)
+CONFIG_ESP_WIFI_ENABLED=y
+CONFIG_ESP_WIFI_SOFTAP_SUPPORT=y
+CONFIG_ESP_WIFI_NAN_ENABLE=n
+
+# Passive BLE observer (via C6 coprocessor over Hosted VHCI / SDIO)
+CONFIG_BT_ENABLED=y
+CONFIG_BT_CONTROLLER_DISABLED=y
+CONFIG_BT_BLUEDROID_ENABLED=n
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_MEM_ALLOC_MODE_INTERNAL=n
+CONFIG_BT_NIMBLE_MEM_ALLOC_MODE_EXTERNAL=y
+CONFIG_BT_NIMBLE_TRANSPORT_UART=n
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=y
+CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=n
+CONFIG_BT_NIMBLE_ROLE_BROADCASTER=n
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=y
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+CONFIG_ESP_HOSTED_ENABLE_BT_NIMBLE=y
+CONFIG_ESP_HOSTED_NIMBLE_HCI_VHCI=y
+# Keep Hosted SDIO/transport mempools in DMA-capable PSRAM so pre-scheduler
+# internal RAM (RETENT_RAM) has plenty of headroom for FreeRTOS startup.
+CONFIG_ESP_HOSTED_MEMPOOL_PREFER_SPIRAM=y
+
+# LWIP
+CONFIG_LWIP_MAX_SOCKETS=16
+CONFIG_LWIP_SO_RCVBUF=y
+CONFIG_LWIP_TCP_SND_BUF_DEFAULT=32768
+CONFIG_LWIP_TCP_WND_DEFAULT=32768
+CONFIG_LWIP_TCP_RECVMBOX_SIZE=16
+CONFIG_LWIP_TCPIP_RECVMBOX_SIZE=64
+
+# HTTP Server
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+CONFIG_HTTPD_MAX_URI_LEN=512
+CONFIG_HTTPD_WS_SUPPORT=y
+
+# SD/MMC — SDIO 3.0
+CONFIG_SOC_SDMMC_HOST_SUPPORTED=y
+
+# FreeRTOS
+CONFIG_FREERTOS_HZ=1000
+CONFIG_FREERTOS_TIMER_TASK_STACK_DEPTH=4096
+CONFIG_FREERTOS_USE_TRACE_FACILITY=y
+CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
+
+# Log level
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# Task watchdog
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+
+# SPIFFS for web assets
+CONFIG_SPIFFS_MAX_PARTITIONS=3
+
+# mDNS
+CONFIG_MDNS_MAX_SERVICES=8
+
+# ── ChaosWatcher entropy harvester ──────────────────────────────────
+# Conditioning width. SHA3-512 with a 4096-byte pool = 64:1 ratio.
+CONFIG_CW_ENTROPY_SHA3_512=y
+
+# Claimed per-source min-entropy (bits/byte x100). Drives the RCT/APT
+# cutoffs AND caps credit. 400 = 4.00, conservative for sensor LSBs.
+CONFIG_CW_ENTROPY_H_CLAIM_X100=400
+
+# The real quality gate: credited min-entropy bits required per pool.
+# 1024 = 2x the SHA3-512 output width.
+CONFIG_CW_ENTROPY_MIN_CREDIT_BITS=1024
+
+# Secondary coarse gate on RAW pool Shannon (x100). Kept low on purpose:
+# raw sensor LSBs are not expected to look uniform, and Shannon is
+# bounded by sample count (4096 samples of true random average 7.955,
+# but 256 samples average only 7.176 and never exceed ~7.35).
+CONFIG_CW_ENTROPY_MIN_SHANNON_X100=200
+
+# CHVS delivery over Kagura mesh ingest (TCP; peer identity IS the port,
+# so this port must be unique to this node in Kagura's harvest.json).
+CONFIG_CW_ENTROPY_SINK_HOST="kagura"
+CONFIG_CW_ENTROPY_SINK_PORT=47001
+CONFIG_CW_ENTROPY_VIAL_ID="chaoswatcher-1"
+CONFIG_CW_ENTROPY_FRAME_TTL_MS=30000
+CONFIG_CW_ENTROPY_PUSH_INTERVAL_MS=0
+CONFIG_CW_ENTROPY_WIRE_CHVS=y
+
+# ADC entropy taps. MUST avoid GPIO14-19 — that is the SDIO bus to the C6
+# WiFi coprocessor (D0-D3, CLK, CMD). Sampling one of those pins kills the
+# link and reboots the P4. ADC1 is GPIO16-23, so 20-23 are the usable ones.
+CONFIG_CW_ADC_GPIO_0=20
+CONFIG_CW_ADC_GPIO_1=21
+CONFIG_CW_ADC_GPIO_2=22
+
+# OV5647 (Arducam 5MP RPi-style module on the MIPI-CSI ribbon).
+# The driver was NOT compiled in before, so no sensor bring-up was even
+# possible. Its MIPI modes are 800x1280 / 800x640 / 800x800 RAW8 and
+# 1920x1080 / 1280x960 RAW10 — note there is NO 1280x720 mode, which is
+# what cw_camera.c currently configures the CSI receiver for.
+CONFIG_CAMERA_OV5647=y
+CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y
+CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y
+CONFIG_CAMERA_OV5647_MIPI_RAW10_1280X960_BINNING_45FPS=y
+CONFIG_CAMERA_OV5647_MIPI_DEFAULT_FMT_RAW8_800X800_50FPS=y
+
+# ChaosWatcher: camera subsystem. Absent from a stale sdkconfig the
+# CONFIG_CW_CAMERA_ENABLE guard in cw_sources_init() evaluates false and
+# cw_camera_init() is never compiled in - silent "no video" with no error.
+CONFIG_CW_CAMERA_ENABLE=y

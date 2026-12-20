@@ -1,0 +1,293 @@
+menu "ChaosWatcher Configuration"
+
+    comment "── Network ──"
+
+    config CW_WIFI_SSID
+        string "WiFi SSID"
+        default ""
+        help
+            WiFi network name to connect to (via the C6 coprocessor).
+
+    config CW_WIFI_PASSWORD
+        string "WiFi Password"
+        default ""
+        help
+            WiFi password. Leave blank for open networks.
+
+    config CW_HOSTNAME
+        string "mDNS Hostname"
+        default "chaoswatcher"
+        help
+            Device will be reachable at <hostname>.local
+
+    comment "── Camera ──"
+
+    config CW_CAMERA_ENABLE
+        bool "Enable camera (MIPI-CSI + sensor)"
+        default y
+        help
+            Turn this off to bring the node up with NO camera at all. The
+            mic, motion detection, entropy harvester, dashboard and CHVS
+            delivery are unaffected — useful for isolating whether a fault
+            belongs to the camera path or is systemic.
+
+    config CW_CAMERA_FRAME_WIDTH
+        int "Camera frame width"
+        default 1280
+
+    config CW_CAMERA_FRAME_HEIGHT
+        int "Camera frame height"
+        default 720
+
+    config CW_CAMERA_FPS
+        int "Camera target FPS"
+        default 15
+        range 1 30
+
+    comment "── Motion ──"
+
+    config CW_MOTION_THRESHOLD
+        int "Motion detection threshold (0-255)"
+        default 25
+        range 5 200
+        help
+            Pixel difference threshold. Lower = more sensitive.
+
+    config CW_MOTION_MIN_CHANGED_PCT
+        int "Motion minimum changed pixel percentage"
+        default 5
+        range 1 50
+
+    comment "── Microphone ──"
+
+    config CW_MIC_SAMPLE_RATE
+        int "Microphone sample rate (Hz)"
+        default 16000
+        range 8000 48000
+
+    config CW_STREAM_MAX_CLIENTS
+        int "Maximum simultaneous MJPEG stream clients"
+        default 3
+        range 1 8
+
+    comment "── Entropy Harvester ──"
+
+    config CW_ENTROPY_ENABLE
+        bool "Enable entropy harvesting"
+        default y
+        help
+            Enable the entropy harvesting subsystem (sources -> pool ->
+            SHA3 conditioning -> push to Akari/Kagura sink).
+
+    config CW_ENTROPY_SINK_HOST
+        string "Kagura mesh ingest host"
+        default "kagura"
+        depends on CW_ENTROPY_ENABLE
+        help
+            Hostname or IP of the Kagura harvest daemon's mesh ingest.
+            Set this to the Headscale/Tailscale name so entropy never
+            leaves the tailnet.
+
+    config CW_ENTROPY_SINK_PORT
+        int "Kagura mesh ingest port"
+        default 47001
+        range 1 65535
+        depends on CW_ENTROPY_ENABLE
+        help
+            The TCP port Kagura has bound for THIS node in harvest.json's
+            incoming.ports.
+
+            Peer identity on Kagura IS the port: each configured port maps
+            to a client_N slot in its stats. Two nodes must never share a
+            port, and Kagura serves one peer per port at a time, so this
+            firmware holds exactly one connection to it.
+
+    config CW_ENTROPY_VIAL_ID
+        string "CHVS vial_id"
+        default "chaoswatcher-1"
+        depends on CW_ENTROPY_ENABLE
+        help
+            Free-form node/batch label carried in every frame's meta JSON.
+            Kagura renders it as the peer note "chvs:<peer>:<vial_id>".
+            Akari uses values like "akari-1".
+
+    config CW_ENTROPY_FORWARD_URL
+        string "Legacy HTTP sink URL (RAW_HTTP mode only)"
+        default "http://ingest-host:8080/ingest"
+        depends on CW_ENTROPY_ENABLE
+        help
+            Only used when the wire format is RAW_HTTP. Ignored in
+            CHVS_TCP mode.
+
+    config CW_ENTROPY_PUSH_INTERVAL_MS
+        int "Minimum gap between sends (ms, 0 = stream freely)"
+        default 0
+        range 0 600000
+        depends on CW_ENTROPY_ENABLE
+        help
+            0 means send each frame as soon as it is produced. That is
+            the right default for CHVS_TCP: a frame is a few hundred
+            bytes and the connection is persistent, so throttling only
+            ages frames out of the queue for no benefit.
+
+            Raise it only if a sink needs rate limiting.
+
+    config CW_ENTROPY_FRAME_TTL_MS
+        int "Frame time-to-live (ms)"
+        default 30000
+        range 1000 600000
+        depends on CW_ENTROPY_ENABLE
+        help
+            Queued frames older than this are discarded instead of being
+            delivered. Bounds queue growth while the sink is unreachable
+            and guarantees the sink never receives entropy so stale it is
+            useless.
+
+    choice CW_ENTROPY_WIRE_DEFAULT
+        prompt "Default wire format"
+        default CW_ENTROPY_WIRE_CHVS
+        depends on CW_ENTROPY_ENABLE
+        help
+            CHVS_TCP streams framed CHVS records over one persistent TCP
+            connection — what kagura-harvest-rs mesh ingest expects.
+            RAW_HTTP reproduces the pre-v0.3 behaviour (HTTP POST of bare
+            conditioned bytes) for a sink that has not been updated.
+            Switchable at runtime from the dashboard.
+
+        config CW_ENTROPY_WIRE_CHVS
+            bool "CHVS over TCP (Kagura mesh)"
+        config CW_ENTROPY_WIRE_RAW
+            bool "RAW conditioned bytes over HTTP (legacy)"
+    endchoice
+
+    config CW_ENTROPY_WIRE_FMT
+        int
+        default 0 if CW_ENTROPY_WIRE_CHVS
+        default 1 if CW_ENTROPY_WIRE_RAW
+
+    choice CW_ENTROPY_SHA3_DEFAULT
+        prompt "Default SHA3 conditioning width"
+        default CW_ENTROPY_SHA3_512
+        depends on CW_ENTROPY_ENABLE
+        help
+            Output width of the SHA3 conditioner. Switchable at runtime
+            from the dashboard; this is just the boot default.
+
+        config CW_ENTROPY_SHA3_256
+            bool "SHA3-256 (32-byte output)"
+        config CW_ENTROPY_SHA3_512
+            bool "SHA3-512 (64-byte output)"
+    endchoice
+
+    config CW_ENTROPY_SHA3_BITS
+        int
+        default 256 if CW_ENTROPY_SHA3_256
+        default 512 if CW_ENTROPY_SHA3_512
+
+    comment "── ADC entropy pins (floating / unconnected GPIO) ──"
+
+    config CW_ADC_CH_COUNT
+        int "Number of floating ADC channels wired"
+        default 3
+        range 0 6
+        depends on CW_ENTROPY_ENABLE
+        help
+            How many unconnected ADC-capable GPIOs you have wired as
+            analog-noise entropy taps. 2-3 is typical.
+
+    config CW_ADC_GPIO_0
+        int "ADC entropy GPIO #0"
+        default 20
+        depends on CW_ENTROPY_ENABLE
+        help
+            An ADC-capable GPIO left FLOATING (physically unconnected).
+
+            !! DO NOT USE GPIO14-19 ON THIS BOARD !!
+            Those are the SDIO bus to the ESP32-C6 WiFi coprocessor:
+                D0[14] D1[15] D2[16] D3[17] CLK[18] CMD[19]
+            Configuring one as an ADC input reassigns the pad away from
+            SDIO. The first conversion corrupts the bus, esp_hosted
+            reports "Unrecoverable host sdio state", and the P4 reboots
+            about half a second after harvesting starts.
+
+            ESP32-P4 ADC1 covers GPIO16-23, so only GPIO20-23 (channels
+            4-7) are usable here. Verify against your board that they are
+            actually broken out and unconnected — a pin tied to a rail or
+            a peripheral produces a constant value, not noise, and the
+            repetition-count health test will (correctly) reject it.
+
+    config CW_ADC_GPIO_1
+        int "ADC entropy GPIO #1"
+        default 21
+        depends on CW_ENTROPY_ENABLE
+
+    config CW_ADC_GPIO_2
+        int "ADC entropy GPIO #2"
+        default 22
+        depends on CW_ENTROPY_ENABLE
+
+    comment "── Entropy accounting + quality gate ──"
+
+    config CW_ENTROPY_H_CLAIM_X100
+        int "Claimed per-source min-entropy (x100, e.g. 400 = 4.00 bits/byte)"
+        default 400
+        range 25 800
+        depends on CW_ENTROPY_ENABLE
+        help
+            The per-symbol min-entropy each Tier-1 source is claimed to
+            deliver, per NIST SP 800-90B. This single number does two
+            jobs, so it must be set honestly:
+
+              * RCT and APT cutoffs are derived from it. At 4.00 the
+                cutoffs are RCT=6 and APT=62-of-512. Claim more than a
+                source delivers and you get constant false alarms; claim
+                less and the health tests stop catching real failures.
+              * Credit is capped at it. A source measuring 6.9 bits/byte
+                is still only credited 4.00 while the claim says 4.00.
+
+            4.00 is deliberately conservative for sensor-LSB sources.
+            Raise it only with captured data supporting the claim.
+
+    config CW_ENTROPY_MIN_CREDIT_BITS
+        int "Minimum credited min-entropy per pool (bits)"
+        default 1024
+        range 128 32768
+        depends on CW_ENTROPY_ENABLE
+        help
+            A pool must carry at least this many credited min-entropy
+            bits before it is conditioned and emitted. This is the real
+            quality gate.
+
+            SP 800-90B requires materially more min-entropy in than bits
+            out. 1024 is 2x the 512-bit SHA3-512 output. With a 4096-byte
+            pool that is met whenever credited entropy averages 0.25
+            bits/byte or better, so it passes easily on healthy sources
+            and fails hard when sources degrade.
+
+    config CW_ENTROPY_MIN_SHANNON_X100
+        int "Catastrophic-failure tripwire on RAW POOL Shannon (x100)"
+        default 200
+        range 0 800
+        depends on CW_ENTROPY_ENABLE
+        help
+            A last-resort tripwire, NOT the quality gate. 200 = 2.00
+            bits/byte. Set 0 to disable entirely.
+
+            The real gate is CW_ENTROPY_MIN_CREDIT_BITS, which is
+            expressed in credited MIN-ENTROPY — the only quantity NIST
+            SP 800-90B lets you spend. Shannon entropy is always >= min-
+            entropy, so a Shannon threshold is not a redundant check, it
+            is a STRICTER one applied to the wrong quantity, and it will
+            veto pools the entropy accounting has already approved.
+
+            Measured on real hardware: floating-ADC taps produced
+            Shannon 5.85 with 90B MCV min-entropy 4.35. Those are
+            mutually consistent and the pool carried 16384 credited bits
+            into a 512-bit SHA3-512 output — a 32x conditioning margin.
+            A 6.00 Shannon floor rejected every one of those blocks.
+
+            Keep this low. Its only job is to catch a source wedged at a
+            constant, and the repetition-count test already does that
+            faster.
+
+endmenu
