@@ -172,8 +172,10 @@ To build it, link your Rattle checkout next to the module: `ln -s /path/to/rattl
   both cards) and, when idle, the GPU race sources. The race backs off whenever anything else
   uses the card.
 - **Boards:** a Waveshare ESP32-P4 ("ChaosWatcher", RISC-V) with its own sensors and
-  post-quantum link, and ESP32 boards for Wi-Fi CSI sensing (Xtensa, firmware moving to
-  Embassy/Rust).
+  post-quantum link, and ESP32 boards for Wi-Fi CSI sensing (Xtensa). Both boards run their
+  firmware today, written in C on ESP-IDF: the ChaosWatcher samples its sensors, conditions them
+  with SHA3-512 and speaks the CWL1 post-quantum link; the sensor streams channel state
+  information. The Rust/Embassy versions are the next step.
 
 ## Folders
 
@@ -182,7 +184,7 @@ To build it, link your Rattle checkout next to the module: `ln -s /path/to/rattl
 | `nim/` | Nim | The harvester: samplers, health tests, credit, pool, conditioning, socket. |
 | `julia/` | Julia | The statistical validator and its results (`julia/results/`). |
 | `rattle/` | Rattle | The proved health tests and the replay harness. |
-| `embassy/` | Rust + Embassy | ESP32 firmware (early: a template that builds). |
+| `embassy/` | Rust + Embassy | The Rust/Embassy port of the board firmware, starting from a project that builds. The firmware running on the boards today is C on ESP-IDF (not in this snapshot yet). |
 | `tests/` | C, Python, shell | The output test suites, the capture tool and the HMAC_DRBG. |
 
 ## The control room
@@ -201,7 +203,7 @@ A read-only page on the lab's private network that shows the harvester live.
 - Finish the two remaining Rattle theorems (the folds against the plain-English 90B definitions).
 - Complete the 1 GiB capture and run SmallCrush on the pool's own output. (Crush and BigCrush
   need 128 GiB and 1 TiB, years of output at 2.3 kB/s, which is why they run on the DRBG.)
-- Move the ESP32 sensor firmware to Embassy (Rust), and add a third board.
+- Port the running C board firmware to Embassy (Rust), and add a third board.
 - Offer the pool as an entropy service over a post-quantum channel (ML-KEM-1024, ML-DSA-87,
   SLH-DSA), with NIST ACVP vectors for FIPS 203, 204 and 205.
 
