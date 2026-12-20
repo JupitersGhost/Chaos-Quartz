@@ -1,4 +1,7 @@
 {
+ "binary": "quartz-health-proved",
+ "binary_sha256": "d89b730b5cbe5cdc0c327a624dec05aeaf8bc6beb6afaabb4ec0cdcebf8bfcb7",
+ "compared": "rattle binary, daemon.nim feedHealth (compiled verbatim), python re-implementation",
  "files": [
   {
    "file": "data/gpu-rx470-clock-noshift.bin",
@@ -8,6 +11,9 @@
    "apt_cut": 94,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -18,6 +24,9 @@
    "apt_cut": 21,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -28,6 +37,9 @@
    "apt_cut": 31,
    "rct_fails": 30,
    "apt_fails": 1074,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -38,6 +50,9 @@
    "apt_cut": 21,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -48,6 +63,9 @@
    "apt_cut": 20,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -58,6 +76,9 @@
    "apt_cut": 325,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -68,6 +89,9 @@
    "apt_cut": 31,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -78,6 +102,9 @@
    "apt_cut": 21,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -88,6 +115,9 @@
    "apt_cut": 22,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -98,6 +128,9 @@
    "apt_cut": 31,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -108,6 +141,9 @@
    "apt_cut": 152,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -118,6 +154,9 @@
    "apt_cut": 20,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -128,6 +167,9 @@
    "apt_cut": 31,
    "rct_fails": 57900,
    "apt_fails": 562,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -138,6 +180,9 @@
    "apt_cut": 31,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -148,6 +193,9 @@
    "apt_cut": 19,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -158,6 +206,9 @@
    "apt_cut": 21,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -168,6 +219,9 @@
    "apt_cut": 31,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -178,6 +232,9 @@
    "apt_cut": 28,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -188,6 +245,9 @@
    "apt_cut": 87,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -198,6 +258,9 @@
    "apt_cut": 467,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -208,6 +271,9 @@
    "apt_cut": 137,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -218,6 +284,9 @@
    "apt_cut": 137,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -228,6 +297,9 @@
    "apt_cut": 137,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -238,6 +310,9 @@
    "apt_cut": 137,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -248,6 +323,9 @@
    "apt_cut": 89,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -258,6 +336,9 @@
    "apt_cut": 82,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -268,6 +349,9 @@
    "apt_cut": 21,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -278,6 +362,9 @@
    "apt_cut": 20,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -288,6 +375,9 @@
    "apt_cut": 86,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -298,6 +388,9 @@
    "apt_cut": 20,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -308,6 +401,9 @@
    "apt_cut": 55,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -318,6 +414,9 @@
    "apt_cut": 19,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -328,6 +427,9 @@
    "apt_cut": 67,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -338,6 +440,9 @@
    "apt_cut": 79,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -348,6 +453,9 @@
    "apt_cut": 21,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   },
   {
@@ -358,6 +466,9 @@
    "apt_cut": 25,
    "rct_fails": 0,
    "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
    "agree": true
   }
  ],

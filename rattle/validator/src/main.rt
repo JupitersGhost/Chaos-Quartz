@@ -11,7 +11,7 @@
 // The cutoffs come from Julia (same formulas as score.nim:50 and :52), with H and alpha logged
 // beside them by the wrapper; see ../README.md.
 //
-// DRAFT, not compiled yet. Modelled on tests/programs/cat/src/main.rt (io::read on fd 0 into a
+// Checked by the verified build (bazel build :quartz_health). Modelled on tests/programs/cat/src/main.rt (io::read on fd 0 into a
 // 4096-byte buffer, `count == 0` is the end) and tests/alignment/main.rt
 // (`std::env::args().nth(1).map(|it| it.parse::<usize>())`, `fn main() -> u8`).
 // What is proved: rct_block and apt_block (their contracts). What is trusted: reading stdin,
@@ -56,7 +56,7 @@ fn main() -> u8 {
     let mut n: u64 = 0;
     let mut buffer = [0u8; 4096];
     loop {
-        // TODO: io::read may return fewer bytes than asked; a short read just makes a short
+        // Note: io::read may return fewer bytes than asked; a short read just makes a short
         // block, which changes only how the per-block lines are cut, never the totals.
         let count = match io::read(INPUT, buffer.split_at_mut(block as usize).0) {
             Ok(c) => c,

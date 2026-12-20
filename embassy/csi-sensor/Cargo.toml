@@ -32,3 +32,7 @@ codegen-units = 1
 debug         = 2
 lto           = 'fat'
 opt-level     = 's'
+
+# Local fix for a Reset-ordering hang on the esp toolchain; see ../patches/xtensa-lx-rt/src/lib.rs
+[patch.crates-io]
+xtensa-lx-rt = { path = "../patches/xtensa-lx-rt" }

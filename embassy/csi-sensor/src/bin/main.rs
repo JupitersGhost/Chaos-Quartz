@@ -273,9 +273,15 @@ async fn rx_task(mut rx: UartRx<'static, Async>) {
 #[esp_rtos::main]
 async fn main(spawner: Spawner) -> ! {
     let peripherals = esp_hal::init(esp_hal::Config::default().with_cpu_clock(CpuClock::max()));
-    esp_alloc::heap_allocator!(#[esp_hal::ram(reclaimed)] size: 98768);
+    // Boot markers: plain text, which tessa-motion skips (it only takes A5 5A C3 3C frames).
+    // Until UART0 is set up they go out at the ROM's 115200, after that at 921600.
+    esp_println::println!("cq: csi-sensor (embassy) boot");
+    esp_alloc::heap_allocator!(#[esp_hal::ram(reclaimed)] size: 64 * 1024);
+    esp_alloc::heap_allocator!(size: 36 * 1024);
+    esp_println::println!("cq: heap");
     let timg0 = TimerGroup::new(peripherals.TIMG0);
     esp_rtos::start(timg0.timer0, peripherals.FROM_CPU_INTR0);
+    esp_println::println!("cq: scheduler");
 
     let uart = Uart::new(peripherals.UART0, UartConfig::default().with_baudrate(921_600))
         .expect("uart")
@@ -283,9 +289,12 @@ async fn main(spawner: Spawner) -> ! {
         .with_rx(peripherals.GPIO3)
         .into_async();
     let (rx, mut tx) = uart.split();
+    write_all(&mut tx, b"\r\ncq: uart 921600\r\n").await;
+    send_status(&mut tx).await;
 
     // Station mode, started, never connected: listen only.
     let mut wifi = WifiController::new(peripherals.WIFI, Default::default()).expect("wifi");
+    write_all(&mut tx, b"cq: wifi\r\n").await;
     let _ = wifi.set_power_saving(PowerSaveMode::None);
     let mut sniffer = wifi.sniffer();
     sniffer.set_receive_cb(promisc_cb);
@@ -305,8 +314,10 @@ async fn main(spawner: Spawner) -> ! {
         csi_cb,
     )
     .expect("csi");
+    write_all(&mut tx, b"cq: csi on\r\n").await;
 
     spawner.spawn(rx_task(rx).expect("rx task"));
+    write_all(&mut tx, b"cq: running\r\n").await;
 
     let mut seq: u16 = 0;
     let mut next_status = ETime::now();

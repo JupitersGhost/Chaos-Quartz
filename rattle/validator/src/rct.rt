@@ -1,6 +1,6 @@
 // Chaos Quartz: SP 800-90B 4.4.1 Repetition Count Test, exactly as the Nim harvester runs it.
 //
-// DRAFT, not compiled yet. Modelled on docs/REFERENCE.md "A loop" (count_above: a `for &x in`
+// Checked by the verified build (bazel build :quartz_health). Modelled on docs/REFERENCE.md "A loop" (count_above: a `for &x in`
 // loop over a slice, `ensures` against a spec, invariant in proofs/Invariants.antt) and
 // docs/GUIDE.md "Contracts" (`#[total]`, `requires`, `ensures`, `result`).
 //

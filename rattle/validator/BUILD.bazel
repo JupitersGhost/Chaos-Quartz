@@ -1,4 +1,4 @@
-# Chaos Quartz proven health-test replay. DRAFT: build after the compiler bootstrap finishes.
+# Chaos Quartz proven health-test replay. Verified build: bazel build :quartz_health.
 # Modelled on docs/GUIDE.md "Setting up a crate". To use it from outside the rattle repo, follow
 # tests/outside (a MODULE.bazel that depends on @rattle); until then it can be copied under
 # ~/src/rattle/rattle/ and the label below becomes "//library/std".

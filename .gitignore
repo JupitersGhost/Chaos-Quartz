@@ -14,3 +14,4 @@ rattle/validator/bazel-*
 rattle/validator/build/
 rattle/validator/rattle-src
 target/
+rattle/nimreplay/nim_health

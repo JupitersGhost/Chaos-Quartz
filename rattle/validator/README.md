@@ -1,10 +1,10 @@
-# Chaos Quartz: the Rattle validator (draft)
+# Chaos Quartz: the Rattle validator
 
 This is the fourth language in Chaos Quartz. It replays the harvester's two live health tests on
 raw samples, written in a language whose compiler proves the code does what its contract says,
-all the way down to the machine code. It is a **draft**: the Rattle compiler is still building
-overnight, so none of this has been compiled or checked yet. Wherever I wasn't sure of the
-syntax, there is a `TODO`.
+all the way down to the machine code. It is a verified build: `bazel build :quartz_health` checks
+every goal (19 Dec 2026). What is proved and what is still open is listed at the end; the two
+open theorems are `TODO(proof)` comments, not contracts.
 
 ## Rattle in plain English
 
@@ -88,10 +88,10 @@ In words: *it flags if and only if some `cut` samples in a row are all equal*. H
 
 | Part | Status |
 |---|---|
-| RCT and APT counting, overflow, no panics, termination | proved (once compiled) |
-| "flags iff a run of `cut` equal samples" (RCT) | proof sketched, left as `?` holes in `proofs/Lib.antt` |
-| "failures = failing windows" (APT) | proof sketched, left as `?` holes |
-| The cutoff numbers | computed by Julia, cross-checked against Nim's `score.nim` |
+| RCT and APT counting, overflow, no panics, termination | proved (verified build) |
+| "flags iff a run of `cut` equal samples" (RCT) | not proved yet: a `TODO(proof)` comment in `src/rct.rt`, sketch in `proofs/Lib.antt` |
+| "failures = failing windows" (APT) | not proved yet: a `TODO(proof)` comment in `src/apt.rt` |
+| The cutoff numbers | computed by Julia, cross-checked against Nim's `score.nim` on every replay |
 | Reading stdin, parsing arguments, printing JSON | trusted (library code with no functional contract) |
 | The CPU and the Linux kernel behaving as documented | trusted (Rattle's threat model) |
 
@@ -115,19 +115,16 @@ quartz-health BITS RCT_CUT APT_CUT [BLOCK] < dumps/some-source.bin
 
 The field names are the harvester's own, so comparing with Nim is a line diff.
 
-## The plan
+## How it is checked
 
-1. When `build/rattle` exists, I build this crate with proofs on.
-   - First I fix the `TODO` syntax spots against the goals the compiler prints.
-   - Then I fill the two `?` proofs.
-2. A small wrapper (Julia) does the replay:
-   - takes each dump,
-   - computes the cutoffs from the claimed H, using the same formulas as Nim,
-   - runs `quartz-health`,
-   - and runs Nim's own counter on the same dump (the same code path as the live tests).
-3. Any disagreement between Rattle and Nim on a dump goes red on the Validators card and is
-   posted as an alert. Nothing gets changed automatically.
-4. The Validators card's "Rattle: pending" light turns into a real result.
+1. `bazel build :quartz_health` runs the theorem checker on every goal (no `--unproved`).
+2. `../replay.py` replays every raw dump through three implementations and diffs them line by line:
+   - this proved binary,
+   - the harvester's own Nim code: `../nimreplay/nim_health` compiles `daemon.nim`'s `feedHealth`
+     verbatim at compile time and takes the cutoffs from `score.nim`,
+   - an independent Python re-implementation.
+3. The result (`../replay.json`) feeds the Validators card. Any disagreement goes red there.
+   Nothing gets changed automatically.
 
 One note on Nim: it has two flavours of the test. The live one (`daemon.nim`) restarts a run
 after each failure and also counts the last, partial window. The offline one (`score.nim`) counts
@@ -140,7 +137,7 @@ replay ever needs the offline numbers, that is a second small spec, not a change
 - `src/rct.rt`, `src/apt.rt`: the tests and their contracts
 - `specs/Lib.antt`: what the contracts mean (step-by-step folds plus the plain-English properties)
 - `proofs/Invariants.antt`: loop invariants
-- `proofs/Lib.antt`: the default tactic plus the two hard proofs, sketched
+- `proofs/Lib.antt`: the default tactic, plus sketches of the two open proofs
 - `BUILD.bazel`: the `rattle_binary` rule
 
 The files are modelled on these parts of the Rattle repo:
@@ -164,4 +161,4 @@ Not yet proved (written as TODO(proof) comments in src/):
 - `rct_flags`: "some failure" is the same as "a run of at least cut equal samples exists".
 - `apt_fails`: the failure count equals the number of failing windows.
 
-The proved binary agrees with the Nim harvester's logic on all 36 dumps (`replay.py`).
+The proved binary agrees with the Nim daemon's own code and the Python port on all 36 dumps (`replay.py`).

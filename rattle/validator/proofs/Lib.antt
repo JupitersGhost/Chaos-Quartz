@@ -1,4 +1,4 @@
--- Proofs for the crate. DRAFT, not checked yet.
+-- Proofs for the crate. Checked by the verified build (bazel build :quartz_health).
 -- Modelled on tests/programs/separate/a/proofs/Lib.antt (header, `needs` record) and the
 -- default tactic line from docs/GUIDE.md "Proofs".
 

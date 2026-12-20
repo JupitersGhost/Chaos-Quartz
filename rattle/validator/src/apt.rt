@@ -1,6 +1,6 @@
 // Chaos Quartz: SP 800-90B 4.4.2 Adaptive Proportion Test, exactly as the Nim harvester runs it.
 //
-// DRAFT, not compiled yet. Same models as rct.rt (docs/REFERENCE.md "A loop").
+// Checked by the verified build (bazel build :quartz_health). Same models as rct.rt (docs/REFERENCE.md "A loop").
 //
 // Window W = 512 for samples wider than one bit, 1024 for one-bit samples. The cutoff is
 // 1 + the smallest k with P(X <= k) >= 1 - alpha, X ~ Binomial(W - 1, 2^-H)

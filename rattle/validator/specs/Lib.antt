@@ -1,12 +1,10 @@
 -- Chaos Quartz: what the SP 800-90B health tests mean, as the Nim harvester runs them online
 -- (tessa-harvest/daemon.nim, feedHealth). Contracts in src/ are stated with these.
 --
--- DRAFT, not compiled yet (the compiler is still bootstrapping). Modelled on
+-- Checked by the verified build (bazel build :quartz_health). Modelled on
 --   examples/chunks/specs/Lib.antt          (imports, `mod _ where`, abbrev pub, Σ as `(x : A) × B`)
 --   docs/REFERENCE.md "A loop" (`above`)    (recursive definitions over a list with `cond`)
 --   tests/programs/separate/a/specs/Lib.antt (`cond (ltb x y) ..`)
--- TODO(syntax): pattern matching on a triple in a definition's arguments, `(a , b , c)`, is not
---   shown in any example I read; if AnTT refuses it, use `record { last; run; fails }` instead.
 
 from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌<◌, ◌≤◌
 from native.Bool use eqb, leb

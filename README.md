@@ -3,7 +3,8 @@
 ![Chaos Quartz](docs/images/hero.jpg)
 
 Entropy harvester utilizing machine + environment with NIST 800-90B tests. Built with Nim,
-Rattle, Julia and Embassy on x86_64 and embedded hardware (ESP32-P4 RISC-V, ESP32 Xtensa).
+Rattle, Julia and C/ESP-IDF (Rust/Embassy port in progress) on x86_64 and embedded hardware
+(ESP32-P4 RISC-V, ESP32 Xtensa).
 
 ## Why
 
@@ -104,7 +105,7 @@ Once a board is paired, plain-text Wi-Fi blocks are refused.
 | Live health tests | Nim | RCT and APT on every sample, in the harvester itself (`nim/daemon.nim`). |
 | Assessment | NIST C++ (`ea_non_iid`) | The reference min-entropy estimate for each source's sample files. |
 | Statistical validator | Julia | All ten SP 800-90B non-IID estimators re-implemented and compared with NIST's tool, estimator by estimator, on every sample file, plus IID permutation tests, autocorrelation, spectra and drift. On the latest run, 296 of 296 estimates agree over 37 files. |
-| Proved health tests | Rattle | RCT and APT written in Rattle, with the theorem checker proving (verified build, no `--unproved`) that they compute the spec's folds and can't overflow. Replayed on 36 raw dumps, it agrees with the Nim logic on every count. |
+| Proved health tests | Rattle | RCT and APT written in Rattle, with the theorem checker proving (verified build, no `--unproved`) that they compute the spec's folds and can't overflow. Replayed on 36 raw dumps, it agrees with the Nim daemon's own code on every count. |
 | Output batteries | C, Python, shell | ent, FIPS 140-2, NIST SP 800-22 STS, TestU01 (Rabbit, Alphabit, SmallCrush, Crush, BigCrush), PractRand and Dieharder. |
 
 ### Output test results so far
@@ -126,12 +127,56 @@ it never feeds the pool, so nothing it does can change what the harvester credit
 
 **How it is built.** It is a verified build: `bazel build :quartz_health` runs Rattle's theorem
 checker on every goal, with the default `grind_qf` tactic and two hand-written loop invariants
-(`rattle/validator/proofs/Invariants.antt`). It is **not** built with `rattle build --unproved`
+([`rattle/validator/proofs/Invariants.antt`](rattle/validator/proofs/Invariants.antt)). It is **not** built with `rattle build --unproved`
 (that build exists only as a quick development binary). Rattle refuses proofs with holes or extra
 axioms, so the build passing means every goal below was checked. Built against Rattle commit
 `3237c14` (initial release); the compiler bootstrapped on this machine (stages 4 and 5 equal).
 
-**What the checker proved** (contracts in `rattle/validator/src/*.rt`, spec in `specs/Lib.antt`):
+<details>
+<summary>Build log: the theorem check, and the binary's hash</summary>
+
+The proof check for this crate re-run on 19 Dec 2026 (Rattle's standard library came from Bazel's
+cache). Rattle prints no goal list when everything passes: a theorem with a hole or an extra axiom
+fails the build.
+
+```
+$ bazel build :quartz_health
+INFO: Analyzed target //:quartz_health (0 packages loaded, 0 targets configured).
+[6 / 10] Checking the theorem of //:quartz_health; 1s linux-sandbox
+INFO: Found 1 target...
+Target //:quartz_health up-to-date:
+  bazel-bin/quartz_health
+INFO: Elapsed time: 9.736s, Critical Path: 9.52s
+INFO: 4 processes: 1 action cache hit, 1 internal, 3 linux-sandbox.
+INFO: Build completed successfully, 4 total actions
+
+$ bazel aquery 'mnemonic(".*", :quartz_health)' --output=summary   (Rattle steps, condensed)
+  RattleContracts: 1   RattleTheorem: 1   RattleVerdict: 1   RattleMir: 1   RattleBodies: 1
+  RattleInterface: 1   RattleObject: 4    RattleTestList: 1  RattlePublish: 1
+
+$ sha256sum bazel-bin/quartz_health
+d89b730b5cbe5cdc0c327a624dec05aeaf8bc6beb6afaabb4ec0cdcebf8bfcb7  bazel-bin/quartz_health
+```
+
+The same hash is in [`rattle/proof.json`](rattle/proof.json) and in `binary_sha256` of
+[`rattle/replay.json`](rattle/replay.json), so the replay ran this exact binary. An excerpt of
+`replay.json`:
+
+```json
+{"binary": "quartz-health-proved",
+ "binary_sha256": "d89b730b5cbe5cdc0c327a624dec05aeaf8bc6beb6afaabb4ec0cdcebf8bfcb7",
+ "compared": "rattle binary, daemon.nim feedHealth (compiled verbatim), python re-implementation",
+ "agree": 36, "differ": 0,
+ "files": [{"file": "data/p4-camera-restart-FAILED-blankframes.bin", "bits": 8, "h": 6.0,
+            "rct_cut": 6, "apt_cut": 31, "rct_fails": 57900, "apt_fails": 562,
+            "rattle_eq_nim": true, "rattle_eq_python": true, "cuts_eq_score_nim": true, "agree": true}, ...]}
+```
+</details>
+
+**What the checker proved** (contracts in [`rattle/validator/src/`](rattle/validator/src)
+([`rct.rt`](rattle/validator/src/rct.rt), [`apt.rt`](rattle/validator/src/apt.rt),
+[`main.rt`](rattle/validator/src/main.rt)), spec in
+[`rattle/validator/specs/Lib.antt`](rattle/validator/specs/Lib.antt)):
 
 - `rct_block` returns exactly the Repetition Count Test fold defined in the spec, and none of its
   arithmetic can overflow.
@@ -158,9 +203,19 @@ lays out: its AnTT kernel, front end, definitions, x86/Linux machine model and d
 contracts and spec written here, which a reader should review. The cutoffs come in as numbers
 (Julia computes the binomial quantile); the proof covers the counting given those numbers.
 
-**Testing on top.** `rattle/replay.py` runs the proved binary against a re-implementation of the
-Nim harvester's online test logic on every raw dump: 36 of 36 agree on every failure count
-(`rattle/replay.json`), plus stress cases at small cutoffs where failures are common.
+**Testing on top.** [`rattle/replay.py`](rattle/replay.py) replays every raw dump through three
+implementations and compares every per-block line:
+
+- the proved Rattle binary;
+- the harvester's own Nim code: [`rattle/nimreplay/nim_health.nim`](rattle/nimreplay/nim_health.nim)
+  reads [`nim/daemon.nim`](nim/daemon.nim) at compile time and compiles its `feedHealth` (and the
+  state and constants it uses) verbatim, with the cutoffs from [`nim/score.nim`](nim/score.nim).
+  It is not a port; it is the code the live daemon runs;
+- an independent Python re-implementation.
+
+36 of 36 dumps agree three ways, and the cutoffs agree with `score.nim`
+([`rattle/replay.json`](rattle/replay.json)). Two dumps with no claim are replayed at a stress
+H of 6 bits, where failures are frequent: 57,930 RCT and 1,636 APT failures, all matched.
 
 To build it, link your Rattle checkout next to the module: `ln -s /path/to/rattle rattle/validator/rattle-src`.
 

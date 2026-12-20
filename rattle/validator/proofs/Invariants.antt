@@ -1,5 +1,5 @@
 -- Loop invariants for rct_block and apt_block.
--- DRAFT, not checked yet. Modelled on docs/REFERENCE.md "A loop" (count_above-given, `loop-x`,
+-- Checked by the verified build (bazel build :quartz_health). Modelled on docs/REFERENCE.md "A loop" (count_above-given, `loop-x`,
 -- `now.x-iterator` = what is left of the slice) and tests/programs/cat/proofs/Invariants.antt.
 -- The idea for both: folding the rest of the slice from the current state gives the same answer
 -- as folding the whole slice from the starting state. When the rest is empty, that IS the
