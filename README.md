@@ -198,6 +198,10 @@ A read-only page on the lab's private network that shows the harvester live.
 | ![Brain tab](docs/images/brain.png) | ![Validator per-file results](docs/images/validators-files.png) |
 | **Brain**: the local LLM split across a Radeon Pro W5500 and an RX 470. | **Validators**: Julia against NIST `ea_non_iid`, file by file, with each source's min-entropy against its claim. |
 
+![Validators card](docs/images/validators.png)
+
+**Validators card**: the four checks side by side (Nim live tests, NIST's tool, Julia, Rattle), the output test suites on the pool's own bytes, the DRBG batteries, and the Julia against NIST plots.
+
 ## Roadmap
 
 - Finish the two remaining Rattle theorems (the folds against the plain-English 90B definitions).
