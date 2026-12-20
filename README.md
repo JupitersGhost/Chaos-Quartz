@@ -242,7 +242,7 @@ To build it, link your Rattle checkout next to the module: `ln -s /path/to/rattl
 | `julia/` | Julia | The statistical validator and its results (`julia/results/`). |
 | `rattle/` | Rattle | The proved health tests and the replay harness. |
 | `firmware/chaoswatcher-p4/` | C (ESP-IDF) | The firmware running on the ESP32-P4 ChaosWatcher: sensor sources, on-board health tests and SHA3-512, CHVS framing, the CWL1 post-quantum link, dashboard. Wi-Fi credentials and keys are not included. |
-| `embassy/` | Rust + Embassy | `csi-sensor/`: the ESP32 CSI sensor firmware, running on the board. `patches/xtensa-lx-rt/`: a two-line startup fix it needs on the current esp toolchain (see `PATCH.md`). `quartz-blinky/`: the starter project. |
+| `embassy/` | Rust + Embassy | `csi-sensor/`: the ESP32 CSI sensor firmware, running on the board. `patches/xtensa-lx-rt/`: a small startup fix it needs on the current esp toolchain (the same fix as upstream xtensa-lx-rt 0.24) (see `PATCH.md`). `quartz-blinky/`: the starter project. |
 | `tests/` | C, Python, shell | The output test suites, the capture tool and the HMAC_DRBG. |
 
 ## The control room
