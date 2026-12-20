@@ -1,0 +1,14 @@
+{
+ "checked": "2026-12-19",
+ "build": "bazel build :quartz_health (Rattle theorem checker, grind_qf tactic)",
+ "binary_sha256": "d89b730b5cbe5cdc0c327a624dec05aeaf8bc6beb6afaabb4ec0cdcebf8bfcb7",
+ "proved": [
+  "rct_block returns exactly the Repetition Count Test fold of the spec, with no overflow",
+  "apt_block returns exactly the Adaptive Proportion Test fold of the spec, with no overflow",
+  "main never overflows and always meets the block functions' preconditions"
+ ],
+ "todo": [
+  "rct_flags: fails if and only if a run of at least cut equal samples exists",
+  "apt_fails: failure count equals the number of failing windows"
+ ]
+}

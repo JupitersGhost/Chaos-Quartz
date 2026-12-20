@@ -104,7 +104,7 @@ Once a board is paired, plain-text Wi-Fi blocks are refused.
 | Live health tests | Nim | RCT and APT on every sample, in the harvester itself (`nim/daemon.nim`). |
 | Assessment | NIST C++ (`ea_non_iid`) | The reference min-entropy estimate for each source's sample files. |
 | Statistical validator | Julia | All ten SP 800-90B non-IID estimators re-implemented and compared with NIST's tool, estimator by estimator, on every sample file, plus IID permutation tests, autocorrelation, spectra and drift. On the latest run, 296 of 296 estimates agree over 37 files. |
-| Proved health tests | Rattle | RCT and APT written in Rattle, with the theorem checker proving they match a mathematical spec and can't overflow. Replayed on 36 raw dumps, it agrees with the Nim logic on every count. |
+| Proved health tests | Rattle | RCT and APT written in Rattle, with the theorem checker proving (verified build, no `--unproved`) that they compute the spec's folds and can't overflow. Replayed on 36 raw dumps, it agrees with the Nim logic on every count. |
 | Output batteries | C, Python, shell | ent, FIPS 140-2, NIST SP 800-22 STS, TestU01 (Rabbit, Alphabit, SmallCrush, Crush, BigCrush), PractRand and Dieharder. |
 
 ### Output test results so far
@@ -116,21 +116,51 @@ gives. The larger batteries need more data than the pool makes in a day, so a ca
 
 The big batteries also run on an SP 800-90A HMAC_DRBG (SHA-512) seeded and reseeded from the
 pool, checked first against NIST's CAVP vectors (240/240). That tests the construction a
-service would actually serve, not the sources. TestU01 Crush: pass. BigCrush, Dieharder and
-PractRand to 1 TB are running.
+service would actually serve, not the sources. TestU01 Crush: pass (1 h). TestU01 BigCrush:
+pass (10 h, 1.4 TB of output). Dieharder and PractRand to 1 TB are running.
 
-## What is proved (Rattle)
+## What is proved (Rattle), precisely
 
-`rattle/validator` builds with the Rattle theorem checker (`bazel build :quartz_health`):
+The Rattle validator is an **experimental cross-validator**. It only reads copies of raw samples;
+it never feeds the pool, so nothing it does can change what the harvester credits.
 
-- `rct_block` returns exactly the Repetition Count Test fold of the spec, with no overflow.
-- `apt_block` returns exactly the Adaptive Proportion Test fold of the spec, with no overflow.
-- `main` never overflows and always meets those functions' preconditions.
+**How it is built.** It is a verified build: `bazel build :quartz_health` runs Rattle's theorem
+checker on every goal, with the default `grind_qf` tactic and two hand-written loop invariants
+(`rattle/validator/proofs/Invariants.antt`). It is **not** built with `rattle build --unproved`
+(that build exists only as a quick development binary). Rattle refuses proofs with holes or extra
+axioms, so the build passing means every goal below was checked. Built against Rattle commit
+`3237c14` (initial release); the compiler bootstrapped on this machine (stages 4 and 5 equal).
 
-Not proved yet, marked `TODO(proof)`: that RCT fails if and only if a run of at least `cut`
-equal samples exists, and that the APT failure count equals the number of failing windows.
-`rattle/replay.py` runs the proved binary against a re-implementation of the Nim logic on every
-raw dump; the latest result is in `rattle/replay.json`.
+**What the checker proved** (contracts in `rattle/validator/src/*.rt`, spec in `specs/Lib.antt`):
+
+- `rct_block` returns exactly the Repetition Count Test fold defined in the spec, and none of its
+  arithmetic can overflow.
+- `apt_block` returns exactly the Adaptive Proportion Test fold defined in the spec, and none of its
+  arithmetic can overflow.
+- `main` never overflows and always meets those two functions' preconditions. (It prints, so it is
+  `#[unconfined]` and, by Rattle's rules, can't carry an `ensures` of its own.)
+- And, from Rattle itself: the executable has no undefined behaviour for any input.
+
+**What is not proved yet** (written as `TODO(proof)` comments, not as contracts):
+
+- that RCT fails if and only if a run of at least `cut` equal samples exists;
+- that the APT failure count equals the number of failing windows.
+
+So the proof ties the code to the spec's fold functions; that those folds match the plain-English
+SP 800-90B wording is still checked by testing, not proof.
+
+**Two changes made for the proof**, both behaviour-preserving on real data: the APT hit counter
+stops at the window size (from a fresh start it can never reach it), and `main` checks the block
+functions' preconditions at run time instead of carrying them as loop invariants.
+
+**What is trusted.** As Rattle's threat model (`docs/THREAT_MODEL.md` in the Rattle repository)
+lays out: its AnTT kernel, front end, definitions, x86/Linux machine model and driver, plus the
+contracts and spec written here, which a reader should review. The cutoffs come in as numbers
+(Julia computes the binomial quantile); the proof covers the counting given those numbers.
+
+**Testing on top.** `rattle/replay.py` runs the proved binary against a re-implementation of the
+Nim harvester's online test logic on every raw dump: 36 of 36 agree on every failure count
+(`rattle/replay.json`), plus stress cases at small cutoffs where failures are common.
 
 To build it, link your Rattle checkout next to the module: `ln -s /path/to/rattle rattle/validator/rattle-src`.
 
@@ -168,7 +198,7 @@ A read-only page on the lab's private network that shows the harvester live.
 
 ## Roadmap
 
-- Finish the two remaining Rattle theorems and show the Rattle check on the dashboard.
+- Finish the two remaining Rattle theorems (the folds against the plain-English 90B definitions).
 - Complete the 1 GiB capture and run SmallCrush on the pool's own output. (Crush and BigCrush
   need 128 GiB and 1 TiB, years of output at 2.3 kB/s, which is why they run on the DRBG.)
 - Move the ESP32 sensor firmware to Embassy (Rust), and add a third board.
