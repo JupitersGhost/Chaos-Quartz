@@ -3,8 +3,8 @@
 ![Chaos Quartz](docs/images/hero.jpg)
 
 Entropy harvester utilizing machine + environment with NIST 800-90B tests. Built with Nim,
-Rattle, Julia and C/ESP-IDF (Rust/Embassy port in progress) on x86_64 and embedded hardware
-(ESP32-P4 RISC-V, ESP32 Xtensa).
+Rattle, Julia, Rust/Embassy (the ESP32 CSI sensor) and C/ESP-IDF (the ESP32-P4 board) on x86_64
+and embedded hardware (ESP32-P4 RISC-V, ESP32 Xtensa).
 
 ## Why
 
@@ -230,8 +230,9 @@ To build it, link your Rattle checkout next to the module: `ln -s /path/to/rattl
   post-quantum link, and ESP32 boards for Wi-Fi CSI sensing (Xtensa). The ChaosWatcher runs C
   firmware on ESP-IDF (in `firmware/chaoswatcher-p4/`): it samples its sensors, conditions them
   with SHA3-512 and speaks the CWL1 post-quantum link. It stays C until Embassy supports the P4.
-  The CSI sensor ran C on ESP-IDF too and has been rewritten in Rust/Embassy
-  (`embassy/csi-sensor/`, same wire format); that build is going onto the board next.
+  The CSI sensor runs Rust/Embassy firmware (`embassy/csi-sensor/`, esp-hal + esp-radio, same
+  wire format as the C version it replaced): it listens on the router's channel and streams CSI
+  from the router and the P4, about 25 frames a second each, to the movement service.
 
 ## Folders
 
@@ -241,7 +242,7 @@ To build it, link your Rattle checkout next to the module: `ln -s /path/to/rattl
 | `julia/` | Julia | The statistical validator and its results (`julia/results/`). |
 | `rattle/` | Rattle | The proved health tests and the replay harness. |
 | `firmware/chaoswatcher-p4/` | C (ESP-IDF) | The firmware running on the ESP32-P4 ChaosWatcher: sensor sources, on-board health tests and SHA3-512, CHVS framing, the CWL1 post-quantum link, dashboard. Wi-Fi credentials and keys are not included. |
-| `embassy/` | Rust + Embassy | `csi-sensor/`: the ESP32 CSI sensor firmware, rewritten in Embassy. `quartz-blinky/`: the starter project. |
+| `embassy/` | Rust + Embassy | `csi-sensor/`: the ESP32 CSI sensor firmware, running on the board. `patches/xtensa-lx-rt/`: a two-line startup fix it needs on the current esp toolchain (see `PATCH.md`). `quartz-blinky/`: the starter project. |
 | `tests/` | C, Python, shell | The output test suites, the capture tool and the HMAC_DRBG. |
 
 ## The control room
@@ -264,7 +265,7 @@ A read-only page on the lab's private network that shows the harvester live.
 - Finish the two remaining Rattle theorems (the folds against the plain-English 90B definitions).
 - Complete the 1 GiB capture and run SmallCrush on the pool's own output. (Crush and BigCrush
   need 128 GiB and 1 TiB, years of output at 2.3 kB/s, which is why they run on the DRBG.)
-- Run the Embassy CSI sensor on the board, port the P4 to Embassy once it is supported, and add a third board.
+- Port the P4 to Embassy once it is supported, move to esp-hal 1.3 (and drop the startup patch), and add a third board.
 - Offer the pool as an entropy service over a post-quantum channel (ML-KEM-1024, ML-DSA-87,
   SLH-DSA), with NIST ACVP vectors for FIPS 203, 204 and 205.
 
