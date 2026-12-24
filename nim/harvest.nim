@@ -27,7 +27,7 @@ type
     mmap: bool            # read via mmap (the H4 webcam returns I/O errors on plain reads)
 
 const RealSources = [
-  Source(name: "mic-usb", kind: kAudio, device: "hw:CARD=Device,DEV=0", rate: 48000, channels: 1,
+  Source(name: "mic-usb", kind: kAudio, device: "micusb_share", rate: 48000, channels: 1,
          note: "USB mic (PCM2902), low byte of each sample"),
   # H4 is stereo-only and applies a fixed digital gain (low bytes step by 9).
   # plughw mono averages L+R, which scores higher (3.55 vs 2.73), and reads via mmap.
@@ -43,8 +43,12 @@ const RealSources = [
   Source(name: "tpm", kind: kFile, device: "/dev/hwrng", note: "TPM RNG via kernel hwrng"),
   Source(name: "jitter", kind: kJitter,
          note: "CPU timing jitter: bits 1-8 of the TSC delta around a 64-step data-dependent walk of a 16 MiB buffer"),
-  Source(name: "hdd", kind: kDisk, device: "/run/media/USER/BACKUP-DISK",
-         note: "spinning WD5000 seek time: bits 4-11 of the ns latency of 4 KiB O_DIRECT reads at random offsets in big files (read only)"),
+  # The old "hdd" source (kDisk: random O_DIRECT seeks on BACKUP-DISK every 12 s) is retired, Rob's
+  # call 2026-12-23: it kept the drive's heads busy all day for very little credit. In its place,
+  # a passive reader that never touches the drive: tessa-diskwatch times activity something else
+  # causes, from /sys/block/<dev>/stat. Experimental lane: stir only, zero credit, until assessed.
+  Source(name: "hdd-idle", kind: kFile, device: "~/Documents/tessa-bot/tessa-diskwatch/disk.fifo",
+         note: "experimental: passive backup-disk activity timing (tessa-diskwatch, /sys/block stat only, never reads or wakes the drive); stir only"),
   Source(name: "sys", kind: kSys,
          note: "stir only: per-line /proc/interrupts deltas, hwmon temperature and Wi-Fi level changes, every 100 ms"),
   Source(name: "rdrand", kind: kRdrand, note: "RDRAND 64-bit outputs, conditioned by the CPU"),
@@ -66,16 +70,18 @@ const RealSources = [
   # process uses the card and resumes after 30 s idle, so it never slows the text brain.
   Source(name: "gpu-w5500", kind: kGpu, device: "W5500",
          note: "GPU race: low byte of each workgroup's shader-clock cycles over contended atomics; one 5 ms burst a second, backs off while anything else uses the card"),
-  # Same race on the second card (Chaos Quartz experimental lane). Polaris's shader clock counts
-  # in steps of 4, so gpurace drops those two dead bits there (bits 2..9). Stir only, never
-  # credited, until assessed: data/gpu-rx470-clock.bin, NIST non-IID 7.16 bits/byte (1M samples).
-  Source(name: "gpu-rx470", kind: kGpu, device: "RX 470",
-         note: "experimental: GPU race on the RX 470, bits 2-9 of each workgroup's shader-clock cycles; stir only, backs off while anything else uses the card"),
   # Wi-Fi CSI movement sensor (an original ESP32 on USB, read by tessa-motion). Per packet: the low
   # 2 bits of 32 subcarriers' I values plus the low byte of the packet-arrival delta. Stir only
   # until assessed. If tessa-motion isn't running, this row just waits (0 samples).
   Source(name: "csi", kind: kFile, device: "~/Documents/tessa-bot/tessa-motion/csi.fifo",
          note: "candidate: Wi-Fi CSI sensor, low 2 bits of subcarrier I values + packet timing low byte; stir only"),
+  # On-board entropy of the two CSI sensors (firmware -5, 2026-12-24): each board health-tests its
+  # RNG and CSI samples (SP 800-90B RCT/APT) and conditions them with SHA3-512; tessa-motion passes
+  # each 64-byte block to a FIFO. Experimental lane: stir only, zero credit, until assessed.
+  Source(name: "esp32", kind: kFile, device: "~/Documents/tessa-bot/tessa-motion/esp32.fifo",
+         note: "experimental: original ESP32 CSI sensor, on-board SHA3-512 blocks (RNG + CSI bits + CSI timing); stir only"),
+  Source(name: "esp32-s3", kind: kFile, device: "~/Documents/tessa-bot/tessa-motion/esp32-s3.fifo",
+         note: "experimental: ESP32-S3 CSI sensor, on-board SHA3-512 blocks (RNG + CSI bits + CSI timing); stir only"),
 ]
 
 when defined(capTest):

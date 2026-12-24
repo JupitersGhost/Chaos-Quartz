@@ -1,0 +1,40 @@
+[package]
+edition      = "2024"
+name         = "csi-ent"
+rust-version = "1.95"
+version      = "0.1.0"
+description  = "Tessa's listen-only Wi-Fi CSI movement sensor (original ESP32), in Rust + Embassy"
+
+[[bin]]
+name = "csi-ent"
+path = "./src/bin/main.rs"
+
+[dependencies]
+esp-hal = { version = "~1.2.2", features = ["esp32", "unstable"] }
+esp-rtos = { version = "0.4.0", features = ["embassy", "esp-alloc", "esp-radio", "esp32"] }
+esp-bootloader-esp-idf = { version = "0.6.0", features = ["esp32"] }
+esp-alloc = { version = "0.11.0", features = ["esp32"] }
+esp-backtrace = { version = "0.20.0", features = ["esp32", "panic-handler", "println"] }
+esp-println = { version = "0.18.0", features = ["esp32"] }
+esp-radio = { version = "1.0.0-beta.1", features = ["esp-alloc", "esp32", "unstable", "wifi", "csi", "sniffer", "ble", "coex"] }
+embassy-executor = "0.10.0"
+embassy-time = "0.5.0"
+embassy-sync = "0.8.0"
+embassy-futures = "0.1.2"
+critical-section = "1.2.0"
+nb = "1"
+cq-ent = { path = "../cq-ent" }
+static_cell = "2.1.1"
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1
+debug         = 2
+lto           = 'fat'
+opt-level     = 's'
+
+# Local fix for a Reset-ordering hang on the esp toolchain; see ../patches/xtensa-lx-rt/src/lib.rs
+[patch.crates-io]
+xtensa-lx-rt = { path = "../patches/xtensa-lx-rt" }

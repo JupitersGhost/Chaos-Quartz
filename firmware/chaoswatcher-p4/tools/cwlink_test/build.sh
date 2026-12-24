@@ -3,7 +3,7 @@
 set -e
 H=$(cd "$(dirname "$0")" && pwd)
 C=$H/../../components/cwlink
-T=$H/../../../tessa-harvest
+T=$H/../../../../nim
 OUT=${1:-/tmp/cwlink_test}
 gcc -O2 -Wall -Wextra -I$C/include -I$C/pq/mlkem -I$C/pq/mldsa \
     $H/test_cwlink.c $H/platform_openssl.c $C/cwlink_proto.c \

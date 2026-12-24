@@ -1,0 +1,13 @@
+# Reviewed exceptions for scan-public.sh: rule<TAB>path glob<TAB>exact match, or * for any match.
+# Only email, private-ip, discord-id, mac, hostname, drive-path and home-path can be waived.
+# Keep this short; every line is a deliberate, reviewed decision.
+
+# Upstream author credits inside vendored mlkem-native / mldsa-native sources and their licences.
+email	firmware/chaoswatcher-p4/components/cwlink/pq/**	*
+
+# SP 800-90A section numbers in comments (10.1.2.x), not addresses.
+private-ip	tests/drbg.c	10.1.2.2
+private-ip	tests/drbg.c	10.1.2.3
+private-ip	tests/drbg.c	10.1.2.4
+private-ip	tests/drbg.c	10.1.2.5
+

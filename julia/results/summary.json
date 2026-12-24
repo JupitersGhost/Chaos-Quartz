@@ -5390,7 +5390,7 @@
   }
  },
  "note": "Read-only. Screens use the first 100k symbols and 200 shuffles: screening, not the 90B IID claim.",
- "seconds": 18.4,
+ "seconds": 17.8,
  "shared_structure": {
   "dumps/jitter-20261216-150711.bin ~ dumps/jitter-20261216-150819.bin": {
    "bias": 0.05817307078624523,
@@ -5413,7 +5413,7 @@
    "mi_bits": 0.5377418326568564
   }
  },
- "utc": "2026-12-19T10:34:42Z",
+ "utc": "2026-12-23T10:37:41Z",
  "validators": {
   "julia": {
    "agree": 296,

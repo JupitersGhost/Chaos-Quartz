@@ -1,0 +1,22 @@
+#version 450
+// GPU race entropy: unsynchronised atomics across many workgroups. Raw, not conditioned:
+// each invocation reports the order it won the first race in (ticket) and how many
+// shader clock cycles its race loop took. The host turns those into 8-bit samples.
+#extension GL_ARB_shader_clock : require
+layout(local_size_x = 64) in;
+layout(std430, binding = 0) coherent buffer Shared { uint ctr[16]; uint slots[1024]; };
+layout(std430, binding = 1) writeonly buffer Out { uvec2 o[]; };
+layout(push_constant) uniform P { uint rounds; };
+void main() {
+    uint id = gl_GlobalInvocationID.x;
+    uint ticket = atomicAdd(ctr[0], 1u);          // race 1: global arrival order
+    uvec2 c0 = clock2x32ARB();
+    uint k = id;
+    for (uint r = 0u; r < rounds; r++) {          // race 2: contended atomics, timing depends
+        uint v = atomicAdd(ctr[1u + (k & 7u)], 1u);   // on who else is hammering the same words
+        uint w = atomicExchange(slots[(k + v) & 1023u], id);
+        k = k + (w & 15u) + 1u;
+    }
+    uvec2 c1 = clock2x32ARB();
+    o[id] = uvec2(ticket, c1.x - c0.x);
+}

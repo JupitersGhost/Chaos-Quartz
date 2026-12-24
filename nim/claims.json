@@ -1,0 +1,85 @@
+{
+  "note": "Offline SP 800-90B ea_non_iid results from 2026-12-15 (1M samples each). h is min-entropy per symbol. role credit = counted toward the pool, stir = mixed in, zero credit.",
+  "sources": {
+    "mic-usb": {
+      "h": 3.67,
+      "role": "credit",
+      "from": "assess-1b 2026-12-15",
+      "note": "USB mic, hw:, low byte"
+    },
+    "mic-cam": {
+      "h": 3.5,
+      "role": "credit",
+      "from": "assess 060127 2026-12-16",
+      "note": "webcam mic, plughw L+R average"
+    },
+    "alc892": {
+      "h": 3.55,
+      "role": "credit",
+      "from": "assess-1c 2026-12-15",
+      "note": "onboard input at Capture 46, low 4 bits"
+    },
+    "cam": {
+      "h": 0.29,
+      "role": "credit",
+      "from": "assess-1f 2026-12-16 (dim light, Y mean 17)",
+      "note": "webcam video dY; provisional, rescore in full light"
+    },
+    "tpm": {
+      "h": 6.63,
+      "role": "credit",
+      "from": "assess-1 + ea_restart pass 2026-12-16",
+      "note": "TPM RNG, credited after restart validation"
+    },
+    "rdseed": {
+      "h": 7.2,
+      "role": "stir",
+      "from": "assess-1 2026-12-15",
+      "note": "black box, zero credit (policy choice pending)"
+    },
+    "rdrand": {
+      "h": 7.06,
+      "role": "stir",
+      "from": "assess-1 2026-12-15",
+      "note": "black box, zero credit (policy choice pending)"
+    },
+    "rear": {
+      "h": 3.49,
+      "role": "credit",
+      "from": "assess-rear 2026-12-16 + ea_restart pass",
+      "note": "onboard rear line-in at Capture,1 46, low 4 bits; nibble-independent of alc892 (equal 0.0624, r 0.07 slow common)"
+    },
+    "jitter": {
+      "h": 2.63,
+      "role": "credit",
+      "from": "assess-jit 2026-12-16 idle+load + ea_restart",
+      "note": "rdtsc delta bits 1-8, 64-step DRAM/L3 walk; warm restarts"
+    },
+    "hdd": {
+      "h": 6.63,
+      "role": "stir",
+      "from": "assess-hdd 2026-12-16 bits 4-11 + ea_restart (min of H_r 7.72, H_c 6.64, H_I 7.17); retired 2026-12-23 (Rob): drive wear; the harvester no longer reads this disk",
+      "note": "WD5000 O_DIRECT 4 KiB seek latency bits 4-11, cache hits under 1 ms dropped"
+    },
+    "p4": {
+      "h": 6.0,
+      "role": "credit",
+      "credit_fixed": 2.0,
+      "share_max": 0.5,
+      "from": "Rob 2026-12-17: credit conservatively; h 6.0 is the health-test reference only",
+      "note": "conditioned P4 output over USB serial, plus Wi-Fi blocks that arrived over the paired CWL1 post-quantum link (X25519+ML-KEM-1024, ML-DSA-87, AES-256-GCM) once p4pair has run; board mic 7.11 + camera 6.64 restart-pass. Credited at a fixed 2.0 b/B, only blocks the board marked healthy and full entropy, never more than half of a block's credited bits. Plaintext Wi-Fi blocks are a separate stir-only row (p4-wifi), and are refused once paired"
+    },
+    "gpu-w5500": {
+      "h": 7.0,
+      "role": "stir",
+      "from": "health-test reference only 2026-12-17: min over idle 7.02, restart 7.02 (H_r 7.28, H_c 7.87), load 7.19, warm 7.05, UHD busy 7.11",
+      "note": "GPU race on the Radeon Pro W5500: low byte of each workgroup's shader-clock cycles over contended atomics. Stir only until it has run in the daemon for a while; no credit."
+    },
+    "p4-wifi": {
+      "h": 6.0,
+      "role": "stir",
+      "from": "health-test reference only 2026-12-17",
+      "note": "ChaosWatcher blocks over plaintext Wi-Fi TCP, only while the board is unpaired: readable on the LAN, so stirred at 0 credit, only while healthy and board-approved. Once p4pair has run, Wi-Fi blocks arrive over the CWL1 post-quantum link into the p4 row and plaintext is refused"
+    }
+  }
+}

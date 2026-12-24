@@ -2,9 +2,9 @@
 
 ![Chaos Quartz](docs/images/hero.jpg)
 
-Entropy harvester utilizing machine + environment with NIST 800-90B tests. Built with Nim,
-Rattle, Julia, Rust/Embassy (the ESP32 CSI sensor) and C/ESP-IDF (the ESP32-P4 board) on x86_64
-and embedded hardware (ESP32-P4 RISC-V, ESP32 Xtensa).
+Entropy harvester utilizing machine + environment with NIST SP 800-90B methods. Built with Nim,
+Rattle, Julia, Rust/Embassy (the two ESP32 sensor boards) and C/ESP-IDF (the ESP32-P4 board) on
+x86_64 and embedded hardware (ESP32-P4 RISC-V, ESP32 and ESP32-S3 Xtensa).
 
 ## Why
 
@@ -27,9 +27,10 @@ So the goal isn't just "make random bytes". It is to:
 - **Test the output** with every standard battery that's freely available, not only the
   ones that are easy to pass.
 
-It is also a learning project and a showcase: one person's lab, written in four languages,
-each picked for the job it does best. The next step is to offer the pool as a small entropy
-service, protected with post-quantum cryptography (ML-KEM-1024, ML-DSA-87, SLH-DSA).
+It is also a learning project and a showcase: one person's lab, written in five languages,
+each picked for the job it does best. The board link already uses post-quantum key exchange and
+signatures (see [Post-quantum cryptography](#post-quantum-cryptography-what-is-in-the-code-today)).
+The next step is to offer the pool as a small entropy service over a post-quantum channel.
 
 ## What it does
 
@@ -61,7 +62,9 @@ service, protected with post-quantum cryptography (ML-KEM-1024, ML-DSA-87, SLH-D
    conditioned with SHA3-512 only once it carries at least 1024 credited bits, twice the 512
    bits that come out, so each output block is full entropy by the 90B rule.
 5. **Output.** Conditioned bytes are served once each over a local Unix socket, at about
-   2.3 kB/s. Nothing raw is served, and no camera frame or audio ever leaves the machine.
+   2.3 kB/s (measured on 24 Dec 2026: 138,368 bytes in 60 s). Nothing raw is served. Samples
+   used for entropy never leave the machine; a short capture you ask for (for example a clip
+   to share) is taken out of the stream instead of copied, so it never enters the pool.
 
 ### Two lanes
 
@@ -73,7 +76,8 @@ service, protected with post-quantum cryptography (ML-KEM-1024, ML-DSA-87, SLH-D
 ## Sources
 
 Claims are min-entropy in bits per sample, from NIST `ea_non_iid` (and restart tests where
-noted), rounded down.
+noted), rounded down, with one exception: `cam` is claimed at 0.29 while NIST measured 0.2896
+(listed under [Open items](#open-items)). Claims live in [`nim/claims.json`](nim/claims.json).
 
 | Source | What it samples | Bits used | Claim | Lane |
 |---|---|---|---|---|
@@ -84,19 +88,37 @@ noted), rounded down.
 | `cam` | webcam video, frame-to-frame luma change | 4 bits | 0.29 | credited (provisional, dim light) |
 | `tpm` | TPM hardware RNG | 8 bits | 6.63 | credited |
 | `jitter` | CPU timing jitter around a data-dependent DRAM/L3 walk | TSC delta bits 1-8 | 2.63 | credited |
-| `hdd` | spinning WD 500 GB disk: seek latency of random 4 KiB direct reads | ns bits 4-11 | 6.63 | credited |
+| `hdd` | spinning WD 500 GB disk: seek latency of random 4 KiB direct reads | ns bits 4-11 | 0 (tested at 6.63) | retired 23 Dec 2026: it kept the drive busy all day |
+| `hdd-idle` | the same disk, passively: timing of activity something else causes, from `/sys/block` stats; never reads or wakes the drive | | 0 | experimental |
 | `p4` | ChaosWatcher ESP32-P4 board (its own mic, camera, ADC, timing), conditioned on the board, sent over USB or the post-quantum Wi-Fi link | 8 bits | 2.0/byte fixed | credited, conservatively |
 | `sys` | `/proc/interrupts` deltas, temperatures, Wi-Fi level changes | | 0 | stir |
 | `rdrand`, `rdseed` | the CPU's own RNG instructions | 64-bit | 0 | stir (black box) |
 | `gpu-w5500` | GPU race: shader-clock cycles of workgroups contending on atomics, Radeon Pro W5500 | low byte | 0 (tests at about 7.0) | experimental |
-| `gpu-rx470` | the same race on an RX 470 (its clock counts in steps of 4, so bits 2-9) | bits 2-9 | 0 (tests at about 7.1) | experimental |
+| `gpu-rx470` | the same race on an RX 470 (its clock counts in steps of 4, so bits 2-9) | bits 2-9 | 0 (tests at about 7.1) | experimental, not in the current build |
 | `csi` | Wi-Fi channel state information from an ESP32 sensor | low 2 bits of I values + timing | 0 | experimental |
+| `esp32`, `esp32-s3` | the two ESP32 sensor boards' own SHA3-512 blocks: hardware RNG, clock jitter, CSI bits and timing, ADC noise, health-tested on the board ([`embassy/ENTROPY-FIRMWARE.md`](embassy/ENTROPY-FIRMWARE.md)) | 8 bits | 0 | experimental |
 | `p4-usbtime` | arrival time jitter of the P4 board's USB records | ns bits 6-13 | 0 | experimental |
 | `p4-wifi` | P4 blocks over plain Wi-Fi before pairing | | 0 | stir; refused once paired |
 
-The board link (CWL1) is a hybrid post-quantum channel: X25519 + ML-KEM-1024 key exchange,
-ML-DSA-87 signatures and AES-256-GCM, using mlkem-native and mldsa-native in C on the board.
-Once a board is paired, plain-text Wi-Fi blocks are refused.
+**Black boxes.** The TPM and the CPU's RDRAND/RDSEED are all black boxes: their output is
+conditioned inside the chip, so a high test score says little about the noise underneath.
+Crediting the TPM and not RDRAND is a trust choice, not a measurement: the TPM is a separate
+chip from another vendor and passed the restart test, while RDRAND/RDSEED share the CPU that
+runs everything else. The pool doesn't depend on it: with the TPM counted as zero, an average
+block would still carry about 13,700 credited bits, 13 times the 1,024 the gate needs (from the
+harvester's credited-bit totals on 24 Dec 2026).
+
+## Post-quantum cryptography: what is in the code today
+
+- **The P4 board link (CWL1)**, used for its blocks over Wi-Fi: X25519 + ML-KEM-1024 hybrid key
+  exchange, ML-DSA-87 signatures (pinned identity keys on both ends), HKDF-SHA3-256 and
+  AES-256-GCM with counters. On the board: mlkem-native and mldsa-native (C, vendored, commits
+  in `firmware/chaoswatcher-p4/components/cwlink/pq/VERSIONS`). On the host: OpenSSL 4.0
+  (`nim/cwlink_tessa.c`). Before pairing, Wi-Fi blocks are plaintext and stirred at zero
+  credit; after pairing, plaintext is refused. Over the USB cable, blocks are plain CHVS records.
+- **Not yet:** SLH-DSA, a post-quantum channel for serving the pool, signed releases or
+  firmware images. The two ESP32 boards talk over USB and serial only, with no link encryption.
+  This is a hybrid post-quantum link, not a full post-quantum suite.
 
 ## How it's checked
 
@@ -104,21 +126,22 @@ Once a board is paired, plain-text Wi-Fi blocks are refused.
 |---|---|---|
 | Live health tests | Nim | RCT and APT on every sample, in the harvester itself (`nim/daemon.nim`). |
 | Assessment | NIST C++ (`ea_non_iid`) | The reference min-entropy estimate for each source's sample files. |
-| Statistical validator | Julia | All ten SP 800-90B non-IID estimators re-implemented and compared with NIST's tool, estimator by estimator, on every sample file, plus IID permutation tests, autocorrelation, spectra and drift. On the latest run, 296 of 296 estimates agree over 37 files. |
-| Proved health tests | Rattle | RCT and APT written in Rattle, with the theorem checker proving (verified build, no `--unproved`) that they compute the spec's folds and can't overflow. Replayed on 36 raw dumps, it agrees with the Nim daemon's own code on every count. |
+| Statistical validator | Julia | All ten SP 800-90B non-IID estimators re-implemented and compared with NIST's tool, estimator by estimator, plus IID permutation tests, autocorrelation, spectra and drift. On the latest run, 296 of 296 comparisons agree, across the 25 files that have NIST results (13 with all 20 values, 12 with the 3 overall values). Julia also screens 12 more files that have no NIST run yet ([`julia/results/summary.json`](julia/results/summary.json)). |
+| Proved health tests | Rattle | RCT and APT written in Rattle, with the theorem checker proving (verified build, no `--unproved`) that they compute the spec's folds and can't overflow; two theorems are still open. Replayed on 36 raw dumps, it agrees with the Nim daemon's own code on every count. |
 | Output batteries | C, Python, shell | ent, FIPS 140-2, NIST SP 800-22 STS, TestU01 (Rabbit, Alphabit, SmallCrush, Crush, BigCrush), PractRand and Dieharder. |
 
 ### Output test results so far
 
-On 64 MiB of conditioned output: ent, FIPS 140-2, TestU01 Rabbit and Alphabit, and PractRand
-pass. NIST STS flags 1 of its 188 tests at 95/100 against a 96 minimum, about what chance
-gives. The larger batteries need more data than the pool makes in a day, so a capture to
-1 GiB is running.
+The pool's own output passes the 64 MiB tests with one near-miss of 188 in the NIST STS: ent,
+FIPS 140-2, TestU01 Rabbit and Alphabit, and PractRand pass, and STS flags 1 of its 188 tests at
+95/100 against a 96 minimum, about what chance gives (run of 19 Dec 2026). SmallCrush, Crush,
+BigCrush and Dieharder need from about 0.9 GiB up to 1 TiB, days to years of the pool's output.
 
-The big batteries also run on an SP 800-90A HMAC_DRBG (SHA-512) seeded and reseeded from the
-pool, checked first against NIST's CAVP vectors (240/240). That tests the construction a
-service would actually serve, not the sources. TestU01 Crush: pass (1 h). TestU01 BigCrush:
-pass (10 h, 1.4 TB of output). Dieharder and PractRand to 1 TB are running.
+So the big batteries run on an SP 800-90A HMAC_DRBG (SHA-512) seeded and reseeded every 64 MiB
+from the pool, checked first against NIST's CAVP vectors (120 of 120). That tests the
+construction a service would actually serve, not the sources. BigCrush was passed by this DRBG
+(10 h, 1.4 TB of output), and so were TestU01 Crush (1 h), PractRand to 1 TB (no anomalies in
+209 results) and Dieharder (113 passed, 1 weak, 0 failed). Results from 20 Dec 2026.
 
 ## What is proved (Rattle), precisely
 
@@ -227,23 +250,26 @@ To build it, link your Rattle checkout next to the module: `ln -s /path/to/rattl
   both cards) and, when idle, the GPU race sources. The race backs off whenever anything else
   uses the card.
 - **Boards:** a Waveshare ESP32-P4 ("ChaosWatcher", RISC-V) with its own sensors and
-  post-quantum link, and ESP32 boards for Wi-Fi CSI sensing (Xtensa). The ChaosWatcher runs C
-  firmware on ESP-IDF (in `firmware/chaoswatcher-p4/`): it samples its sensors, conditions them
-  with SHA3-512 and speaks the CWL1 post-quantum link. It stays C until Embassy supports the P4.
-  The CSI sensor runs Rust/Embassy firmware (`embassy/csi-sensor/`, esp-hal + esp-radio, same
-  wire format as the C version it replaced): it listens on the router's channel and streams CSI
-  from the router and the P4, about 25 frames a second each, to the movement service.
+  post-quantum link, and two ESP32 boards (an original ESP32 and an ESP32-S3, Xtensa) for Wi-Fi
+  CSI sensing. The ChaosWatcher runs C firmware on ESP-IDF (in `firmware/chaoswatcher-p4/`): it
+  samples its sensors, conditions them with SHA3-512 and speaks the CWL1 post-quantum link. It
+  stays C until Embassy supports the P4. The two sensor boards run Rust/Embassy firmware
+  (`embassy/`, esp-hal + esp-radio): each listens on the router's channel, streams CSI from the
+  router and the P4 to the movement service, and is also an entropy source of its own, with
+  health tests and SHA3-512 on the board ([`embassy/ENTROPY-FIRMWARE.md`](embassy/ENTROPY-FIRMWARE.md)).
 
 ## Folders
 
 | Folder | Language | Job |
 |---|---|---|
-| `nim/` | Nim | The harvester: samplers, health tests, credit, pool, conditioning, socket. |
+| `nim/` | Nim, C | The harvester: samplers, health tests, credit, pool, conditioning, socket; `claims.json`; `cwlink_tessa.c`, the host side of the CWL1 link (OpenSSL). |
+| `gpu/` | C, GLSL | `gpurace`, the GPU race sampler (Vulkan compute). |
 | `julia/` | Julia | The statistical validator and its results (`julia/results/`). |
 | `rattle/` | Rattle | The proved health tests and the replay harness. |
 | `firmware/chaoswatcher-p4/` | C (ESP-IDF) | The firmware running on the ESP32-P4 ChaosWatcher: sensor sources, on-board health tests and SHA3-512, CHVS framing, the CWL1 post-quantum link, dashboard. Wi-Fi credentials and keys are not included. |
-| `embassy/` | Rust + Embassy | `csi-sensor/`: the ESP32 CSI sensor firmware, running on the board. `patches/xtensa-lx-rt/`: a small startup fix it needs on the current esp toolchain (the same fix as upstream xtensa-lx-rt 0.24) (see `PATCH.md`). `quartz-blinky/`: the starter project. |
+| `embassy/` | Rust + Embassy | The two ESP32 sensor boards: `cq-ent/` (shared health tests, SHA3-512, framing; host tests), `csi-ent/` and `csi-ent-s3/` (CSI + entropy, v6: built and host-tested, not yet flashed; the boards run v5), `csi-ent-common/`, and the earlier CSI-only `csi-sensor/` and `csi-sensor-s3/`. `patches/xtensa-lx-rt/`: a small startup fix for the current esp toolchain (see `PATCH.md`). `quartz-blinky/`: the starter project. See [`embassy/ENTROPY-FIRMWARE.md`](embassy/ENTROPY-FIRMWARE.md). |
 | `tests/` | C, Python, shell | The output test suites, the capture tool and the HMAC_DRBG. |
+| `scripts/` | shell | The public-copy scanner, its planted-fake test and the pre-push hook ([why](docs/WHY-A-SEPARATE-PUBLIC-COPY.md)). |
 
 ## The control room
 
@@ -265,9 +291,36 @@ A read-only page on the lab's private network that shows the harvester live.
 - Finish the two remaining Rattle theorems (the folds against the plain-English 90B definitions).
 - Complete the 1 GiB capture and run SmallCrush on the pool's own output. (Crush and BigCrush
   need 128 GiB and 1 TiB, years of output at 2.3 kB/s, which is why they run on the DRBG.)
-- Port the P4 to Embassy once it is supported, move to esp-hal 1.3 (and drop the startup patch), and add a third board.
-- Offer the pool as an entropy service over a post-quantum channel (ML-KEM-1024, ML-DSA-87,
-  SLH-DSA), with NIST ACVP vectors for FIPS 203, 204 and 205.
+- Flash the v6 firmware on the two ESP32 boards, then assess each of their sources (1,000,000
+  samples plus restart tests per source, per board).
+- Port the P4 to Embassy once it is supported, move to esp-hal 1.3 (and drop the startup patch).
+- Offer the pool as an entropy service over a post-quantum channel (ML-KEM-1024, ML-DSA-87),
+  with NIST ACVP vectors for FIPS 203 and 204; consider SLH-DSA (FIPS 205) as a second,
+  hash-based signature on long-lived things such as releases and firmware images.
+
+## Open items
+
+- `cam` is claimed at 0.29 bits per sample; NIST's `ea_non_iid` measured 0.2896 on its
+  assessment file, so the claim is 0.0004 above the measurement. It is the smallest credited
+  source (about 0.006% of credited bits).
+- 12 of the 37 sample files have Julia results but no NIST run yet.
+- Two Rattle theorems are open (above).
+- The ESP32 boards' sources are not assessed yet, so they earn no credit.
+
+## Building from a clone
+
+What builds without the lab's hardware:
+
+- **Harvester:** `cd nim && nim c -d:release --threads:on harvest.nim` (Nim 2.x, OpenSSL 3.5 or
+  newer for ML-KEM and ML-DSA). It runs only with the lab's devices; `./harvest list` shows the
+  source table.
+- **CWL1 interop test:** `firmware/chaoswatcher-p4/tools/cwlink_test/build.sh` builds the board's
+  CWL1 code and the host side against OpenSSL and runs on a PC.
+- **ESP32 shared library tests:** `cd embassy/cq-ent && cargo test` (stable Rust).
+- **DRBG:** `tests/drbg.c` with its CAVP check.
+- **Scanner:** `scripts/test-scan.sh`.
+- **Firmware images** need the esp Rust toolchain (`espup`) or ESP-IDF 5.5; the Rattle proof
+  needs a Rattle checkout (see above).
 
 ## License
 
@@ -276,8 +329,9 @@ Apache-2.0, see `LICENSE`.
 ## Notes
 
 - This is a periodically synced snapshot of a private workspace, made by an export script that
-  keeps an allowlist of files and removes machine paths, addresses and IDs. Paths in the code
-  point at the author's layout under `~`; adjust them for yours.
+  keeps an allowlist of files and removes machine paths, addresses and IDs, then scans the
+  result and fails closed. See [docs/WHY-A-SEPARATE-PUBLIC-COPY.md](docs/WHY-A-SEPARATE-PUBLIC-COPY.md).
+  Paths in the code point at the author's layout under `~`; adjust them for yours.
 - "NIST tests" here means NIST's published methods and tools run by the author. This is not a
   NIST validation: there is no CMVP or ESV certificate, and none is claimed.
 - No raw samples, keys or device credentials are in this repository.

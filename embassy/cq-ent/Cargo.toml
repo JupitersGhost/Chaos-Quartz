@@ -1,0 +1,9 @@
+[package]
+name = "cq-ent"
+version = "0.1.0"
+edition = "2024"
+description = "Chaos Quartz on-board entropy: SP 800-90B health tests, SHA3-512 conditioning, CHVS/CHRW frames (no_std, shared by the ESP32 and ESP32-S3 firmware)"
+
+[dependencies]
+sha3 = { version = "0.10", default-features = false }
+libm = "0.2"
