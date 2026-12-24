@@ -68,8 +68,9 @@ The next step is to offer the pool as a small entropy service over a post-quantu
 
 ### Two lanes
 
-- **Credited (frozen baseline):** sources whose claims passed NIST's `ea_non_iid` and restart
-  tests. Their claims, conditioning and tests are frozen once assessed.
+- **Credited (frozen baseline):** sources whose claims come from NIST's `ea_non_iid` (and, for
+  the TPM, `rear` and `jitter`, its restart test too). Their claims, conditioning and tests are
+  frozen once assessed.
 - **Experimental lane:** new sources and ideas are stir-only. They mix into the pool but earn
   zero credit, so they can't weaken it. They move over only after the full test suite passes.
 
@@ -238,8 +239,9 @@ implementations and compares every per-block line:
 - an independent Python re-implementation.
 
 36 of 36 dumps agree three ways, and the cutoffs agree with `score.nim`
-([`rattle/replay.json`](rattle/replay.json)). Two dumps with no claim are replayed at a stress
-H of 6 bits, where failures are frequent: 57,930 RCT and 1,636 APT failures, all matched.
+([`rattle/replay.json`](rattle/replay.json)). Six dumps (GPU race and P4 restart files) are
+replayed at an H of 6 bits, where failures are frequent: 57,930 RCT and 1,636 APT failures
+between them, all matched.
 
 To build it, link your Rattle checkout next to the module: `ln -s /path/to/rattle rattle/validator/rattle-src`.
 
