@@ -51,6 +51,8 @@ extern crate alloc;
 
 #[path = "../../../csi-ent-common/ent_task.rs"]
 mod ent;
+#[path = "../../../csi-ent-common/stack.rs"]
+mod stack;
 
 use esp_hal::analog::adc::{Adc, AdcConfig, AdcPin, Attenuation};
 use esp_hal::peripherals::{ADC1, GPIO32, GPIO36, TOUCH};
@@ -377,6 +379,7 @@ async fn main(spawner: Spawner) -> ! {
     esp_println::println!("cq: heap");
     let timg0 = TimerGroup::new(peripherals.TIMG0);
     esp_rtos::start(timg0.timer0, peripherals.FROM_CPU_INTR0);
+    stack::paint(); // main-stack high-water mark, reported as "stk" in each CHVS meta
     esp_println::println!("cq: scheduler");
 
     let uart = Uart::new(peripherals.UART0, UartConfig::default().with_baudrate(921_600))

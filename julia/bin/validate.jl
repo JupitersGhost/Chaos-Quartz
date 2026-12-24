@@ -78,10 +78,16 @@ function main()
     cachedir = joinpath(out, "cache"); mkpath(cachedir)
     jobs = Dict{String,Any}()   # path => job
     # 1) verbose NIST runs, matched by hash
-    for f in filter(f -> startswith(f, "ea-") && endswith(f, ".txt"), readdir(joinpath(H, "data")))
-        e = parse_ea(read(joinpath(H, "data", f), String))
-        (e.sha === nothing || !haskey(sha, e.sha) || e.bits === nothing) && continue
-        jobs[sha[e.sha]*"|"*string(e.bits)] = (path = sha[e.sha], bits = e.bits, nist = e.vals, nist_from = "data/" * f)
+    #    from the harvester's data/ and from results/nist-extra/ (runs made here, nothing written to H)
+    for (dir, label) in ((joinpath(H, "data"), "data/"), (joinpath(out, "nist-extra"), "nist-extra/"))
+        isdir(dir) || continue
+        for f in filter(f -> startswith(f, "ea-") && endswith(f, ".txt"), readdir(dir))
+            e = parse_ea(read(joinpath(dir, f), String))
+            (e.sha === nothing || !haskey(sha, e.sha) || e.bits === nothing) && continue
+            k = sha[e.sha] * "|" * string(e.bits)
+            label == "nist-extra/" && haskey(jobs, k) && continue   # data/ keeps its old last-wins order
+            jobs[k] = (path = sha[e.sha], bits = e.bits, nist = e.vals, nist_from = label * f)
+        end
     end
     # 2) short NIST runs from assess-*.txt
     for f in filter(f -> startswith(f, "assess") && endswith(f, ".txt"), readdir(H))

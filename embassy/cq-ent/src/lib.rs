@@ -365,6 +365,27 @@ impl core::fmt::Write for Buf<'_> {
     }
 }
 
+/// Add `,"stk":free,"stk_size":size` (main-stack high-water mark, bytes) to a finished meta of
+/// length `ml`. Returns the new length, or `ml` unchanged if it does not fit or `ml` is not a
+/// finished meta: never a cut-off meta.
+pub fn meta_add_stack(out: &mut [u8], ml: usize, free: u32, size: u32) -> usize {
+    use core::fmt::Write;
+    if ml == 0 || ml > out.len() || out[ml - 1] != b'}' {
+        return ml;
+    }
+    let mut tail = [0u8; 40];
+    let mut w = Buf { b: &mut tail, n: 0 };
+    if write!(w, ",\"stk\":{},\"stk_size\":{}}}", free, size).is_err() {
+        return ml;
+    }
+    let n = w.n;
+    if ml - 1 + n > out.len() {
+        return ml;
+    }
+    out[ml - 1..ml - 1 + n].copy_from_slice(&tail[..n]);
+    ml - 1 + n
+}
+
 /// CHVS meta: {"board":..,"block":n,"alg":"sha3-512","n":{src:count..},"fail":{src:[rct,apt]..}}
 pub fn chvs_meta(out: &mut [u8], board: &str, c: &Conditioner, counts: &[u32; N_SRC]) -> usize {
     chvs_meta_g(out, board, c, counts, None)
@@ -607,16 +628,15 @@ impl H4 {
                 0x04 => return,
                 0x02 if self.n >= 5 => 5 + u16::from_le_bytes([self.buf[3], self.buf[4]]) as usize, // ACL
                 0x02 => return,
-                _ => {
-                    self.bad += 1;
-                    self.n = 0;
-                    return;
-                }
+                _ => 0, // not a packet start
             };
-            if need > self.buf.len() {
+            if need == 0 || need > self.buf.len() {
+                // junk, or a length that can never fit: drop one byte and look for the next
+                // packet start, so a good packet later in the same read is not thrown away
                 self.bad += 1;
-                self.n = 0;
-                return;
+                self.buf.copy_within(1..self.n, 0);
+                self.n -= 1;
+                continue;
             }
             if self.n < need {
                 return;
@@ -849,6 +869,27 @@ mod v6 {
         // a too-small buffer gives 0, never a cut-off meta
         let mut small = [0u8; 100];
         assert_eq!(chvs_meta_g(&mut small, "esp32-s3", &c, &counts, Some(&g)), 0);
+        // the stack mark still fits after the worst-case meta, and the frame still fits
+        let ml2 = meta_add_stack(&mut meta, ml, 4_294_967_295, 4_294_967_295);
+        assert!(ml2 > ml, "stack mark must fit in 640 bytes after the worst case");
+        let m = core::str::from_utf8(&meta[..ml2]).unwrap();
+        assert!(m.ends_with("\"test\":4000000},\"stk\":4294967295,\"stk_size\":4294967295}"), "{m}");
+        assert!(record(&mut out, b"CHVS", &meta[..ml2], &[0u8; 64], 1) > 0);
+    }
+
+    #[test]
+    fn stack_mark_never_cuts_meta() {
+        let mut b = *b"{\"a\":1}\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0";
+        let n = meta_add_stack(&mut b, 7, 6000, 32768);
+        assert_eq!(&b[..n], b"{\"a\":1,\"stk\":6000,\"stk_size\":32768}");
+        // too small: unchanged
+        let mut s = *b"{\"a\":1}\0\0\0";
+        assert_eq!(meta_add_stack(&mut s, 7, 6000, 32768), 7);
+        assert_eq!(&s[..7], b"{\"a\":1}");
+        // no meta (0) or not finished: unchanged
+        assert_eq!(meta_add_stack(&mut b, 0, 1, 1), 0);
+        let mut c = *b"{\"a\":1,\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0";
+        assert_eq!(meta_add_stack(&mut c, 7, 1, 1), 7);
     }
 
     /// drive the guard with a P4 link at `rate_off` packets/s with extras off, `rate_on` with them on

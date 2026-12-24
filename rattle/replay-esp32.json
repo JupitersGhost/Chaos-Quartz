@@ -1,0 +1,56 @@
+{
+ "binary": "quartz-health-proved",
+ "binary_sha256": "d89b730b5cbe5cdc0c327a624dec05aeaf8bc6beb6afaabb4ec0cdcebf8bfcb7",
+ "compared": "rattle binary, daemon.nim feedHealth (compiled verbatim), python re-implementation",
+ "files": [
+  {
+   "file": "tessa-motion/dumps/esp32-rng.bin",
+   "bits": 8,
+   "h": 6.0,
+   "rct_cut": 6,
+   "apt_cut": 31,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
+   "agree": true,
+   "bytes": 1000000,
+   "board": "original ESP32"
+  },
+  {
+   "file": "tessa-motion/dumps/esp32-s3-rng.bin",
+   "bits": 8,
+   "h": 6.0,
+   "rct_cut": 6,
+   "apt_cut": 31,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
+   "agree": true,
+   "bytes": 1000000,
+   "board": "ESP32-S3"
+  },
+  {
+   "file": "tessa-motion/dumps/esp32-s3-csi-bits.bin",
+   "bits": 8,
+   "h": 6.0,
+   "rct_cut": 6,
+   "apt_cut": 31,
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "rattle_eq_nim": true,
+   "rattle_eq_python": true,
+   "cuts_eq_score_nim": true,
+   "agree": true,
+   "bytes": 116720,
+   "board": "ESP32-S3"
+  }
+ ],
+ "agree": 3,
+ "differ": 0,
+ "note": "Raw sensor samples dumped by the ESP32 boards (v5 firmware), replayed through the proved Rattle health tests, the harvester's Nim code and Python. No claim exists yet, so all three use the stress H of 6 bits. This shows the same checker agrees on the boards' data; it does not prove anything about the board firmware.",
+ "utc": "2026-12-24T05:38:48Z"
+}

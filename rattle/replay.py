@@ -123,7 +123,8 @@ def main(files):
                 if not a == b == c:
                     print("   rattle:", a, "\n   nim   :", b, "\n   python:", c)
                     break
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "replay.json")
+    # REPLAY_OUT: write somewhere else (e.g. the ESP32 board dumps), leaving replay.json as it is
+    out = os.environ.get("REPLAY_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "replay.json")
     json.dump({"binary": os.path.basename(BIN), "binary_sha256": hashlib.sha256(open(BIN, "rb").read()).hexdigest(),
                "compared": "rattle binary, daemon.nim feedHealth (compiled verbatim), python re-implementation",
                "files": rows, "agree": len(rows) - bad, "differ": bad}, open(out, "w"), indent=1)

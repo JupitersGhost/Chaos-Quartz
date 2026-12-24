@@ -91,7 +91,7 @@ noted), rounded down, with one exception: `cam` is claimed at 0.29 while NIST me
 | `jitter` | CPU timing jitter around a data-dependent DRAM/L3 walk | TSC delta bits 1-8 | 2.63 | credited |
 | `hdd` | spinning WD 500 GB disk: seek latency of random 4 KiB direct reads | ns bits 4-11 | 0 (tested at 6.63) | retired 23 Dec 2026: it kept the drive busy all day |
 | `hdd-idle` | the same disk, passively: timing of activity something else causes, from `/sys/block` stats; never reads or wakes the drive | | 0 | experimental |
-| `p4` | ChaosWatcher ESP32-P4 board (its own mic, camera, ADC, timing), conditioned on the board, sent over USB or the post-quantum Wi-Fi link | 8 bits | 2.0/byte fixed | credited, conservatively |
+| `p4` | ChaosWatcher ESP32-P4 board (on-board ADC, timing and radio sources, plus its mic and camera when they answer on I2C; today they don't, so they add nothing), conditioned on the board, sent over USB or the post-quantum Wi-Fi link | 8 bits | 2.0/byte fixed | credited, conservatively |
 | `sys` | `/proc/interrupts` deltas, temperatures, Wi-Fi level changes | | 0 | stir |
 | `rdrand`, `rdseed` | the CPU's own RNG instructions | 64-bit | 0 | stir (black box) |
 | `gpu-w5500` | GPU race: shader-clock cycles of workgroups contending on atomics, Radeon Pro W5500 | low byte | 0 (tests at about 7.0) | experimental |
@@ -127,7 +127,7 @@ harvester's credited-bit totals on 24 Dec 2026).
 |---|---|---|
 | Live health tests | Nim | RCT and APT on every sample, in the harvester itself (`nim/daemon.nim`). |
 | Assessment | NIST C++ (`ea_non_iid`) | The reference min-entropy estimate for each source's sample files. |
-| Statistical validator | Julia | All ten SP 800-90B non-IID estimators re-implemented and compared with NIST's tool, estimator by estimator, plus IID permutation tests, autocorrelation, spectra and drift. On the latest run, 296 of 296 comparisons agree, across the 25 files that have NIST results (13 with all 20 values, 12 with the 3 overall values). Julia also screens 12 more files that have no NIST run yet ([`julia/results/summary.json`](julia/results/summary.json)). |
+| Statistical validator | Julia | All ten SP 800-90B non-IID estimators re-implemented and compared with NIST's tool, estimator by estimator, plus IID permutation tests, autocorrelation, spectra and drift. On the latest run, 536 of 536 comparisons agree, across all 37 files, and every file has a NIST run (25 with all 20 values, 12 with the 3 overall values) ([`julia/results/summary.json`](julia/results/summary.json)). |
 | Proved health tests | Rattle | RCT and APT written in Rattle, with the theorem checker proving (verified build, no `--unproved`) that they compute the spec's folds and can't overflow; two theorems are still open. Replayed on 36 raw dumps, it agrees with the Nim daemon's own code on every count. |
 | Output batteries | C, Python, shell | ent, FIPS 140-2, NIST SP 800-22 STS, TestU01 (Rabbit, Alphabit, SmallCrush, Crush, BigCrush), PractRand and Dieharder. |
 

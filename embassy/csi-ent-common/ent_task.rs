@@ -19,7 +19,7 @@ use core::fmt::Write as _;
 use core::sync::atomic::{AtomicBool, AtomicI8, AtomicU8, AtomicU16, AtomicU32, Ordering};
 
 use cq_ent::{
-    Adv, Buf, Conditioner, Guard, N_SRC, OFF, OnChange, SRC_NAMES, Src, chvs_meta_g, fold32, record,
+    Adv, Buf, Conditioner, Guard, N_SRC, OFF, OnChange, SRC_NAMES, Src, chvs_meta_g, fold32, meta_add_stack, record,
     rf_bt_byte, rf_wifi_byte,
 };
 use critical_section::Mutex as CsMutex;
@@ -334,6 +334,7 @@ pub async fn run<B: Board>(b: &mut B, board: &'static str) {
             let (block, counts) = cond.take();
             let mut meta = [0u8; 640];
             let ml = chvs_meta_g(&mut meta, board, &cond, &counts, Some(&guard));
+            let ml = meta_add_stack(&mut meta, ml, crate::stack::lowest_free(), crate::stack::size());
             f.n = record(&mut f.b, b"CHVS", &meta[..ml], &block, b.now_ns());
             push(Frame { n: f.n, b: f.b });
             next_block = EInst::now() + EDur::from_millis(1000);

@@ -56,6 +56,8 @@ extern crate alloc;
 
 #[path = "../../../csi-ent-common/ent_task.rs"]
 mod ent;
+#[path = "../../../csi-ent-common/stack.rs"]
+mod stack;
 
 use esp_hal::analog::adc::{Adc, AdcConfig, AdcPin, Attenuation};
 use esp_hal::peripherals::{ADC1, GPIO4};
@@ -358,7 +360,7 @@ async fn rx_task(mut rx: UsbSerialJtagRx<'static, Async>) {
     let mut over = false; // line longer than the buffer: drop all of it
     let mut buf = [0u8; 32];
     loop {
-        let Ok(got) = rx.read(&mut buf).await else { continue };
+        let Ok(got) = rx.read(&mut buf).await; // USB-serial-JTAG reads cannot fail
         for &c in &buf[..got] {
             match c {
                 b'\n' | b'\r' => {
@@ -398,6 +400,7 @@ async fn main(spawner: Spawner) -> ! {
     esp_println::println!("cq: heap");
     let timg0 = TimerGroup::new(peripherals.TIMG0);
     esp_rtos::start(timg0.timer0, peripherals.FROM_CPU_INTR0);
+    stack::paint(); // main-stack high-water mark, reported as "stk" in each CHVS meta
     esp_println::println!("cq: scheduler");
 
     let (rx, mut tx) = UsbSerialJtag::new(peripherals.USB_DEVICE).into_async().split();

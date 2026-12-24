@@ -1,0 +1,12 @@
+dumps/jitter-20261216-150711.bin bits 8 exit 0 9 s min(H_original, 8 X H_bitstring): 2.578103
+dumps/jitter-20261216-150819.bin bits 8 exit 0 9 s min(H_original, 8 X H_bitstring): 2.251916
+dumps/jitter-20261216-153528.bin bits 8 exit 0 8 s min(H_original, 8 X H_bitstring): 2.631425
+dumps/jitter-20261216-153531.bin bits 8 exit 0 10 s min(H_original, 8 X H_bitstring): 2.658787
+dumps/mic-cam-20261216-060127.bin bits 8 exit 0 11 s min(H_original, 8 X H_bitstring): 3.505681
+dumps/restart-alc892-20261216-063131.bin bits 4 exit 0 10 s min(H_original, 4 X H_bitstring): 3.571728
+dumps/restart-hdd-20261216-190723.bin bits 8 exit 0 13 s min(H_original, 8 X H_bitstring): 7.272605
+dumps/restart-jitter-20261216-150746.bin bits 8 exit 0 12 s min(H_original, 8 X H_bitstring): 4.536463
+dumps/restart-jitter-20261216-153554.bin bits 8 exit 0 12 s min(H_original, 8 X H_bitstring): 7.451926
+dumps/restart-mic-cam-20261216-061506.bin bits 8 exit 0 11 s min(H_original, 8 X H_bitstring): 4.118788
+dumps/restart-mic-usb-20261216-060701.bin bits 8 exit 0 10 s min(H_original, 8 X H_bitstring): 3.743171
+dumps/restart-tpm-20261216-063934.bin bits 8 exit 0 13 s min(H_original, 8 X H_bitstring): 7.073945

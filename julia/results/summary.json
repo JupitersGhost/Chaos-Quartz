@@ -2990,7 +2990,128 @@
    "autocorr_max": 0.8121923855335121,
    "bits": 8,
    "chisq_p": 0.0,
-   "compare": {},
+   "compare": {
+    "H": {
+     "diff": 3.967239745605866e-7,
+     "julia": 2.5781033967239746,
+     "nist": 2.578103,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -7.540950319739892e-8,
+     "julia": 0.3222629245904968,
+     "nist": 0.322263,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 4.428794446731388e-7,
+     "julia": 2.5910814428794446,
+     "nist": 2.591081,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 0.0,
+     "julia": 1.0,
+     "nist": 1.0,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -2.500572352515107e-7,
+     "julia": 0.3326507499427647,
+     "nist": 0.332651,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 4.428794446731388e-7,
+     "julia": 2.5910814428794446,
+     "nist": 2.591081,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": 4.216547543345328e-7,
+     "julia": 0.3460624216547543,
+     "nist": 0.346062,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": -3.2473751510053717e-7,
+     "julia": 2.6958036752624848,
+     "nist": 2.695804,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": -4.420403823535146e-7,
+     "julia": 0.36499655795961766,
+     "nist": 0.364997,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": 4.978253240750519e-7,
+     "julia": 2.929459497825324,
+     "nist": 2.929459,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": -4.2838292135805034e-7,
+     "julia": 0.8435455716170787,
+     "nist": 0.843546,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -4.2375089881474537e-7,
+     "julia": 0.9146155762491012,
+     "nist": 0.914616,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": -2.668670315841837e-7,
+     "julia": 4.758091733132969,
+     "nist": 4.758092,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": 1.350472609296105e-7,
+     "julia": 0.843543135047261,
+     "nist": 0.843543,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": -4.026282711677709e-7,
+     "julia": 3.894074597371729,
+     "nist": 3.894075,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 1.8430054260498707e-8,
+     "julia": 0.8438900184300543,
+     "nist": 0.84389,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": -3.271276751704022e-7,
+     "julia": 2.631424672872325,
+     "nist": 2.631425,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -7.540950319739892e-8,
+     "julia": 0.3222629245904968,
+     "nist": 0.322263,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -1.0797825744646161e-8,
+     "julia": 2.9053289892021743,
+     "nist": 2.905329,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": 2.2836765128930736e-7,
+     "julia": 0.3994762283676513,
+     "nist": 0.399476,
+     "verdict": "agree"
+    }
+   },
    "file": "dumps/jitter-20261216-150711.bin",
    "julia": {
     "H": 2.5781033967239746,
@@ -3015,7 +3136,7 @@
     "t_tuple_bits": 0.3994762283676513
    },
    "k": 128,
-   "nist_from": null,
+   "nist_from": "nist-extra/ea-jitter-20261216-150711.txt",
    "permutation": {
     "covariance lag 1": {
      "flag": true,
@@ -3059,7 +3180,7 @@
    "source": "jitter",
    "spectral_flag": true,
    "spectral_peak_ratio": 1414.7323839824141,
-   "worst": "julia only"
+   "worst": "agree"
   },
   {
    "autocorr_flagged_lags": [
@@ -3100,7 +3221,128 @@
    "autocorr_max": 0.6088732866904448,
    "bits": 8,
    "chisq_p": 0.0,
-   "compare": {},
+   "compare": {
+    "H": {
+     "diff": 6.447038192192167e-8,
+     "julia": 2.251916064470382,
+     "nist": 2.251916,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -4.919412022741376e-7,
+     "julia": 0.28148950805879774,
+     "nist": 0.28149,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 3.5185839264428864e-7,
+     "julia": 2.6538583518583927,
+     "nist": 2.653858,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 0.0,
+     "julia": 1.0,
+     "nist": 1.0,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -4.919412022741376e-7,
+     "julia": 0.28148950805879774,
+     "nist": 0.28149,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 3.5185839264428864e-7,
+     "julia": 2.6538583518583927,
+     "nist": 2.653858,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -4.958192666992822e-7,
+     "julia": 0.4049635041807333,
+     "nist": 0.404964,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 3.5609178450357604e-7,
+     "julia": 2.9797113560917845,
+     "nist": 2.979711,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": 3.93874976190034e-7,
+     "julia": 0.3961413938749762,
+     "nist": 0.396141,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -4.962681292575155e-7,
+     "julia": 3.194509503731871,
+     "nist": 3.19451,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": 2.4247773844354725e-7,
+     "julia": 0.6665722424777385,
+     "nist": 0.666572,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": 4.3351147138714907e-7,
+     "julia": 0.6692434335114714,
+     "nist": 0.669243,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": -1.9840526555015003e-8,
+     "julia": 4.087200980159474,
+     "nist": 4.087201,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": 3.5562289335544506e-8,
+     "julia": 0.9474170355622893,
+     "nist": 0.947417,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": -4.1356443558626665e-7,
+     "julia": 3.8786015864355643,
+     "nist": 3.878602,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 4.909684777620882e-7,
+     "julia": 0.9487924909684777,
+     "nist": 0.948792,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 4.908569923856021e-7,
+     "julia": 2.9667414908569922,
+     "nist": 2.966741,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -9.285249308321752e-8,
+     "julia": 0.3336239071475069,
+     "nist": 0.333624,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -1.9074979329403163e-7,
+     "julia": 3.248345809250207,
+     "nist": 3.248346,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": -7.807865132214431e-9,
+     "julia": 0.43401499219213485,
+     "nist": 0.434015,
+     "verdict": "agree"
+    }
+   },
    "file": "dumps/jitter-20261216-150819.bin",
    "julia": {
     "H": 2.251916064470382,
@@ -3125,7 +3367,7 @@
     "t_tuple_bits": 0.43401499219213485
    },
    "k": 128,
-   "nist_from": null,
+   "nist_from": "nist-extra/ea-jitter-20261216-150819.txt",
    "permutation": {
     "covariance lag 1": {
      "flag": true,
@@ -3169,7 +3411,7 @@
    "source": "jitter",
    "spectral_flag": true,
    "spectral_peak_ratio": 4186.763762761307,
-   "worst": "julia only"
+   "worst": "agree"
   },
   {
    "autocorr_flagged_lags": [
@@ -3210,7 +3452,128 @@
    "autocorr_max": 0.573668736513325,
    "bits": 8,
    "chisq_p": 0.0,
-   "compare": {},
+   "compare": {
+    "H": {
+     "diff": -3.271276751704022e-7,
+     "julia": 2.631424672872325,
+     "nist": 2.631425,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -2.808755147354347e-7,
+     "julia": 0.3431557191244853,
+     "nist": 0.343156,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -3.271276751704022e-7,
+     "julia": 2.631424672872325,
+     "nist": 2.631425,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 0.0,
+     "julia": 1.0,
+     "nist": 1.0,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -2.4928572878168964e-7,
+     "julia": 0.3554077507142712,
+     "nist": 0.355408,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": -2.2100405505653953e-8,
+     "julia": 2.7533679778995945,
+     "nist": 2.753368,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -8.628263076237985e-8,
+     "julia": 0.43219891371736924,
+     "nist": 0.432199,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 1.9897287995007673e-7,
+     "julia": 3.11730519897288,
+     "nist": 3.117305,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": 3.188678632248809e-7,
+     "julia": 0.41979331886786325,
+     "nist": 0.419793,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": 2.68913369794177e-7,
+     "julia": 3.39060126891337,
+     "nist": 3.390601,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": 2.587632053074884e-7,
+     "julia": 0.8026212587632053,
+     "nist": 0.802621,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": 2.742147046097543e-7,
+     "julia": 0.8965742742147046,
+     "nist": 0.896574,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": -3.681451294923477e-7,
+     "julia": 4.319452631854871,
+     "nist": 4.319453,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -2.0981659631935656e-8,
+     "julia": 0.8025409790183403,
+     "nist": 0.802541,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": 2.2948839539793653e-7,
+     "julia": 4.072084229488396,
+     "nist": 4.072084,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": -4.140286867793108e-7,
+     "julia": 0.8027475859713132,
+     "nist": 0.802748,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": -3.271276751704022e-7,
+     "julia": 2.631424672872325,
+     "nist": 2.631425,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -2.808755147354347e-7,
+     "julia": 0.3431557191244853,
+     "nist": 0.343156,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -1.3616573557584388e-7,
+     "julia": 2.9124268638342645,
+     "nist": 2.912427,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": 3.8041881456063464e-7,
+     "julia": 0.39486838041881456,
+     "nist": 0.394868,
+     "verdict": "agree"
+    }
+   },
    "file": "dumps/jitter-20261216-153528.bin",
    "julia": {
     "H": 2.631424672872325,
@@ -3235,7 +3598,7 @@
     "t_tuple_bits": 0.39486838041881456
    },
    "k": 256,
-   "nist_from": null,
+   "nist_from": "nist-extra/ea-jitter-20261216-153528.txt",
    "permutation": {
     "covariance lag 1": {
      "flag": true,
@@ -3279,7 +3642,7 @@
    "source": "jitter",
    "spectral_flag": true,
    "spectral_peak_ratio": 3475.6035637264563,
-   "worst": "julia only"
+   "worst": "agree"
   },
   {
    "autocorr_flagged_lags": [
@@ -3320,7 +3683,128 @@
    "autocorr_max": 0.652169423396689,
    "bits": 8,
    "chisq_p": 0.0,
-   "compare": {},
+   "compare": {
+    "H": {
+     "diff": 3.577301224133578e-7,
+     "julia": 2.658787357730122,
+     "nist": 2.658787,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 4.197162652985753e-7,
+     "julia": 0.3323484197162653,
+     "nist": 0.332348,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 9.392866751056772e-8,
+     "julia": 2.8073550939286673,
+     "nist": 2.807355,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 0.0,
+     "julia": 1.0,
+     "nist": 1.0,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": 4.197162652985753e-7,
+     "julia": 0.3323484197162653,
+     "nist": 0.332348,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 9.392866751056772e-8,
+     "julia": 2.8073550939286673,
+     "nist": 2.807355,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -3.282937351412052e-7,
+     "julia": 0.44218467170626485,
+     "nist": 0.442185,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": -4.796181976018943e-7,
+     "julia": 3.6735625203818025,
+     "nist": 3.673563,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": 2.8255496042906003e-7,
+     "julia": 0.4983352825549604,
+     "nist": 0.498335,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -4.867327820790024e-7,
+     "julia": 3.776188513267218,
+     "nist": 3.776189,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": -2.197572531725811e-7,
+     "julia": 0.7843957802427468,
+     "nist": 0.784396,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -4.4767815554624946e-7,
+     "julia": 0.7866265523218444,
+     "nist": 0.786627,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": 1.2268753746269567e-7,
+     "julia": 4.714063122687538,
+     "nist": 4.714063,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -1.313940163338856e-7,
+     "julia": 0.9611408686059837,
+     "nist": 0.961141,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": -4.562366360261194e-7,
+     "julia": 4.495378543763364,
+     "nist": 4.495379,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": -1.9659006589289874e-7,
+     "julia": 0.9266078034099341,
+     "nist": 0.926608,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 4.5943552962057765e-8,
+     "julia": 3.301738045943553,
+     "nist": 3.301738,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -2.6500371186344296e-7,
+     "julia": 0.40054973499628815,
+     "nist": 0.40055,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -2.538996701773044e-8,
+     "julia": 3.5526049746100328,
+     "nist": 3.552605,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": -1.2836088897349995e-7,
+     "julia": 0.472297871639111,
+     "nist": 0.472298,
+     "verdict": "agree"
+    }
+   },
    "file": "dumps/jitter-20261216-153531.bin",
    "julia": {
     "H": 2.658787357730122,
@@ -3345,7 +3829,7 @@
     "t_tuple_bits": 0.472297871639111
    },
    "k": 256,
-   "nist_from": null,
+   "nist_from": "nist-extra/ea-jitter-20261216-153531.txt",
    "permutation": {
     "covariance lag 1": {
      "flag": true,
@@ -3389,7 +3873,7 @@
    "source": "jitter",
    "spectral_flag": true,
    "spectral_peak_ratio": 994.1375149746681,
-   "worst": "julia only"
+   "worst": "agree"
   },
   {
    "autocorr_flagged_lags": [
@@ -3430,7 +3914,128 @@
    "autocorr_max": 0.606076437818367,
    "bits": 8,
    "chisq_p": 0.0,
-   "compare": {},
+   "compare": {
+    "H": {
+     "diff": 2.371440643855749e-7,
+     "julia": 3.5056812371440644,
+     "nist": 3.505681,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 1.546430080656691e-7,
+     "julia": 0.43821015464300805,
+     "nist": 0.43821,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 4.4473760496543946e-7,
+     "julia": 3.746156444737605,
+     "nist": 3.746156,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": -3.7539397446106904e-7,
+     "julia": 0.9138026246060256,
+     "nist": 0.913803,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": 4.97154807987954e-7,
+     "julia": 0.521773497154808,
+     "nist": 0.521773,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 4.4473760496543946e-7,
+     "julia": 3.746156444737605,
+     "nist": 3.746156,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -5.002660430353245e-8,
+     "julia": 0.6382789499733957,
+     "nist": 0.638279,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": -1.6742927666513197e-7,
+     "julia": 4.302037832570723,
+     "nist": 4.302038,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": 4.899325661833487e-7,
+     "julia": 0.5999204899325662,
+     "nist": 0.59992,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -2.1175974751486137e-7,
+     "julia": 3.8207407882402524,
+     "nist": 3.820741,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": 3.1862557436923566e-7,
+     "julia": 0.5958453186255743,
+     "nist": 0.595845,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": 3.6127757774284674e-7,
+     "julia": 0.9973693612775777,
+     "nist": 0.997369,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": -3.471914125086073e-7,
+     "julia": 5.720580652808588,
+     "nist": 5.720581,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -1.9172477916384878e-7,
+     "julia": 0.9943608082752209,
+     "nist": 0.994361,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": -9.106439602390992e-8,
+     "julia": 4.416481908935604,
+     "nist": 4.416482,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": -3.4543905513828577e-7,
+     "julia": 0.7435816545609448,
+     "nist": 0.743582,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 5.581578843560919e-8,
+     "julia": 3.7781170558157884,
+     "nist": 3.778117,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": 1.546430080656691e-7,
+     "julia": 0.43821015464300805,
+     "nist": 0.43821,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": 4.669337716478594e-8,
+     "julia": 4.3174330466933775,
+     "nist": 4.317433,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": 2.1999912980241731e-7,
+     "julia": 0.5257032199991298,
+     "nist": 0.525703,
+     "verdict": "agree"
+    }
+   },
    "file": "dumps/mic-cam-20261216-060127.bin",
    "julia": {
     "H": 3.5056812371440644,
@@ -3455,7 +4060,7 @@
     "t_tuple_bits": 0.5257032199991298
    },
    "k": 143,
-   "nist_from": null,
+   "nist_from": "nist-extra/ea-mic-cam-20261216-060127.txt",
    "permutation": {
     "covariance lag 1": {
      "flag": true,
@@ -3499,7 +4104,7 @@
    "source": "mic-cam",
    "spectral_flag": true,
    "spectral_peak_ratio": 179.5023151693045,
-   "worst": "julia only"
+   "worst": "agree"
   },
   {
    "autocorr_flagged_lags": [
@@ -4595,7 +5200,128 @@
    "autocorr_max": 0.0027591851833040676,
    "bits": 4,
    "chisq_p": 0.542151046320921,
-   "compare": {},
+   "compare": {
+    "H": {
+     "diff": -1.962395699273145e-7,
+     "julia": 3.57172780376043,
+     "nist": 3.571728,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -4.9059892481828626e-8,
+     "julia": 0.8929319509401075,
+     "nist": 0.892932,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 2.043340647794878e-7,
+     "julia": 3.883929204334065,
+     "nist": 3.883929,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": -2.495071179664521e-7,
+     "julia": 0.9386127504928821,
+     "nist": 0.938613,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -4.9059892481828626e-8,
+     "julia": 0.8929319509401075,
+     "nist": 0.892932,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 4.5761736222615923e-7,
+     "julia": 3.986274457617362,
+     "nist": 3.986274,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -4.455701090311237e-7,
+     "julia": 0.997759554429891,
+     "nist": 0.99776,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 2.3165729068352903e-7,
+     "julia": 3.9853502316572906,
+     "nist": 3.98535,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": -3.276431670418134e-8,
+     "julia": 0.9948879672356833,
+     "nist": 0.994888,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -3.56652151367598e-7,
+     "julia": 3.9869866433478487,
+     "nist": 3.986987,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": 3.717237583300559e-7,
+     "julia": 0.9970783717237583,
+     "nist": 0.997078,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -2.731683625967207e-7,
+     "julia": 0.9980507268316374,
+     "nist": 0.998051,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": 6.387923168205134e-8,
+     "julia": 3.9751550638792317,
+     "nist": 3.975155,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -1.3583825164698027e-7,
+     "julia": 0.9966648641617484,
+     "nist": 0.996665,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": 4.2526672094922446e-7,
+     "julia": 3.977345425266721,
+     "nist": 3.977345,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 1.4221126121150007e-7,
+     "julia": 0.9986471422112612,
+     "nist": 0.998647,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 3.3012951305977367e-7,
+     "julia": 3.986939330129513,
+     "nist": 3.986939,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": 2.557027285465807e-7,
+     "julia": 0.9976972557027285,
+     "nist": 0.997697,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": 2.043340647794878e-7,
+     "julia": 3.883929204334065,
+     "nist": 3.883929,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": -2.6361222837945064e-7,
+     "julia": 0.9294337363877716,
+     "nist": 0.929434,
+     "verdict": "agree"
+    }
+   },
    "file": "dumps/restart-alc892-20261216-063131.bin",
    "julia": {
     "H": 3.57172780376043,
@@ -4620,7 +5346,7 @@
     "t_tuple_bits": 0.9294337363877716
    },
    "k": 16,
-   "nist_from": null,
+   "nist_from": "nist-extra/ea-restart-alc892-20261216-063131.txt",
    "permutation": {
     "covariance lag 1": {
      "flag": true,
@@ -4664,7 +5390,7 @@
    "source": "restart-alc892",
    "spectral_flag": false,
    "spectral_peak_ratio": 11.672896734961968,
-   "worst": "julia only"
+   "worst": "agree"
   },
   {
    "autocorr_flagged_lags": [],
@@ -4672,7 +5398,128 @@
    "autocorr_max": 0.0024697201755013464,
    "bits": 8,
    "chisq_p": 0.950922037153828,
-   "compare": {},
+   "compare": {
+    "H": {
+     "diff": -1.9036909115754952e-7,
+     "julia": 7.272604809630909,
+     "nist": 7.272605,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -3.987961363360881e-7,
+     "julia": 0.9090756012038637,
+     "nist": 0.909076,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 1.2997640919110154e-7,
+     "julia": 7.718814129976409,
+     "nist": 7.718814,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 4.754561616637787e-7,
+     "julia": 0.9415544754561617,
+     "nist": 0.941554,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -3.987961363360881e-7,
+     "julia": 0.9090756012038637,
+     "nist": 0.909076,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 1.6658603829711183e-7,
+     "julia": 7.9289611665860384,
+     "nist": 7.928961,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": 5.674132608213256e-8,
+     "julia": 0.9981940567413261,
+     "nist": 0.998194,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 1.2997640919110154e-7,
+     "julia": 7.718814129976409,
+     "nist": 7.718814,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": -4.600308362023853e-7,
+     "julia": 0.9880265399691638,
+     "nist": 0.988027,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -4.249836971226273e-7,
+     "julia": 7.931451575016303,
+     "nist": 7.931452,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": -7.393542555966803e-8,
+     "julia": 0.9994139260645745,
+     "nist": 0.999414,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": 2.3270486360082998e-7,
+     "julia": 0.9994432327048636,
+     "nist": 0.999443,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": -7.46489421388219e-8,
+     "julia": 7.885155925351058,
+     "nist": 7.885156,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -1.6956083626062934e-7,
+     "julia": 0.9982468304391637,
+     "nist": 0.998247,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": -4.19058191702959e-7,
+     "julia": 7.925646580941808,
+     "nist": 7.925647,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 7.530441015202172e-8,
+     "julia": 0.9985510753044101,
+     "nist": 0.998551,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": -3.546044533564441e-7,
+     "julia": 7.931832645395547,
+     "nist": 7.931833,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -6.47856035485006e-9,
+     "julia": 0.9986099935214396,
+     "nist": 0.99861,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -7.46489421388219e-8,
+     "julia": 7.885155925351058,
+     "nist": 7.885156,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": -4.1129330119460406e-7,
+     "julia": 0.9294675887066988,
+     "nist": 0.929468,
+     "verdict": "agree"
+    }
+   },
    "file": "dumps/restart-hdd-20261216-190723.bin",
    "julia": {
     "H": 7.272604809630909,
@@ -4697,7 +5544,7 @@
     "t_tuple_bits": 0.9294675887066988
    },
    "k": 256,
-   "nist_from": null,
+   "nist_from": "nist-extra/ea-restart-hdd-20261216-190723.txt",
    "permutation": {
     "covariance lag 1": {
      "flag": false,
@@ -4741,7 +5588,7 @@
    "source": "restart-hdd",
    "spectral_flag": false,
    "spectral_peak_ratio": 9.807934487836294,
-   "worst": "julia only"
+   "worst": "agree"
   },
   {
    "autocorr_flagged_lags": [],
@@ -4749,7 +5596,128 @@
    "autocorr_max": 0.0020838100542507902,
    "bits": 8,
    "chisq_p": 0.49222289474447367,
-   "compare": {},
+   "compare": {
+    "H": {
+     "diff": 4.4254524222964164e-7,
+     "julia": 4.536463442545243,
+     "nist": 4.536463,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -6.968184462774474e-8,
+     "julia": 0.5670579303181553,
+     "nist": 0.567058,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -3.93529149711469e-7,
+     "julia": 6.62903960647085,
+     "nist": 6.62904,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 4.977831721264536e-7,
+     "julia": 0.9416854977831721,
+     "nist": 0.941685,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -6.968184462774474e-8,
+     "julia": 0.5670579303181553,
+     "nist": 0.567058,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 1.1899870511200561e-7,
+     "julia": 6.931042118998705,
+     "nist": 6.931042,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -3.7141712561084006e-7,
+     "julia": 0.8288006285828744,
+     "nist": 0.828801,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": -1.794069639515783e-7,
+     "julia": 6.943697820593036,
+     "nist": 6.943698,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": 5.588041263049348e-8,
+     "julia": 0.9325390558804126,
+     "nist": 0.932539,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": 8.338848012101607e-8,
+     "julia": 6.97287108338848,
+     "nist": 6.972871,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": -1.1389707532671878e-7,
+     "julia": 0.8291058861029247,
+     "nist": 0.829106,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -1.5418894738772337e-7,
+     "julia": 0.8477748458110526,
+     "nist": 0.847775,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": 1.9037384735298701e-7,
+     "julia": 6.919484190373847,
+     "nist": 6.919484,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -3.397980318231575e-7,
+     "julia": 0.8290996602019681,
+     "nist": 0.8291,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": -5.984324147334519e-10,
+     "julia": 6.985917999401567,
+     "nist": 6.985918,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 1.1716854353416295e-7,
+     "julia": 0.8292741171685435,
+     "nist": 0.829274,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 1.45136881180008e-7,
+     "julia": 6.9756531451368815,
+     "nist": 6.975653,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -2.1721749532410684e-7,
+     "julia": 0.8292437827825047,
+     "nist": 0.829244,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -3.93529149711469e-7,
+     "julia": 6.62903960647085,
+     "nist": 6.62904,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": -3.397980318231575e-7,
+     "julia": 0.8290996602019681,
+     "nist": 0.8291,
+     "verdict": "agree"
+    }
+   },
    "file": "dumps/restart-jitter-20261216-150746.bin",
    "julia": {
     "H": 4.536463442545243,
@@ -4774,7 +5742,7 @@
     "t_tuple_bits": 0.8290996602019681
    },
    "k": 128,
-   "nist_from": null,
+   "nist_from": "nist-extra/ea-restart-jitter-20261216-150746.txt",
    "permutation": {
     "covariance lag 1": {
      "flag": false,
@@ -4818,7 +5786,7 @@
    "source": "restart-jitter",
    "spectral_flag": false,
    "spectral_peak_ratio": 9.888766417155564,
-   "worst": "julia only"
+   "worst": "agree"
   },
   {
    "autocorr_flagged_lags": [],
@@ -4826,7 +5794,128 @@
    "autocorr_max": 0.002887128107008232,
    "bits": 8,
    "chisq_p": 0.023517867009441085,
-   "compare": {},
+   "compare": {
+    "H": {
+     "diff": -4.0661527744845216e-7,
+     "julia": 7.451925593384723,
+     "nist": 7.451926,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": -3.008269096049787e-7,
+     "julia": 0.9314906991730904,
+     "nist": 0.931491,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -4.617736939493966e-7,
+     "julia": 7.872685538226306,
+     "nist": 7.872686,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": -4.939083676491762e-7,
+     "julia": 0.9445295060916323,
+     "nist": 0.94453,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -4.074609921689287e-7,
+     "julia": 0.9493865925390078,
+     "nist": 0.949387,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 3.0209214685328334e-8,
+     "julia": 7.952108030209215,
+     "nist": 7.952108,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -1.920012854261799e-7,
+     "julia": 0.9985118079987145,
+     "nist": 0.998512,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": -2.945197099535335e-7,
+     "julia": 7.93112170548029,
+     "nist": 7.931122,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": 1.0707694308997873e-7,
+     "julia": 0.972872107076943,
+     "nist": 0.972872,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -2.430706871336952e-7,
+     "julia": 7.928220756929313,
+     "nist": 7.928221,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": 4.954808724422222e-7,
+     "julia": 0.9998184954808724,
+     "nist": 0.999818,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -4.132226494313329e-8,
+     "julia": 0.999600958677735,
+     "nist": 0.999601,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": -4.617736939493966e-7,
+     "julia": 7.872685538226306,
+     "nist": 7.872686,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -1.1408421707326255e-7,
+     "julia": 0.9985328859157829,
+     "nist": 0.998533,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": 1.503716680062439e-7,
+     "julia": 7.959696150371668,
+     "nist": 7.959696,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 4.445242821615736e-7,
+     "julia": 0.9986494445242822,
+     "nist": 0.998649,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": -4.767619747880758e-7,
+     "julia": 7.929318523238025,
+     "nist": 7.929319,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": 2.9759584807553807e-7,
+     "julia": 0.998636297595848,
+     "nist": 0.998636,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -4.617736939493966e-7,
+     "julia": 7.872685538226306,
+     "nist": 7.872686,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": -3.008269096049787e-7,
+     "julia": 0.9314906991730904,
+     "nist": 0.931491,
+     "verdict": "agree"
+    }
+   },
    "file": "dumps/restart-jitter-20261216-153554.bin",
    "julia": {
     "H": 7.451925593384723,
@@ -4851,7 +5940,7 @@
     "t_tuple_bits": 0.9314906991730904
    },
    "k": 256,
-   "nist_from": null,
+   "nist_from": "nist-extra/ea-restart-jitter-20261216-153554.txt",
    "permutation": {
     "covariance lag 1": {
      "flag": false,
@@ -4895,7 +5984,7 @@
    "source": "restart-jitter",
    "spectral_flag": false,
    "spectral_peak_ratio": 10.380332673315829,
-   "worst": "julia only"
+   "worst": "agree"
   },
   {
    "autocorr_flagged_lags": [
@@ -4936,7 +6025,128 @@
    "autocorr_max": 0.46754446489114615,
    "bits": 8,
    "chisq_p": 0.0,
-   "compare": {},
+   "compare": {
+    "H": {
+     "diff": 2.5947484161292778e-8,
+     "julia": 4.1187880259474845,
+     "nist": 4.118788,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 3.050996564279984e-7,
+     "julia": 0.5554203050996565,
+     "nist": 0.55542,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": 2.5947484161292778e-8,
+     "julia": 4.1187880259474845,
+     "nist": 4.118788,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": -3.51499424011692e-7,
+     "julia": 0.876515648500576,
+     "nist": 0.876516,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": -1.308427048929417e-7,
+     "julia": 0.5933268691572952,
+     "nist": 0.593327,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": 2.5947484161292778e-8,
+     "julia": 4.1187880259474845,
+     "nist": 4.118788,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": 5.588654727883835e-8,
+     "julia": 0.7049200558865473,
+     "nist": 0.70492,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 1.8544689428523498e-7,
+     "julia": 4.743915185446895,
+     "nist": 4.743915,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": -4.686077148541301e-8,
+     "julia": 0.6623049531392285,
+     "nist": 0.662305,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -1.4361067002255368e-7,
+     "julia": 4.27621185638933,
+     "nist": 4.276212,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": 4.828840730608519e-7,
+     "julia": 0.834750482884073,
+     "nist": 0.83475,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": 2.082947433423854e-7,
+     "julia": 0.9933822082947433,
+     "nist": 0.993382,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": -3.5904557282862015e-7,
+     "julia": 6.065429640954427,
+     "nist": 6.06543,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": 2.1454841092616306e-7,
+     "julia": 0.9945602145484109,
+     "nist": 0.99456,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": -9.106439602390992e-8,
+     "julia": 4.416481908935604,
+     "nist": 4.416482,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 2.257432305530216e-7,
+     "julia": 0.8347502257432305,
+     "nist": 0.83475,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": -1.7483000913642854e-7,
+     "julia": 4.172180825169991,
+     "nist": 4.172181,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": 3.869165483560977e-7,
+     "julia": 0.5599833869165484,
+     "nist": 0.559983,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -1.2189500608883463e-7,
+     "julia": 4.549979878104994,
+     "nist": 4.54998,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": 3.050996564279984e-7,
+     "julia": 0.5554203050996565,
+     "nist": 0.55542,
+     "verdict": "agree"
+    }
+   },
    "file": "dumps/restart-mic-cam-20261216-061506.bin",
    "julia": {
     "H": 4.1187880259474845,
@@ -4961,7 +6171,7 @@
     "t_tuple_bits": 0.5554203050996565
    },
    "k": 256,
-   "nist_from": null,
+   "nist_from": "nist-extra/ea-restart-mic-cam-20261216-061506.txt",
    "permutation": {
     "covariance lag 1": {
      "flag": true,
@@ -5005,7 +6215,7 @@
    "source": "restart-mic-cam",
    "spectral_flag": true,
    "spectral_peak_ratio": 104.78692064514235,
-   "worst": "julia only"
+   "worst": "agree"
   },
   {
    "autocorr_flagged_lags": [
@@ -5046,7 +6256,128 @@
    "autocorr_max": 0.6906933270667303,
    "bits": 8,
    "chisq_p": 0.0,
-   "compare": {},
+   "compare": {
+    "H": {
+     "diff": -1.2848299846268674e-7,
+     "julia": 3.7431708715170013,
+     "nist": 3.743171,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 3.5893962518906974e-7,
+     "julia": 0.46789635893962517,
+     "nist": 0.467896,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -4.2944582645532137e-7,
+     "julia": 5.250779570554173,
+     "nist": 5.25078,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": 1.0457827603893577e-8,
+     "julia": 0.7428040104578276,
+     "nist": 0.742804,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": 3.5893962518906974e-7,
+     "julia": 0.46789635893962517,
+     "nist": 0.467896,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": -4.2944582645532137e-7,
+     "julia": 5.250779570554173,
+     "nist": 5.25078,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": 4.961363997413315e-7,
+     "julia": 0.7239654961363997,
+     "nist": 0.723965,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": -5.502122402134546e-8,
+     "julia": 5.385276944978776,
+     "nist": 5.385277,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": 2.7478192132779355e-7,
+     "julia": 0.7423642747819214,
+     "nist": 0.742364,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": 1.4210406718007107e-7,
+     "julia": 5.305651142104067,
+     "nist": 5.305651,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": -3.862114671404626e-7,
+     "julia": 0.9301836137885329,
+     "nist": 0.930184,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -1.6086470377985052e-7,
+     "julia": 0.9257668391352962,
+     "nist": 0.925767,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": 3.3720396519498763e-7,
+     "julia": 7.239255337203965,
+     "nist": 7.239255,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": -3.9189018874452586e-7,
+     "julia": 0.9918406081098112,
+     "nist": 0.991841,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": -2.1045729781121736e-7,
+     "julia": 6.015923789542702,
+     "nist": 6.015924,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 1.7717787015314457e-8,
+     "julia": 0.8342850177177871,
+     "nist": 0.834285,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": -4.3547784933650746e-7,
+     "julia": 5.30285756452215,
+     "nist": 5.302858,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -7.405265722848497e-8,
+     "julia": 0.6333859259473428,
+     "nist": 0.633386,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": 4.396115205196338e-7,
+     "julia": 6.116734439611521,
+     "nist": 6.116734,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": 2.2896405071914927e-7,
+     "julia": 0.7301182289640508,
+     "nist": 0.730118,
+     "verdict": "agree"
+    }
+   },
    "file": "dumps/restart-mic-usb-20261216-060701.bin",
    "julia": {
     "H": 3.7431708715170013,
@@ -5071,7 +6402,7 @@
     "t_tuple_bits": 0.7301182289640508
    },
    "k": 256,
-   "nist_from": null,
+   "nist_from": "nist-extra/ea-restart-mic-usb-20261216-060701.txt",
    "permutation": {
     "covariance lag 1": {
      "flag": true,
@@ -5115,7 +6446,7 @@
    "source": "restart-mic-usb",
    "spectral_flag": true,
    "spectral_peak_ratio": 353.7626143894091,
-   "worst": "julia only"
+   "worst": "agree"
   },
   {
    "autocorr_flagged_lags": [],
@@ -5123,7 +6454,128 @@
    "autocorr_max": 0.002124083306101345,
    "bits": 8,
    "chisq_p": 0.9246071725095131,
-   "compare": {},
+   "compare": {
+    "H": {
+     "diff": -5.738352903961186e-8,
+     "julia": 7.073944942616471,
+     "nist": 7.073945,
+     "verdict": "agree"
+    },
+    "H_bitstring": {
+     "diff": 1.1782705888752076e-7,
+     "julia": 0.8842431178270589,
+     "nist": 0.884243,
+     "verdict": "agree"
+    },
+    "H_original": {
+     "diff": -2.6687877419107053e-7,
+     "julia": 7.353757733121226,
+     "nist": 7.353758,
+     "verdict": "agree"
+    },
+    "collision_bits": {
+     "diff": -1.7979090660702468e-7,
+     "julia": 0.9566838202090934,
+     "nist": 0.956684,
+     "verdict": "agree"
+    },
+    "compression_bits": {
+     "diff": 1.1782705888752076e-7,
+     "julia": 0.8842431178270589,
+     "nist": 0.884243,
+     "verdict": "agree"
+    },
+    "lag": {
+     "diff": -1.8404175516906207e-7,
+     "julia": 7.957221815958245,
+     "nist": 7.957222,
+     "verdict": "agree"
+    },
+    "lag_bits": {
+     "diff": -4.0318150651419415e-7,
+     "julia": 0.9983975968184935,
+     "nist": 0.998398,
+     "verdict": "agree"
+    },
+    "lrs": {
+     "diff": 1.2997640919110154e-7,
+     "julia": 7.718814129976409,
+     "nist": 7.718814,
+     "verdict": "agree"
+    },
+    "lrs_bits": {
+     "diff": 1.9399800277319912e-7,
+     "julia": 0.9822961939980027,
+     "nist": 0.982296,
+     "verdict": "agree"
+    },
+    "lz78y": {
+     "diff": -2.7051012096990235e-8,
+     "julia": 7.922137972948988,
+     "nist": 7.922138,
+     "verdict": "agree"
+    },
+    "lz78y_bits": {
+     "diff": 2.806950208933401e-7,
+     "julia": 0.9988782806950209,
+     "nist": 0.998878,
+     "verdict": "agree"
+    },
+    "markov_bits": {
+     "diff": -4.3355460710436944e-7,
+     "julia": 0.9994705664453929,
+     "nist": 0.999471,
+     "verdict": "agree"
+    },
+    "mcv": {
+     "diff": -3.629829805618101e-7,
+     "julia": 7.871306637017019,
+     "nist": 7.871307,
+     "verdict": "agree"
+    },
+    "mcv_bits": {
+     "diff": 1.18778947455489e-7,
+     "julia": 0.9981971187789475,
+     "nist": 0.998197,
+     "verdict": "agree"
+    },
+    "multi_mcw": {
+     "diff": 8.565697307005848e-8,
+     "julia": 7.944382085656973,
+     "nist": 7.944382,
+     "verdict": "agree"
+    },
+    "multi_mcw_bits": {
+     "diff": 4.998417784118914e-7,
+     "julia": 0.9984364998417784,
+     "nist": 0.998436,
+     "verdict": "agree"
+    },
+    "multi_mmc": {
+     "diff": 1.6330024976696222e-7,
+     "julia": 7.92323116330025,
+     "nist": 7.923231,
+     "verdict": "agree"
+    },
+    "multi_mmc_bits": {
+     "diff": -3.3842994306976237e-7,
+     "julia": 0.998293661570057,
+     "nist": 0.998294,
+     "verdict": "agree"
+    },
+    "t_tuple": {
+     "diff": -2.6687877419107053e-7,
+     "julia": 7.353757733121226,
+     "nist": 7.353758,
+     "verdict": "agree"
+    },
+    "t_tuple_bits": {
+     "diff": -3.008269096049787e-7,
+     "julia": 0.9314906991730904,
+     "nist": 0.931491,
+     "verdict": "agree"
+    }
+   },
    "file": "dumps/restart-tpm-20261216-063934.bin",
    "julia": {
     "H": 7.073944942616471,
@@ -5148,7 +6600,7 @@
     "t_tuple_bits": 0.9314906991730904
    },
    "k": 256,
-   "nist_from": null,
+   "nist_from": "nist-extra/ea-restart-tpm-20261216-063934.txt",
    "permutation": {
     "covariance lag 1": {
      "flag": false,
@@ -5192,7 +6644,7 @@
    "source": "restart-tpm",
    "spectral_flag": false,
    "spectral_peak_ratio": 12.1181888696463,
-   "worst": "julia only"
+   "worst": "agree"
   },
   {
    "autocorr_flagged_lags": [],
@@ -5310,17 +6762,29 @@
    "rct_fails": 0,
    "status": "stir only"
   },
+  "esp32": {
+   "apt_fails": 0,
+   "healthy": false,
+   "rct_fails": 0,
+   "status": "stir only"
+  },
+  "esp32-s3": {
+   "apt_fails": 0,
+   "healthy": false,
+   "rct_fails": 0,
+   "status": "stir only"
+  },
   "gpu-w5500": {
    "apt_fails": 0,
    "healthy": true,
    "rct_fails": 0,
    "status": "stir only"
   },
-  "hdd": {
+  "hdd-idle": {
    "apt_fails": 0,
-   "healthy": true,
+   "healthy": false,
    "rct_fails": 0,
-   "status": "credited"
+   "status": "stir only"
   },
   "jitter": {
    "apt_fails": 0,
@@ -5390,7 +6854,7 @@
   }
  },
  "note": "Read-only. Screens use the first 100k symbols and 200 shuffles: screening, not the 90B IID claim.",
- "seconds": 17.8,
+ "seconds": 18.7,
  "shared_structure": {
   "dumps/jitter-20261216-150711.bin ~ dumps/jitter-20261216-150819.bin": {
    "bias": 0.05817307078624523,
@@ -5413,10 +6877,10 @@
    "mi_bits": 0.5377418326568564
   }
  },
- "utc": "2026-12-23T10:37:41Z",
+ "utc": "2026-12-24T07:27:41Z",
  "validators": {
   "julia": {
-   "agree": 296,
+   "agree": 536,
    "close": 0,
    "differ": 0,
    "files": 37,
@@ -5427,7 +6891,7 @@
    "state": "ok"
   },
   "nist_cpp": {
-   "runs": 25,
+   "runs": 37,
    "state": "reference"
   },
   "rattle": {

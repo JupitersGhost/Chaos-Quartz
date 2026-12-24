@@ -100,7 +100,7 @@ In words: *it flags if and only if some `cut` samples in a row are all equal*. H
 | Language | Job |
 |---|---|
 | **Nim** | Runs live. It harvests, runs RCT/APT on every sample, conditions and credits. It is the frozen, NIST-assessed baseline and is not changed. |
-| **Julia** | Statistics. It is the second opinion on all 20 non-IID estimators and agrees with NIST to 6 decimals on 256 of 256 values. It also runs the structure screens and the nightly run. |
+| **Julia** | Statistics. It is the second opinion on all 20 non-IID estimators and agrees with NIST to 6 decimals on 536 of 536 values, across all 37 files. It also runs the structure screens and the nightly run. |
 | **Rattle** | Proof. It replays the raw dumps through RCT/APT with code that is proved to match the spec, and checks that Nim counted the same failures. |
 | **Embassy** | The firmware side (ESP32), for later. |
 
