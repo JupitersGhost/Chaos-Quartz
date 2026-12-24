@@ -138,7 +138,8 @@ FIPS 140-2, TestU01 Rabbit and Alphabit, and PractRand pass, and STS flags 1 of 
 BigCrush and Dieharder need from about 0.9 GiB up to 1 TiB, days to years of the pool's output.
 
 So the big batteries run on an SP 800-90A HMAC_DRBG (SHA-512) seeded and reseeded every 64 MiB
-from the pool, checked first against NIST's CAVP vectors (120 of 120). That tests the
+from the pool, checked first against NIST's CAVP HMAC_DRBG SHA-512 vectors (240 of 240: the
+120 without reseeding and the 120 with reseeding, no prediction resistance). That tests the
 construction a service would actually serve, not the sources. BigCrush was passed by this DRBG
 (10 h, 1.4 TB of output), and so were TestU01 Crush (1 h), PractRand to 1 TB (no anomalies in
 209 results) and Dieharder (113 passed, 1 weak, 0 failed). Results from 20 Dec 2026.
@@ -317,7 +318,8 @@ What builds without the lab's hardware:
 - **CWL1 interop test:** `firmware/chaoswatcher-p4/tools/cwlink_test/build.sh` builds the board's
   CWL1 code and the host side against OpenSSL and runs on a PC.
 - **ESP32 shared library tests:** `cd embassy/cq-ent && cargo test` (stable Rust).
-- **DRBG:** `tests/drbg.c` with its CAVP check.
+- **DRBG:** `cc -O2 -o drbg tests/drbg.c -lcrypto`, then `./drbg --kat HMAC_DRBG.rsp` with the
+  `no_reseed` and `pr_false` files from NIST's CAVP DRBG test vectors (`drbgtestvectors.zip`).
 - **Scanner:** `scripts/test-scan.sh`.
 - **Firmware images** need the esp Rust toolchain (`espup`) or ESP-IDF 5.5; the Rattle proof
   needs a Rattle checkout (see above).
