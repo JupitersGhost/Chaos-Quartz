@@ -97,7 +97,7 @@ scan_text() { # files...
       ["ssh-key",     qr{\bssh-(?:rsa|ed25519|dss) AAAA[0-9A-Za-z+/]{20,}},       qr{^$}],
       ["api-token",   qr{\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[abpr]-[A-Za-z0-9-]{10,}|sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,})\b}, qr{^$}],
       ["env-secret",  qr{(?m)^\s*(?:export\s+)?[A-Z0-9_]*(?:TOKEN|SECRET|API_?KEY|PASSWORD|PASSWD)\s*=\s*["\x27]?[^\s"\x27\$]{6,}}, qr{^$}],
-      ["prompt",      qr{\b[a-z_][a-z0-9_-]*@[a-z0-9][a-z0-9-]+(?=:|\s+[~/])}, qr{^(?:user\@host|you\@host|tessa\@localhost)$}],
+      ["prompt",      qr{\b[a-z_][a-z0-9_-]*@[a-z0-9][a-z0-9-]+(?=:|\s+[~/])}, qr{^(?:user\@host|you\@host|tessa\@localhost|[a-z0-9_-]+\@sha(?:256|512))$}],   # name@sha256: is an image digest, not a prompt
     );
     my @deny;
     if (my $d = $ENV{CQ_DENY}) {

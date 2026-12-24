@@ -1,0 +1,39 @@
+{
+ "h": 6.0,
+ "bits": 8,
+ "rct_cut": 6,
+ "apt_cut": 31,
+ "alpha_log2": -30,
+ "cases": {
+  "healthy": {
+   "rct_fails": 0,
+   "apt_fails": 0,
+   "unhealthy_blocks": 0,
+   "blocks": 64
+  },
+  "stuck": {
+   "rct_fails": 52428,
+   "apt_fails": 512,
+   "unhealthy_blocks": 64,
+   "blocks": 64
+  },
+  "biased": {
+   "rct_fails": 239,
+   "apt_fails": 167,
+   "unhealthy_blocks": 64,
+   "blocks": 64
+  },
+  "repeating": {
+   "rct_fails": 0,
+   "apt_fails": 512,
+   "unhealthy_blocks": 64,
+   "blocks": 64
+  },
+  "runs": {
+   "rct_fails": 37450,
+   "apt_fails": 0,
+   "unhealthy_blocks": 64,
+   "blocks": 64
+  }
+ }
+}

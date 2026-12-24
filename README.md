@@ -312,6 +312,17 @@ A read-only page on the lab's private network that shows the harvester live.
 
 ## Building from a clone
 
+**One command:** `./verify.sh` builds and runs everything below that your machine has the tools
+for, printing PASS, SKIP or FAIL for each step, and exits non-zero if anything fails. It also
+replays five fixed-seed synthetic sample files (healthy, stuck, biased, repeating, long runs)
+through the health tests in Python and in the harvester's own Nim code (and in the proved Rattle
+binary if you have one), and checks each count against `tests/synthetic/expected.json`. The DRBG
+step downloads NIST's vectors and checks their SHA-256 (`--offline` skips it). Everything builds
+in a temp folder, and the last step checks the checkout is unchanged. The same script runs on
+every push in GitHub Actions (`.github/workflows/verify.yml`: a clean Fedora container,
+read-only token, the action pinned by commit and the image by digest, Nim from its release
+tarball checked against a pinned SHA-256 by `scripts/ci-tools.sh`).
+
 What builds without the lab's hardware:
 
 - **Harvester:** `cd nim && nim c -d:release --threads:on harvest.nim` (Nim 2.x, OpenSSL 3.5 or

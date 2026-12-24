@@ -1,0 +1,35 @@
+# Runs ./verify.sh on every push and pull request, in a clean Fedora container (OpenSSL >= 3.5,
+# which the ML-KEM / ML-DSA link code needs). Read-only token; the action and the image are
+# pinned by commit hash and digest, not by tag.
+name: verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    container:
+      # registry.fedoraproject.org/fedora:45, linux/amd64
+      image: registry.fedoraproject.org/fedora@sha256:c43c5abe084915c80171952dfd28c7e1d24a3e5346c33b41e0585edb62c24256
+    steps:
+      - name: Git (for the checkout)
+        run: dnf -y -q install git
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Tools
+        shell: bash   # -eo pipefail: a failed install stops the job
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          bash scripts/ci-tools.sh | tail -n1 >> "$GITHUB_PATH"
+      - name: verify.sh
+        shell: bash
+        run: ./verify.sh

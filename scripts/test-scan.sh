@@ -59,6 +59,7 @@ plant "GitHub token"        api-token    src/a.sh  "GH=gh""p_0123456789abcdefghi
 plant "AWS key id"          api-token    src/a.sh  "id AK""IAABCDEFGHIJKLMNOP"
 plant "env secret"          env-secret   src/run.sh "DISCORD_TO""KEN=abcdef123456"
 plant "shell prompt"        prompt       src/a.md  "someone@my""box:~$ ls"
+base; printf 'image: registry.example/fedora@sha256:%s\n' "$(printf 'ab%.0s' $(seq 32))" > "$T/tree/src/ci.yml"; expect "image digest is not a prompt" 0 ""
 plantfile ".env file"       file-kind    .env
 plantfile "secrets.h"       file-kind    main/secrets.h
 plantfile "firmware image"  file-kind    build/app.bin
