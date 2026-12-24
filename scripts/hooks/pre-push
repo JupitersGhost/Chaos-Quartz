@@ -45,10 +45,11 @@ while read -r lref lsha rref rsha; do
     # Large or binary blobs added anywhere in history, not only at the tip.
     while read -r mode type obj path; do
       [ "$type" = blob ] || continue
-      if ! git cat-file -p "$obj" | head -c 8000 | grep -qI . 2>/dev/null; then
+      git cat-file blob "$obj" > "$T/blob" || { echo "pre-push: can't read blob $obj" >&2; exit 1; }
+      if [ -s "$T/blob" ] && ! grep -qI . "$T/blob"; then
         case "$path" in
           docs/images/*.png|docs/images/*.jpg|julia/results/plots/*.png) ;;
-          *) [ "$(git cat-file -s "$obj")" -eq 0 ] || { echo "pre-push: commit ${c:0:12} adds binary $path" >&2; bad=1; } ;;
+          *) echo "pre-push: commit ${c:0:12} adds binary $path" >&2; bad=1 ;;
         esac
       fi
     done < <(git diff-tree -r --no-commit-id --root -M --diff-filter=AM --format= "$c" | awk '{print $2, "blob", $4, $6}')
