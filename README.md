@@ -117,9 +117,10 @@ The next step is to offer the pool as a small entropy service over a post-quantu
    the board.
 3. **Credit.** A sample is credited at the smaller of its assessed claim and the 99% lower
    confidence bound of its last 8192 samples, and only while the source is warm and healthy.
-4. **Pool and conditioning.** Sources are interleaved into 4096-sample blocks. A block is
-   conditioned with SHA3-512 only once it carries at least 1024 credited bits, twice the 512
-   bits that come out, so each output block is full entropy by the 90B rule.
+4. **Pool and conditioning.** Samples are taken in turn from whatever sources have data
+   waiting, into 4096-sample blocks, so a block's mix varies. A block is conditioned with
+   SHA3-512 only once it carries at least 1024 credited bits, twice the 512 bits that come
+   out, so each output block is full entropy by the 90B rule.
 5. **Output.** Conditioned bytes are served once each over a local Unix socket, at about
    2.3 kB/s (measured on 24 Dec 2026: 138,368 bytes in 60 s). Nothing raw is served. Raw
    audio and video samples stay in memory on this machine and are never stored or served; a
