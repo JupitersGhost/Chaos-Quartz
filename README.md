@@ -6,6 +6,61 @@ Entropy harvester utilizing machine + environment with NIST SP 800-90B methods. 
 Rattle, Julia, Rust/Embassy (the two ESP32 sensor boards) and C/ESP-IDF (the ESP32-P4 board) on
 x86_64 and embedded hardware (ESP32-P4 RISC-V, ESP32 and ESP32-S3 Xtensa).
 
+## Why I'm building this
+
+**You cannot close source the universe.**
+
+The hum of a room, the timing of a processor, Wi-Fi bending around me and my cat: part of it is
+unpredictable, and nobody owns it. Chaos Quartz measures how much, turns that part into
+randomness you can check for yourself, and the goal is to feed it into real encryption keys.
+
+I'm budget constrained, so I build with recycled hardware. One of the graphics cards in this lab
+cost $33. Bleeding edge doesn't have to cost millions of dollars.
+
+Take my 2010 Dell Precision M4500. It runs Void Linux and a sibling project (not Chaos Quartz)
+that mixes its own disk, network and USB timing with Linux's random generator, and it has made
+99 post-quantum keypairs so far (ML-KEM-1024 and ML-DSA-87). It was built six years before NIST
+even asked the world for post-quantum algorithms, and it still does the job.
+
+That's my whole point. **Old doesn't mean obsolete.**
+
+There are aging servers, desktops and laptops all over this country, in counties, cities, schools
+and small businesses that can't afford to replace them. Many of those machines can still run
+modern encryption. They need software that supports them, and someone willing to show it works.
+
+### This is the backup
+
+I'm not reinventing the wheel, and I'm not saying I'm better than the big providers. They
+probably do most of this better than I do. But providers get hacked, go down, raise prices and
+shut off services. When that happens, what does the little guy do?
+
+I want there to be an answer that doesn't need a subscription: something open that supplements
+what you already pay for, and keeps working when it goes away.
+
+### What works today
+
+- Randomness from microphones, a webcam, CPU timing, a TPM and the ESP32-P4 board, where each
+  source only gets credit for what it earns in testing. The two smaller ESP32 boards and the
+  other experimental sources are mixed in at zero credit until they earn it.
+- A hybrid post-quantum link (X25519 + ML-KEM-1024, ML-DSA-87 signatures) between the P4 board
+  and the lab
+- NIST's own test tools, plus separate re-checks in Julia and a health test proved in Rattle, so
+  you don't have to take my word for it
+
+### What I'm building toward
+
+- Many devices, old and new, feeding one shared pool, so losing any single one doesn't matter
+- Recovery keys split across devices, so no one machine holds the whole secret
+- A setup simple enough for someone with one old PC and one cheap board
+
+Chaos Quartz is one piece of that. Its sibling, Chaos Blue, turns my guitar into randomness.
+Together they're the most ambitious thing I've ever made.
+
+This is a home lab, not a certified product, and nobody independent has audited it yet. If you
+know this field, please try to break it and tell me what you find.
+
+We can do better. We can be resilient.
+
 ## Why
 
 Every key, nonce and session token starts as random bits, and most computers get them from a
