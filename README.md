@@ -71,6 +71,11 @@ The next step is to offer the pool as a small entropy service over a post-quantu
 - **Credited (frozen baseline):** sources whose claims come from NIST's `ea_non_iid` (and, for
   the TPM, `rear` and `jitter`, its restart test too). Their claims, conditioning and tests are
   frozen once assessed.
+- **Jitter, fresh-start restart test (2026-12-25):** the earlier jitter restart dumps kept the
+  sampler's state between rows, so they could not show a pattern that repeats on every fresh
+  start. A new test used 3 sets of 1,000 true process starts x 1,000 samples of the harvester's
+  own sampler. All 3 passed NIST's restart sanity check (X_max 16 to 17, cutoff 219 to 220) and
+  validation at H_I = 2.63 (H_r 7.85 to 7.87, H_c 6.64 to 7.52). The claim stays at 2.63.
 - **Experimental lane:** new sources and ideas are stir-only. They mix into the pool but earn
   zero credit, so they can't weaken it. They move over only after the full test suite passes.
 
@@ -306,7 +311,6 @@ A read-only page on the lab's private network that shows the harvester live.
 - `cam` is claimed at 0.29 bits per sample; NIST's `ea_non_iid` measured 0.2896 on its
   assessment file, so the claim is 0.0004 above the measurement. It is the smallest credited
   source (about 0.006% of credited bits).
-- 12 of the 37 sample files have Julia results but no NIST run yet.
 - Two Rattle theorems are open (above).
 - The ESP32 boards' sources are not assessed yet, so they earn no credit.
 
