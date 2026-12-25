@@ -1,0 +1,13 @@
+0703118c1f751f32cdb8d32b8e54d5f80eb9bbe7bb99b83a6b0221cb40b34f0e  ./ACVP-AES-GCM-1.0/internalProjection.json
+a9d0734b93aee71bc6f30b47daab782fd96b39688afe4fbddb009e99402ec989  ./HMAC-SHA2-256-2.0/internalProjection.json
+a13ad967cf3752a11d5cb9bcb3e8eb10ea808f7c9087b768e434ccc6bbed4c89  ./HMAC-SHA3-256-2.0/internalProjection.json
+8a31c66049aa816d93f7e200898a4bb484c0814ce5bc2bc9e7249c86e79ded50  ./KDA-HKDF-Sp800-56Cr2/internalProjection.json
+d4f2771fcb883f8cb77503b6e10416b0e2d4f7c20f5cd4998fa387a3b8ac9c8c  ./ML-DSA-keyGen-FIPS204/internalProjection.json
+ba88872cab864233a00a440bd8702fc6592ab28c46f556d608c82e36a6b0d3b6  ./ML-DSA-sigGen-FIPS204/internalProjection.json
+4854f7925098fab1a5d934ad9d18c7173588257fded326749977630d5fe9173a  ./ML-DSA-sigVer-FIPS204/internalProjection.json
+42d4cf0816c9998fd43259ffd28773944be096a94dff2140346fa3f6de75f055  ./ML-KEM-encapDecap-FIPS203/internalProjection.json
+1708c2d54d17a53577cd56694c002ef7a6687baaf05d567a077fee770a56d713  ./ML-KEM-keyGen-FIPS203/internalProjection.json
+46e2f346d7ba4755427bd34dac35b091567ebc6778838ab839565d5724525e39  ./README-ACVP-Server.md
+dba4689436c7e440e61dc517210def3e8e09e50c0e9eff29ea66d89bdd0f2c63  ./SHA3-256-2.0/internalProjection.json
+b0521468a178f7fd362d63319aa69b708885d08f0c71cee99ac70729f5bdf64b  ./SHA3-512-2.0/internalProjection.json
+7aa7af7227e3adf664e0dc4e9654f7a6d48ee5338105ba20489d79e144046ade  ./SOURCE

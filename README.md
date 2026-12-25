@@ -12,7 +12,8 @@ x86_64 and embedded hardware (ESP32-P4 RISC-V, ESP32 and ESP32-S3 Xtensa).
 
 The hum of a room, the timing of a processor, Wi-Fi bending around me and my cat: part of it is
 unpredictable, and nobody owns it. Chaos Quartz measures how much, turns that part into
-randomness you can check for yourself, and the goal is to feed it into real encryption keys.
+randomness you can check for yourself, and it already goes into real encryption keys as extra
+input.
 
 I'm budget constrained, so I build with recycled hardware. One of the graphics cards in this lab
 cost $33. Bleeding edge doesn't have to cost millions of dollars.
@@ -71,7 +72,8 @@ the physical world, and how do you prove it?**
 So the goal isn't just "make random bytes". It is to:
 
 - **Collect** noise from physical processes: microphones, a webcam, analog inputs, CPU timing
-  jitter, a spinning hard disk, a TPM, GPU shader-clock races, ESP32 sensor boards, Wi-Fi radio
+  jitter, a spinning hard disk (stir only since 23 Dec 2026), a TPM, GPU shader-clock races,
+  ESP32 sensor boards, Wi-Fi radio
   channel measurements.
 - **Measure** each source the way NIST SP 800-90B says to, and give it credit only for the
   min-entropy it has earned in testing, with a margin.
@@ -91,9 +93,9 @@ The next step is to offer the pool as a small entropy service over a post-quantu
 
 ```
  physical sources ──▶ per-source sampler ──▶ online health tests (RCT, APT) ──▶ credit
-   (mic, cam, ADC,        (raw samples,          a failing source is benched     │
-    TPM, disk, jitter,     never leave           for 60 s and earns nothing      ▼
-    GPU, ESP32 boards)     the machine)                                  round-robin pool
+   (mic, cam, ADC,        (raw audio and         a failing chunk is dropped;     │
+    TPM, jitter,           video stay in         3 failures in 60 s bench the    ▼
+    GPU, ESP32 boards)     memory only)          source for 60 s         round-robin pool
                                                                         (4096 samples/block)
  stir-only sources ─────────────────────────────────────────────────────────┤
    (sys, RDRAND, RDSEED, experimental lane: no credit, can only add)        ▼
@@ -106,20 +108,23 @@ The next step is to offer the pool as a small entropy service over a post-quantu
 ```
 
 1. **Sampling.** Each source has its own thread and keeps only the bits that testing showed
-   to be noisy (for example the low byte of a USB microphone, or bits 4-11 of a disk's seek
-   latency in nanoseconds).
-2. **Health tests.** Every sample goes through the SP 800-90B Repetition Count Test and
-   Adaptive Proportion Test, with cutoffs from the source's claimed min-entropy at a false
-   alarm rate of 2^-30. A source that fails sits out for 60 seconds.
+   to be noisy (for example the low byte of a USB microphone).
+2. **Health tests.** Every sample of a source with a claim goes through the SP 800-90B
+   Repetition Count Test and Adaptive Proportion Test, with cutoffs from the source's claimed
+   min-entropy at a false alarm rate of 2^-30. A chunk that fails is dropped at once; three
+   failures within 60 seconds bench the source for 60 seconds. Rows without a claim (the
+   stir-only rows) have no cutoffs in the harvester; the ESP32 boards run their own tests on
+   the board.
 3. **Credit.** A sample is credited at the smaller of its assessed claim and the 99% lower
    confidence bound of its last 8192 samples, and only while the source is warm and healthy.
 4. **Pool and conditioning.** Sources are interleaved into 4096-sample blocks. A block is
    conditioned with SHA3-512 only once it carries at least 1024 credited bits, twice the 512
    bits that come out, so each output block is full entropy by the 90B rule.
 5. **Output.** Conditioned bytes are served once each over a local Unix socket, at about
-   2.3 kB/s (measured on 24 Dec 2026: 138,368 bytes in 60 s). Nothing raw is served. Samples
-   used for entropy never leave the machine; a short capture you ask for (for example a clip
-   to share) is taken out of the stream instead of copied, so it never enters the pool.
+   2.3 kB/s (measured on 24 Dec 2026: 138,368 bytes in 60 s). Nothing raw is served. Raw
+   audio and video samples stay in memory on this machine and are never stored or served; a
+   short capture you ask for (for example a clip to share) is taken out of the stream instead
+   of copied, so it never enters the pool.
 
 ### Two lanes
 
@@ -137,8 +142,7 @@ The next step is to offer the pool as a small entropy service over a post-quantu
 ## Sources
 
 Claims are min-entropy in bits per sample, from NIST `ea_non_iid` (and restart tests where
-noted), rounded down, with one exception: `cam` is claimed at 0.29 while NIST measured 0.2896
-(listed under [Open items](#open-items)). Claims live in [`nim/claims.json`](nim/claims.json).
+noted), rounded down. Claims live in [`nim/claims.json`](nim/claims.json).
 
 | Source | What it samples | Bits used | Claim | Lane |
 |---|---|---|---|---|
@@ -146,7 +150,7 @@ noted), rounded down, with one exception: `cam` is claimed at 0.29 while NIST me
 | `mic-cam` | webcam microphone, left+right average | low byte | 3.50 | credited |
 | `alc892` | onboard audio input (Realtek ALC892) | low 4 bits | 3.55 | credited |
 | `rear` | onboard rear line-in, checked independent of `alc892` | low 4 bits | 3.49 | credited |
-| `cam` | webcam video, frame-to-frame luma change | 4 bits | 0.29 | credited (provisional, dim light) |
+| `cam` | webcam video, frame-to-frame luma change | 4 bits | 0.28 | credited (provisional, dim light) |
 | `tpm` | TPM hardware RNG | 8 bits | 6.63 | credited |
 | `jitter` | CPU timing jitter around a data-dependent DRAM/L3 walk | TSC delta bits 1-8 | 2.63 | credited |
 | `hdd` | spinning WD 500 GB disk: seek latency of random 4 KiB direct reads | ns bits 4-11 | 0 (tested at 6.63) | retired 23 Dec 2026: it kept the drive busy all day |
@@ -177,6 +181,15 @@ harvester's credited-bit totals on 24 Dec 2026).
   in `firmware/chaoswatcher-p4/components/cwlink/pq/VERSIONS`). On the host: OpenSSL 4.0
   (`nim/cwlink_tessa.c`). Before pairing, Wi-Fi blocks are plaintext and stirred at zero
   credit; after pairing, plaintext is refused. Over the USB cable, blocks are plain CHVS records.
+- **The pool in the link's session keys** (experimental, zero credit, since 25 Dec 2026): right
+  before each CWL1 handshake, 64 bytes of the pool go into OpenSSL's random generator as
+  additional input (SP 800-90A/90C), next to Linux's own entropy, which is always used too. That
+  reaches the session's ephemeral X25519 and ML-KEM keys and the handshake signature's
+  randomness, not the long-term identity keys. The pool bytes get no entropy credit. It is
+  designed so it can't be weaker than Linux alone, and tested against a dead, stuck or hostile
+  pool; if the pool can't answer within 250 ms the handshake goes ahead on Linux alone and the
+  reason is recorded. This is not a FIPS 140-validated module. Design, failure cases and lab
+  results: [docs/POOL-IN-SESSION-KEYS.md](docs/POOL-IN-SESSION-KEYS.md).
 - **Not yet:** SLH-DSA, a post-quantum channel for serving the pool, signed releases or
   firmware images. The two ESP32 boards talk over USB and serial only, with no link encryption.
   This is a hybrid post-quantum link, not a full post-quantum suite.
@@ -185,9 +198,9 @@ harvester's credited-bit totals on 24 Dec 2026).
 
 | Layer | Language | What it shows |
 |---|---|---|
-| Live health tests | Nim | RCT and APT on every sample, in the harvester itself (`nim/daemon.nim`). |
+| Live health tests | Nim | RCT and APT on every sample of each source with a claim, in the harvester itself (`nim/daemon.nim`). |
 | Assessment | NIST C++ (`ea_non_iid`) | The reference min-entropy estimate for each source's sample files. |
-| Statistical validator | Julia | All ten SP 800-90B non-IID estimators re-implemented and compared with NIST's tool, estimator by estimator, plus IID permutation tests, autocorrelation, spectra and drift. On the latest run, 536 of 536 comparisons agree, across all 37 files, and every file has a NIST run (25 with all 20 values, 12 with the 3 overall values) ([`julia/results/summary.json`](julia/results/summary.json)). |
+| Statistical validator | Julia | All ten SP 800-90B non-IID estimators re-implemented and compared with NIST's tool, estimator by estimator, plus IID permutation tests, autocorrelation, spectra and drift. On the latest run, 536 of 536 comparisons agree, across all 37 files, and every file has a NIST run (25 with all 20 values, 12 with the 3 overall values) ([`julia/results/summary.json`](julia/results/summary.json)). Two P4 lab dumps (200,000 and 20,000 samples) are below the 1,000,000 samples 90B asks for: they only check that the two codes agree and back no claim. The `ea-restart-*.txt` files in `julia/results/nist-extra/` are `ea_non_iid` runs on restart dumps, not `ea_restart` output. A synthetic cross-check (`julia/crosscheck/`) runs both tools on four fixed-seed files with known structure: 72 of 72 values agree, the largest difference 4.9e-7 (25 Dec 2026). |
 | Proved health tests | Rattle | RCT and APT written in Rattle, with the theorem checker proving (verified build, no `--unproved`) that they compute the spec's folds and can't overflow; two theorems are still open. Replayed on 36 raw dumps, it agrees with the Nim daemon's own code on every count. |
 | Output batteries | C, Python, shell | ent, FIPS 140-2, NIST SP 800-22 STS, TestU01 (Rabbit, Alphabit, SmallCrush, Crush, BigCrush), PractRand and Dieharder. |
 
@@ -195,8 +208,11 @@ harvester's credited-bit totals on 24 Dec 2026).
 
 The pool's own output passes the 64 MiB tests with one near-miss of 188 in the NIST STS: ent,
 FIPS 140-2, TestU01 Rabbit and Alphabit, and PractRand pass, and STS flags 1 of its 188 tests at
-95/100 against a 96 minimum, about what chance gives (run of 19 Dec 2026). SmallCrush, Crush,
-BigCrush and Dieharder need from about 0.9 GiB up to 1 TiB, days to years of the pool's output.
+95/100 against a 96 minimum, about what chance gives (run of 19 Dec 2026). TestU01 SmallCrush
+passes on the pool's own output: 907,191,288 bytes, all 15 statistics within range (captured
+25 Dec 2026, 04:48 to 08:26 UTC). That is one run on one harvester build's output, not a
+property of every build. Crush, BigCrush and Dieharder need far more of the pool's output (up
+to 1 TiB, years of it).
 
 So the big batteries run on an SP 800-90A HMAC_DRBG (SHA-512) seeded and reseeded every 64 MiB
 from the pool, checked first against NIST's CAVP HMAC_DRBG SHA-512 vectors (240 of 240: the
@@ -330,8 +346,9 @@ To build it, link your Rattle checkout next to the module: `ln -s /path/to/rattl
 | `julia/` | Julia | The statistical validator and its results (`julia/results/`). |
 | `rattle/` | Rattle | The proved health tests and the replay harness. |
 | `firmware/chaoswatcher-p4/` | C (ESP-IDF) | The firmware running on the ESP32-P4 ChaosWatcher: sensor sources, on-board health tests and SHA3-512, CHVS framing, the CWL1 post-quantum link, dashboard. Wi-Fi credentials and keys are not included. |
-| `embassy/` | Rust + Embassy | The two ESP32 sensor boards: `cq-ent/` (shared health tests, SHA3-512, framing; host tests), `csi-ent/` and `csi-ent-s3/` (CSI + entropy, v6: built and host-tested, not yet flashed; the boards run v5), `csi-ent-common/`, and the earlier CSI-only `csi-sensor/` and `csi-sensor-s3/`. `patches/xtensa-lx-rt/`: a small startup fix for the current esp toolchain (see `PATCH.md`). `quartz-blinky/`: the starter project. See [`embassy/ENTROPY-FIRMWARE.md`](embassy/ENTROPY-FIRMWARE.md). |
-| `tests/` | C, Python, shell | The output test suites, the capture tool and the HMAC_DRBG. |
+| `embassy/` | Rust + Embassy | The two ESP32 sensor boards: `cq-ent/` (shared health tests, SHA3-512, framing; host tests), `csi-ent/` and `csi-ent-s3/` (CSI + entropy, v7, running on both boards at zero credit), `csi-ent-common/`, and the earlier CSI-only `csi-sensor/` and `csi-sensor-s3/`. `patches/xtensa-lx-rt/`: a small startup fix for the current esp toolchain (see `PATCH.md`). `quartz-blinky/`: the starter project. See [`embassy/ENTROPY-FIRMWARE.md`](embassy/ENTROPY-FIRMWARE.md). |
+| `tests/` | C, Python, shell | The output test suites, the capture tool, the HMAC_DRBG, the offline NIST suite (`nist-offline/`) and the vectors fetch script. |
+| `keys-lab/` | C, Nim, shell | The pool-in-session-keys lab (`cwlt_pool.c`, its tests and a sandbox with a fake CWL1 board) and `harvest-fix/`, the next harvester build with its tests (built and tested, not installed yet). |
 | `scripts/` | shell | The public-copy scanner, its planted-fake test and the pre-push hook ([why](docs/WHY-A-SEPARATE-PUBLIC-COPY.md)). |
 
 ## The control room
@@ -352,22 +369,26 @@ A read-only page on the lab's private network that shows the harvester live.
 ## Roadmap
 
 - Finish the two remaining Rattle theorems (the folds against the plain-English 90B definitions).
-- Complete the 1 GiB capture and run SmallCrush on the pool's own output. (Crush and BigCrush
-  need 128 GiB and 1 TiB, years of output at 2.3 kB/s, which is why they run on the DRBG.)
-- Flash the v6 firmware on the two ESP32 boards, then assess each of their sources (1,000,000
-  samples plus restart tests per source, per board).
+- Run the other batteries on the full 1 GiB capture. (Crush and BigCrush need 128 GiB and
+  1 TiB, years of the pool's output, which is why they run on the DRBG.)
+- Finish assessing the ESP32 boards' sources (1,000,000 samples plus restart tests per source,
+  per board), and fix the ones that don't contribute yet on v7: the S3's temperature reading
+  stalls, and the original ESP32's ADC, touch and BLE sources add nothing (fixes drafted).
 - Port the P4 to Embassy once it is supported, move to esp-hal 1.3 (and drop the startup patch).
-- Offer the pool as an entropy service over a post-quantum channel (ML-KEM-1024, ML-DSA-87),
-  with NIST ACVP vectors for FIPS 203 and 204; consider SLH-DSA (FIPS 205) as a second,
+- Offer the pool as an entropy service over a post-quantum channel (ML-KEM-1024, ML-DSA-87;
+  both already pass NIST's ACVP vectors for FIPS 203 and 204 in the offline suite); consider SLH-DSA (FIPS 205) as a second,
   hash-based signature on long-lived things such as releases and firmware images.
 
 ## Open items
 
-- `cam` is claimed at 0.29 bits per sample; NIST's `ea_non_iid` measured 0.2896 on its
-  assessment file, so the claim is 0.0004 above the measurement. It is the smallest credited
-  source (about 0.006% of credited bits).
+- `cam` was lowered from 0.29 to 0.28 bits per sample on 25 Dec 2026, just under the 0.2896
+  NIST's `ea_non_iid` measured. It has no restart test yet (SP 800-90B 3.1.4), and it is the
+  smallest credited source (about 0.006% of credited bits).
 - Two Rattle theorems are open (above).
-- The ESP32 boards' sources are not assessed yet, so they earn no credit.
+- The ESP32 boards run v7, all at zero credit. Scores so far (1,000,000 samples each, min(H) per
+  sample): original ESP32 hardware RNG 7.32 and clock jitter 1.65; ESP32-S3 hardware RNG 7.33,
+  ADC 1.50 and clock jitter 1.91. CSI bits are being collected, and there are no restart tests
+  yet, so they earn no credit.
 
 ## Building from a clone
 
@@ -392,6 +413,19 @@ What builds without the lab's hardware:
 - **ESP32 shared library tests:** `cd embassy/cq-ent && cargo test` (stable Rust).
 - **DRBG:** `cc -O2 -o drbg tests/drbg.c -lcrypto`, then `./drbg --kat HMAC_DRBG.rsp` with the
   `no_reseed` and `pr_false` files from NIST's CAVP DRBG test vectors (`drbgtestvectors.zip`).
+- **Offline NIST suite:** `tests/fetch-vectors.sh` downloads the vectors (NIST ACVP-Server at a
+  pinned commit, NIST CAVP DRBG, RFC 7748) and keeps them only if every file matches the SHA-256
+  sums in git; the vectors themselves are not in git. Then `tests/nist-offline/nist-offline.sh
+  quick --vectors-only` runs with no network (a user namespace, `unshare -rn`): first a negative
+  self-test (every set must report FAIL when the library's answers are damaged on purpose), then
+  SHA3-256/512, HMAC, AES-GCM, ML-KEM, ML-DSA, X25519, HKDF and CTR_DRBG against the system
+  OpenSSL, the boards' own ML-KEM-1024, ML-DSA-87, SHA3 and CWL1 HKDF code built for the PC, and
+  drbg.c against CAVP HMAC_DRBG. Paths can be set with `CQ_*` variables; a tool or file that
+  isn't there shows as NOT RUN, never as a pass. Wording: the rows marked PASS pass NIST's
+  published test vectors; that is not a NIST certification or validation.
+- **Julia against NIST on known data:** `julia --project=julia julia/crosscheck/crosscheck.jl`
+  (needs NIST's `ea_non_iid`) makes four fixed-seed files with known structure and requires all
+  72 estimator values to match NIST's tool within 1e-5.
 - **Scanner:** `scripts/test-scan.sh`.
 - **Firmware images** need the esp Rust toolchain (`espup`) or ESP-IDF 5.5; the Rattle proof
   needs a Rattle checkout (see above).

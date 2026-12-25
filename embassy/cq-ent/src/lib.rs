@@ -82,6 +82,65 @@ pub fn rf_wifi_byte(rssi: i8, noise: i8, delta: i8) -> u8 {
     (rssi as u8) ^ (noise as u8).rotate_left(4) ^ (delta as u8).wrapping_mul(29)
 }
 
+/// rf-wifi (v7): pass a packet's reading on only when the RSSI or the noise floor changed since
+/// this transmitter's last packet. Near a transmitter the RSSI sits on one value for seconds
+/// (measured 2026-12-25: the S3 heard the P4 at -36 dBm 90% of the time, runs up to 106 readings
+/// at 10 a second), so every-packet samples repeat and the RCT fires on a healthy link.
+pub fn rf_wifi_changed(rssi: i8, last_rssi: i8, noise: i8, last_noise: i8) -> bool {
+    rssi != last_rssi || noise != last_noise
+}
+
+/// ADC noise probe (v7): before the ADC feeds anything, look at its first PROBE_N readings. An
+/// idle pin sitting at a rail or in the converter's dead zone reads the same few codes, which
+/// only trips the health tests (v6 on the S3: 3 RCT failures, then off). If the low byte takes
+/// fewer than PROBE_MIN_DISTINCT values, the pin has no usable noise and the ADC stays out.
+pub const PROBE_N: u16 = 256;
+pub const PROBE_MIN_DISTINCT: u16 = 4;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Probe {
+    Running,
+    Usable,
+    NoNoise,
+}
+
+pub struct NoiseProbe {
+    pub n: u16,
+    pub min: u16,
+    pub max: u16,
+    seen: [u32; 8],
+    pub state: Probe,
+}
+
+impl NoiseProbe {
+    pub const fn new() -> Self {
+        NoiseProbe { n: 0, min: u16::MAX, max: 0, seen: [0; 8], state: Probe::Running }
+    }
+    pub fn distinct(&self) -> u16 {
+        self.seen.iter().map(|w| w.count_ones() as u16).sum()
+    }
+    pub fn feed(&mut self, v: u16) -> Probe {
+        if self.state != Probe::Running {
+            return self.state;
+        }
+        self.n += 1;
+        self.min = self.min.min(v);
+        self.max = self.max.max(v);
+        let b = (v & 0xff) as usize;
+        self.seen[b >> 5] |= 1 << (b & 31);
+        if self.n >= PROBE_N {
+            self.state = if self.distinct() >= PROBE_MIN_DISTINCT { Probe::Usable } else { Probe::NoNoise };
+        }
+        self.state
+    }
+}
+
+impl Default for NoiseProbe {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 /// A slowly changing reading (thermal): pass it on only when it changes, like the P4 does,
 /// so a stuck sensor sends nothing instead of identical bytes.
 pub struct OnChange {
@@ -386,6 +445,21 @@ pub fn meta_add_stack(out: &mut [u8], ml: usize, free: u32, size: u32) -> usize 
     ml - 1 + n
 }
 
+/// Append `,<frag>` inside a finished meta object (frag is a JSON member like "x":{...}).
+pub fn meta_add_raw(out: &mut [u8], ml: usize, frag: &[u8]) -> usize {
+    if ml == 0 || ml > out.len() || out[ml - 1] != b'}' || frag.is_empty() {
+        return ml;
+    }
+    let n = 1 + frag.len() + 1;
+    if ml - 1 + n > out.len() {
+        return ml;
+    }
+    out[ml - 1] = b',';
+    out[ml..ml + frag.len()].copy_from_slice(frag);
+    out[ml + frag.len()] = b'}';
+    ml + frag.len() + 1
+}
+
 /// CHVS meta: {"board":..,"block":n,"alg":"sha3-512","n":{src:count..},"fail":{src:[rct,apt]..}}
 pub fn chvs_meta(out: &mut [u8], board: &str, c: &Conditioner, counts: &[u32; N_SRC]) -> usize {
     chvs_meta_g(out, board, c, counts, None)
@@ -443,6 +517,11 @@ const LEVELS: [Extras; 5] = [
     Extras { ble_ms: 0, analog: false },
 ];
 pub const OFF: Extras = Extras { ble_ms: 0, analog: false };
+
+/// The extras of one guard level (0 = most, 4 = none), for the host's XTRA test command.
+pub fn level_extras(l: u8) -> Extras {
+    LEVELS[l.min(4) as usize]
+}
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Phase {
@@ -1046,5 +1125,65 @@ mod cross {
         let raw: std::vec::Vec<u8> = (0..100u8).collect();
         let n2 = record(&mut out[n1..], b"CHRW", br#"{"board":"esp32-s3","src":"jitter","boot":false,"left":0}"#, &raw, 2);
         std::fs::write(p, &out[..n1 + n2]).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod v7_tests {
+    use super::*;
+
+    #[test]
+    fn rf_wifi_only_on_change() {
+        assert!(!rf_wifi_changed(-36, -36, -95, -95));
+        assert!(rf_wifi_changed(-37, -36, -95, -95));
+        assert!(rf_wifi_changed(-36, -36, -94, -95));
+    }
+
+    #[test]
+    fn probe_stuck_pin_is_no_noise() {
+        for v in [0u16, 4095] {
+            let mut p = NoiseProbe::new();
+            for _ in 0..PROBE_N {
+                p.feed(v);
+            }
+            assert_eq!(p.state, Probe::NoNoise);
+            assert_eq!(p.distinct(), 1);
+        }
+        // dead zone with a little flicker: 0 and 1 only
+        let mut p = NoiseProbe::new();
+        for i in 0..PROBE_N {
+            p.feed(i & 1);
+        }
+        assert_eq!(p.state, Probe::NoNoise);
+    }
+
+    #[test]
+    fn probe_noisy_pin_is_usable_and_stops() {
+        let mut p = NoiseProbe::new();
+        let mut x = 1234u32;
+        for _ in 0..PROBE_N - 1 {
+            x = x.wrapping_mul(1103515245).wrapping_add(12345);
+            assert_eq!(p.feed(1800 + ((x >> 16) % 40) as u16), Probe::Running);
+        }
+        x = x.wrapping_mul(1103515245).wrapping_add(12345);
+        assert_eq!(p.feed(1800 + ((x >> 16) % 40) as u16), Probe::Usable);
+        assert!(p.min >= 1800 && p.max < 1840);
+        assert_eq!(p.feed(0), Probe::Usable); // decided: later readings don't change it
+        assert_eq!(p.n, PROBE_N);
+    }
+
+    #[test]
+    fn levels_and_meta_append() {
+        assert_eq!(level_extras(0), Extras { ble_ms: 100, analog: true });
+        assert_eq!(level_extras(9), OFF);
+        let mut out = [0u8; 64];
+        let base = b"{\"a\":1}";
+        out[..base.len()].copy_from_slice(base);
+        let n = meta_add_raw(&mut out, base.len(), b"\"x\":{\"b\":2}");
+        assert_eq!(&out[..n], b"{\"a\":1,\"x\":{\"b\":2}}");
+        // too small: unchanged
+        let mut small = [0u8; 10];
+        small[..base.len()].copy_from_slice(base);
+        assert_eq!(meta_add_raw(&mut small, base.len(), b"\"x\":{\"b\":2}"), base.len());
     }
 }

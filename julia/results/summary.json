@@ -8,8 +8,8 @@
    "role": "credit"
   },
   "cam": {
-   "claim_h": 0.29,
-   "claim_within": false,
+   "claim_h": 0.28,
+   "claim_within": true,
    "file": "dumps/cam-20261216-055940.bin",
    "julia_h": 0.28959164655222397,
    "role": "credit"
@@ -6804,6 +6804,12 @@
    "rct_fails": 0,
    "status": "credited"
   },
+  "movement": {
+   "apt_fails": 0,
+   "healthy": false,
+   "rct_fails": 0,
+   "status": "stir only"
+  },
   "p4": {
    "apt_fails": 0,
    "healthy": true,
@@ -6854,7 +6860,7 @@
   }
  },
  "note": "Read-only. Screens use the first 100k symbols and 200 shuffles: screening, not the 90B IID claim.",
- "seconds": 18.7,
+ "seconds": 18.1,
  "shared_structure": {
   "dumps/jitter-20261216-150711.bin ~ dumps/jitter-20261216-150819.bin": {
    "bias": 0.05817307078624523,
@@ -6877,7 +6883,7 @@
    "mi_bits": 0.5377418326568564
   }
  },
- "utc": "2026-12-24T07:27:41Z",
+ "utc": "2026-12-25T10:30:52Z",
  "validators": {
   "julia": {
    "agree": 536,

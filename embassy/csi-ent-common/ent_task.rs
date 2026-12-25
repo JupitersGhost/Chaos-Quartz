@@ -11,6 +11,10 @@
 //   BOOTRAW <src>             the first 1000 samples of <src> since this boot, as one CHRW
 //                             (the SP 800-90B restart test: Tessa resets the board 1000 times)
 //   ADC ON                    accepted for older hosts; analog sampling now follows the guard
+//   XTRA 0..4 | XTRA OFF | XTRA AUTO   (v7) host test only: while ENT ON, hold the extras at one
+//                             guard level (0 = most) or off, with the guard paused; AUTO hands
+//                             back to the guard, which starts a fresh check. Lets the host time
+//                             alternating off/on blocks itself instead of guessing the guard.
 // Sources (v6, 2026-12-24): rng, jitter, csi-bits, csi-time, adc, rf-wifi, timing, rf-bt, and
 // thermal (S3) or touch (original). All stir only at zero credit.
 
@@ -19,8 +23,8 @@ use core::fmt::Write as _;
 use core::sync::atomic::{AtomicBool, AtomicI8, AtomicU8, AtomicU16, AtomicU32, Ordering};
 
 use cq_ent::{
-    Adv, Buf, Conditioner, Guard, N_SRC, OFF, OnChange, SRC_NAMES, Src, chvs_meta_g, fold32, meta_add_stack, record,
-    rf_bt_byte, rf_wifi_byte,
+    Adv, Buf, Conditioner, Guard, N_SRC, NoiseProbe, OFF, OnChange, Probe, SRC_NAMES, Src, chvs_meta_g, fold32,
+    level_extras, meta_add_raw, meta_add_stack, record, rf_bt_byte, rf_wifi_byte, rf_wifi_changed,
 };
 use critical_section::Mutex as CsMutex;
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex as Raw;
@@ -52,6 +56,11 @@ pub static ANALOG: AtomicBool = AtomicBool::new(false);
 /// a raw dump of this source is running (src as u8, 0xff = none): its samples are taken even
 /// while entropy is off
 static DUMPING: AtomicU8 = AtomicU8::new(0xff);
+/// v7 XTRA override: 0xff = the guard decides, 0..=4 = hold that level, 5 = hold extras off
+static XTRA: AtomicU8 = AtomicU8::new(0xff);
+/// v7 diagnostics: BLE adverts heard (before the entropy filter), so "rf-bt not sampled" can
+/// be told apart from "no adverts in range"
+static BLE_SEEN: AtomicU32 = AtomicU32::new(0);
 
 /// The last command line received, echoed back by the main loop as "cq: cmd <line>" text
 /// (tessa-motion skips text), so the host can see every command arrive.
@@ -68,6 +77,12 @@ pub fn ent_command(line: &str) -> bool {
         (Some("ENT"), Some("ON"), None) => ENT_ON.store(true, Ordering::Relaxed),
         (Some("ENT"), Some("OFF"), None) => ENT_ON.store(false, Ordering::Relaxed),
         (Some("ADC"), Some("ON"), None) => {}
+        (Some("XTRA"), Some("AUTO"), None) => XTRA.store(0xff, Ordering::Relaxed),
+        (Some("XTRA"), Some("OFF"), None) => XTRA.store(5, Ordering::Relaxed),
+        (Some("XTRA"), Some(l), None) => match l.parse::<u8>() {
+            Ok(l) if l <= 4 => XTRA.store(l, Ordering::Relaxed),
+            _ => return false,
+        },
         (Some("RAW"), Some(s), Some(n)) => {
             if let (Some(src), Ok(n)) = (Src::from_name(s), n.parse::<u32>()) {
                 let n = n.clamp(1, 1_000_000);
@@ -124,6 +139,7 @@ pub fn tap_timing() {
 /// `link` is 0 for the P4, 1 for the router.
 pub fn csi_entropy(iq: &[u8], dt_us: u32, link: usize, rssi: i8, noise: i8) {
     static LAST_RSSI: [AtomicI8; 2] = [AtomicI8::new(0), AtomicI8::new(0)];
+    static LAST_NOISE: [AtomicI8; 2] = [AtomicI8::new(0), AtomicI8::new(0)];
     // low 2 bits of the I value of 4 usable subcarriers (k = 2, 7, 12, 17), packed into one byte
     let mut v = 0u8;
     for (j, k) in [2usize, 7, 12, 17].iter().enumerate() {
@@ -134,7 +150,8 @@ pub fn csi_entropy(iq: &[u8], dt_us: u32, link: usize, rssi: i8, noise: i8) {
     put(Src::CsiBits, v);
     put(Src::CsiTime, dt_us as u8);
     let last = LAST_RSSI[link & 1].swap(rssi, Ordering::Relaxed);
-    if wanted(Src::RfWifi) {
+    let last_noise = LAST_NOISE[link & 1].swap(noise, Ordering::Relaxed);
+    if wanted(Src::RfWifi) && rf_wifi_changed(rssi, last, noise, last_noise) {
         put(Src::RfWifi, rf_wifi_byte(rssi, noise, rssi.wrapping_sub(last)));
     }
     tap_timing();
@@ -142,6 +159,7 @@ pub fn csi_entropy(iq: &[u8], dt_us: u32, link: usize, rssi: i8, noise: i8) {
 
 /// Called by the BLE task for each advert (the address is already reduced to a salted tag).
 pub fn ble_adv(a: &Adv, delta: i8, dt_us: u32) {
+    BLE_SEEN.fetch_add(1, Ordering::Relaxed);
     if wanted(Src::RfBt) {
         put(Src::RfBt, rf_bt_byte(a, delta, dt_us));
     }
@@ -252,6 +270,9 @@ pub async fn run<B: Board>(b: &mut B, board: &'static str) {
     let mut jit = Jitter { running: 0 };
     let mut th = OnChange::new();
     let mut slow = 0u8;
+    let mut adc_probe = NoiseProbe::new();
+    let (mut th_reads, mut th_fed, mut tc_reads) = (0u32, 0u32, 0u32);
+    let mut was_xtra = false;
     let mut sink = Sink { dump: None, on: false, raw: [0; RAW_CHUNK], raw_n: 0 };
     // Movement first: at zero credit the entropy output needs no speed, so it is capped at about
     // one SHA3-512 block a second.
@@ -260,9 +281,14 @@ pub async fn run<B: Board>(b: &mut B, board: &'static str) {
         let now_ms = EInst::now().as_millis();
         let on = ENT_ON.load(Ordering::Relaxed);
         // radio guard: only while entropy is on; every extra is off otherwise
-        let ex = if on {
-            if !was_on {
+        let xt = XTRA.load(Ordering::Relaxed);
+        let ex = if on && xt != 0xff {
+            was_xtra = true; // guard paused while the host holds the level
+            if xt >= 5 { OFF } else { level_extras(xt) }
+        } else if on {
+            if !was_on || was_xtra {
                 guard.start(now_ms, b.p4_count());
+                was_xtra = false;
             }
             guard.step(now_ms, b.p4_count())
         } else {
@@ -307,7 +333,10 @@ pub async fn run<B: Board>(b: &mut B, board: &'static str) {
         if (on && ex.analog) || analog_dump {
             for _ in 0..2 {
                 if let Some(a) = b.adc12() {
-                    sink.feed(&mut cond, Src::Adc, a as u8);
+                    // nothing reaches the tests until the probe has seen real noise on the pin
+                    if adc_probe.feed(a) == Probe::Usable && adc_probe.n >= cq_ent::PROBE_N {
+                        sink.feed(&mut cond, Src::Adc, a as u8);
+                    }
                 }
             }
             // slow sources, every 10th round (~20 a second): the touch FSM measures about every
@@ -315,10 +344,15 @@ pub async fn run<B: Board>(b: &mut B, board: &'static str) {
             slow += 1;
             if slow >= 10 {
                 slow = 0;
-                if let Some(x) = b.thermal_raw().and_then(|v| th.take(v)) {
-                    sink.feed(&mut cond, Src::Thermal, x);
+                if let Some(v) = b.thermal_raw() {
+                    th_reads = th_reads.wrapping_add(1);
+                    if let Some(x) = th.take(v) {
+                        th_fed = th_fed.wrapping_add(1);
+                        sink.feed(&mut cond, Src::Thermal, x);
+                    }
                 }
                 if let Some(t) = b.touch_raw() {
+                    tc_reads = tc_reads.wrapping_add(1);
                     sink.feed(&mut cond, Src::Touch, t as u8);
                 }
             }
@@ -332,9 +366,18 @@ pub async fn run<B: Board>(b: &mut B, board: &'static str) {
         // 3. a conditioned block, at most about one a second
         if on && cond.ready() && EInst::now() >= next_block {
             let (block, counts) = cond.take();
-            let mut meta = [0u8; 640];
+            let mut meta = [0u8; 800];
             let ml = chvs_meta_g(&mut meta, board, &cond, &counts, Some(&guard));
             let ml = meta_add_stack(&mut meta, ml, crate::stack::lowest_free(), crate::stack::size());
+            // v7 diagnostics: firmware version, XTRA hold, the ADC probe, slow-source reads
+            let mut xb = [0u8; 160];
+            let mut w = Buf { b: &mut xb, n: 0 };
+            let ps = match adc_probe.state { Probe::Running => 0, Probe::Usable => 1, Probe::NoNoise => 2 };
+            let _ = write!(w, "\"fw\":7,\"x\":{{\"xtra\":{},\"adc\":[{},{},{},{},{}],\"th\":[{},{}],\"tc\":{},\"bt\":{}}}",
+                xt, adc_probe.n, if adc_probe.n > 0 { adc_probe.min } else { 0 }, adc_probe.max,
+                adc_probe.distinct(), ps, th_reads, th_fed, tc_reads, BLE_SEEN.load(Ordering::Relaxed));
+            let xl = w.n;
+            let ml = meta_add_raw(&mut meta, ml, &xb[..xl]);
             f.n = record(&mut f.b, b"CHVS", &meta[..ml], &block, b.now_ns());
             push(Frame { n: f.n, b: f.b });
             next_block = EInst::now() + EDur::from_millis(1000);

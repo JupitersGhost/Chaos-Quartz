@@ -94,6 +94,10 @@ var boardReq: Channel[BoardReq]       # to the P4 serial thread (USB cable, pref
 var boardReqLink: Channel[BoardReq]   # to the TCP thread (CWL1 link, encrypted fallback)
 var boardDone: Channel[BoardRes]
 var linkUp: Atomic[bool]              # a CWL1 session is live and can carry commands
+# keys lab (experimental lane): pool input to the CWL1 session keys
+var poolHealthy: Atomic[bool]         # set by writeStatus: some credited source is healthy now
+var poolSock: array[512, char]        # harvest.sock path, set once before the link thread starts
+const PoolOffFile = "pool-keys.off"   # off switch: if this file exists, no pool input (Linux alone)
 
 proc mediaChunk(asmT: var Table[uint32, BoardRes], next: var Table[uint32, int], id: uint32,
                 flags, seq: int, data: string) =
@@ -143,6 +147,10 @@ type LinkSt = object
   lastHsMs: float
   lastErr: string
   encrypted: bool                     # the current connection is a CWL1 session
+  poolOk, poolFb: int                 # keys lab: handshakes with / without pool input
+  poolLast: string                    # last result: "pool" or "fallback: <why>" or "off (pool-keys.off)"
+  poolMs: float
+  poolUtc: string
 
 proc tcpInfo(p: ChvsTcpParser, peer: string, conns, refused: int, lk: LinkSt, pq: ChvsTcpParser): string =
   $(%*{"tcp_frames": p.st.frames, "tcp_payload": p.st.payload, "tcp_bad_bytes": p.st.badBytes,
@@ -154,7 +162,12 @@ proc tcpInfo(p: ChvsTcpParser, peer: string, conns, refused: int, lk: LinkSt, pq
               "last_handshake_ms": round(lk.lastHsMs * 10) / 10, "last_error": lk.lastErr,
               "plaintext_refused": lk.plainRefused, "pq_while_unpaired": lk.unpairedPq,
               "auth_failed": lk.authFail, "replays": lk.replay,
-              "suite": "CWL1: X25519+ML-KEM-1024, ML-DSA-87, AES-256-GCM"}})
+              "suite": "CWL1: X25519+ML-KEM-1024, ML-DSA-87, AES-256-GCM",
+              "pool_input": {"handshakes_with_pool": lk.poolOk, "handshakes_without": lk.poolFb,
+                             "last": lk.poolLast, "last_utc": lk.poolUtc,
+                             "last_ms": round(lk.poolMs * 100) / 100,
+                             "bytes_per_handshake": 64, "off_switch": PoolOffFile,
+                             "note": "experimental lane: additional input to OpenSSL's DRBG reseed, zero credit"}}})
 
 type PollFd {.importc: "struct pollfd", header: "<poll.h>", pure, final.} = object
   fd: cint
@@ -293,6 +306,24 @@ proc p4TcpThread(idx: int) {.thread.} =
               continue
           var ms: cdouble
           var e = newString(160)
+          # keys lab: pool bytes into this thread's OpenSSL DRBGs, right before the handshake
+          if fileExists(PoolOffFile):
+            lk.poolLast = "off (" & PoolOffFile & ")"; lk.poolMs = 0
+            inc lk.poolFb
+          else:
+            var pm: CwltPoolMeta
+            var healthy = poolHealthy.load
+            var sockC = cast[cstring](poolSock[0].addr)
+            when defined(mediaTest):
+              # sandbox build only: a fake pool socket and health flag, so the pool path can be
+              # exercised without the live harvester's sources (never in the real build)
+              let fs = getEnv("CQ_POOL_SOCK")
+              if fs.len > 0: sockC = fs.cstring
+              if getEnv("CQ_POOL_HEALTHY") == "1": healthy = true
+            let pr = cwlt_pool_mix(sockC, cint(healthy), 250, pm.addr)
+            lk.poolLast = $cwlt_pool_reason(pr); lk.poolMs = float(pm.ms)
+            if pr == 0: inc lk.poolOk else: inc lk.poolFb
+          lk.poolUtc = now().utc.format("yyyy-MM-dd'T'HH:mm:ss'Z'")
           let rc = cwlt_handshake2(cint(c.getFd), cast[ptr uint8](boardPk[0].addr),
                                    cast[ptr uint8](key[0].addr), cast[ptr uint8](keyT[0].addr),
                                    ms.addr, e.cstring, 160)
@@ -616,6 +647,10 @@ proc writeStatus(path: string, lives: var seq[Live], t, started: float, blocks, 
   var rows = newJArray()
   for L in lives.mitems:
     while L.failTimes.len > 0 and t - L.failTimes[0] > FailSpan: L.failTimes.delete(0)
+  var anyOk = false
+  for L in lives:
+    if credit(L, t) > 0: anyOk = true     # a credited source with a full window that passes its health tests
+  poolHealthy.store(anyOk)
   for L in lives:
     var row = %*{"name": L.name, "role": L.role, "claim_h": L.claim, "bits_per_symbol": L.bits,
                  "samples": L.window.len, "seen": L.seen, "queued": L.qLen,
@@ -765,6 +800,9 @@ proc daemon(claimsPath, statusPath, sockPath: string) =
   threads.setLen(Sources.len)
   for i, s in Sources:
     if s.kind notin {kRdrand, kRdseed, kChvsTime, kChvsWifi}: createThread(threads[i], sourceThread, i)
+  block:
+    let sp = absolutePath(sockPath)
+    for i in 0 ..< min(sp.len, poolSock.len - 1): poolSock[i] = sp[i]
   var tcpThr: Thread[int]
   var tcpOn = false
   for i, s in Sources:

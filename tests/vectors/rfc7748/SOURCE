@@ -1,0 +1,2 @@
+RFC 7748 (Elliptic Curves for Security), text from https://www.rfc-editor.org/rfc/rfc7748.txt.
+Used for its X25519 test vectors (section 5.2) and the iterated test (1 and 1,000 rounds).

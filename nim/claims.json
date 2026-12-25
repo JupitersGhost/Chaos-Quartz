@@ -20,10 +20,10 @@
       "note": "onboard input at Capture 46, low 4 bits"
     },
     "cam": {
-      "h": 0.29,
+      "h": 0.28,
       "role": "credit",
       "from": "assess-1f 2026-12-16 (dim light, Y mean 17)",
-      "note": "webcam video dY; provisional, rescore in full light"
+      "note": "webcam video dY; provisional, rescore in full light; 2026-12-25 lowered from 0.29 to 0.28 by the maintainer (NIST measured min(H) 0.2896 on 1M samples, rounded down)"
     },
     "tpm": {
       "h": 6.63,
@@ -58,7 +58,7 @@
     "hdd": {
       "h": 6.63,
       "role": "stir",
-      "from": "assess-hdd 2026-12-16 bits 4-11 + ea_restart (min of H_r 7.72, H_c 6.64, H_I 7.17); retired 2026-12-23 (Rob): drive wear; the harvester no longer reads this disk",
+      "from": "assess-hdd 2026-12-16 bits 4-11 + ea_restart (min of H_r 7.72, H_c 6.64, H_I 7.17); retired 2026-12-23: drive wear; the harvester no longer reads this disk",
       "note": "WD5000 O_DIRECT 4 KiB seek latency bits 4-11, cache hits under 1 ms dropped"
     },
     "p4": {
@@ -66,7 +66,7 @@
       "role": "credit",
       "credit_fixed": 2.0,
       "share_max": 0.5,
-      "from": "Rob 2026-12-17: credit conservatively; h 6.0 is the health-test reference only",
+      "from": "2026-12-17: credited at a fixed 2.0 bits per byte (credit_fixed); h 6.0 is the health-test reference only, not the credit",
       "note": "conditioned P4 output over USB serial, plus Wi-Fi blocks that arrived over the paired CWL1 post-quantum link (X25519+ML-KEM-1024, ML-DSA-87, AES-256-GCM) once p4pair has run; board mic 7.11 + camera 6.64 restart-pass. Credited at a fixed 2.0 b/B, only blocks the board marked healthy and full entropy, never more than half of a block's credited bits. Plaintext Wi-Fi blocks are a separate stir-only row (p4-wifi), and are refused once paired"
     },
     "gpu-w5500": {

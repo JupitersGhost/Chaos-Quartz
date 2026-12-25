@@ -82,7 +82,7 @@ impl ent::Board for ChipBoard {
     fn analog_enable(&mut self) {
         if let Some((adc1, pin)) = self.adc_parts.take() {
             let mut cfg = AdcConfig::new();
-            let pin = cfg.enable_pin(pin, Attenuation::_11dB);
+            let pin = cfg.enable_pin(pin, Attenuation::_0dB) /* v7: 0 dB, an idle pin near 0 V reads in the 11 dB dead zone */;
             self.adc = Some((Adc::new(adc1, cfg), pin));
         }
         if !self.tsens_up {

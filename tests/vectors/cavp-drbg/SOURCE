@@ -1,0 +1,8 @@
+NIST CAVP SP 800-90A DRBG test vectors (CTR_DRBG.rsp only), from the CAVP DRBG zips published
+by NIST's Cryptographic Algorithm Validation Program (drbgvectors_no_reseed.zip,
+drbgvectors_pr_false.zip, drbgvectors_pr_true.zip; SHA-256 of each zip in SOURCE-zips.sha256).
+Extracted unchanged. SHA256SUMS is checked before every run; a mismatch stops the run.
+
+HMAC_DRBG.rsp (no_reseed, pr_false) comes from the same zips, for tests/drbg.c (added 2026-12-25).
+The three zips come inside https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/drbg/drbgtestvectors.zip
+(SHA-256 5f7e5658ebd5b4e6785a7b12fa32333511d2acc2f2d9c5ae1ffa16b699377769).

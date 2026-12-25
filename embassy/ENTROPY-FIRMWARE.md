@@ -27,13 +27,15 @@ been assessed with NIST's `ea_non_iid` and restart tests. They can only add to t
 
 ## Versions
 
-- **v5 (running on both boards):** five sources: hardware RNG, clock jitter, CSI low bits,
-  CSI timing, ADC1 noise.
-- **v6 (this source): built and host-tested, not yet flashed.** Ten sources. It adds Wi-Fi
-  RSSI/noise changes (`rf-wifi`), cycle-count timing at the CSI and BLE callbacks (`timing`),
-  passive BLE advert timing and RSSI (`rf-bt`), the S3's temperature sensor (`thermal`, change
-  only) and the original ESP32's touch pad (`touch`). Both images link and boot to `main` in
-  QEMU, where they stop at the same point as v5 (a QEMU limit, not a firmware one).
+- **v5:** five sources: hardware RNG, clock jitter, CSI low bits, CSI timing, ADC1 noise.
+- **v6:** ten sources. It adds Wi-Fi RSSI/noise changes (`rf-wifi`), cycle-count timing at the
+  CSI and BLE callbacks (`timing`), passive BLE advert timing and RSSI (`rf-bt`), the S3's
+  temperature sensor (`thermal`, change only) and the original ESP32's touch pad (`touch`).
+- **v7 (this source, running on both boards):** v6 plus a hold for the host's off/on restart
+  test, an ADC noise probe, `rf-wifi` only on change, and slow-source and BLE diagnostics in
+  each block's metadata. Every source is at zero credit on the host.
+- Not contributing yet on v7: the S3's temperature reading stalls, and the original ESP32's
+  ADC, touch and BLE sources add no samples. Fixes are drafted for v8 (not flashed).
 
 ## Rules the firmware keeps
 
@@ -60,8 +62,10 @@ a provisional H for its cutoffs, never for credit.
 
 ## Open items
 
-- Flash v6 (a script with a before/after link-rate check and automatic restore to v5 exists in
-  the private workspace) and run a longer soak for reboots, heap and stack.
-- Assess every source per board (1,000,000 samples plus 1000 restarts), and check the CSI rows
-  of the two boards against each other: both hear the same transmitters.
+- Finish the SP 800-90B assessment of every source per board (1,000,000 samples plus 1000
+  restarts). Done so far, 1,000,000 samples each, min(H) per sample: original ESP32 hardware
+  RNG 7.32 and clock jitter 1.65; ESP32-S3 hardware RNG 7.33, ADC 1.50 and clock jitter 1.91.
+  CSI bits are being collected. No restart tests yet, so no credit.
+- Check the CSI rows of the two boards against each other: both hear the same transmitters.
+- v8: the stalled and silent sources above, and a soak for reboots, heap and stack.
 - esp-hal 1.3 and esp-radio 1.0.0-rc.0 are out; the move is planned, not done.

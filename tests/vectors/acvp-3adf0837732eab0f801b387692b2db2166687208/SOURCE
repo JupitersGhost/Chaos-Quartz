@@ -1,0 +1,5 @@
+source: https://github.com/usnistgov/ACVP-Server
+commit: 3adf0837732eab0f801b387692b2db2166687208
+path: gen-val/json-files/<set>/internalProjection.json
+fetched: 2026-12-25T06:51:55Z
+licence: NIST-developed software notice, see README-ACVP-Server.md (not subject to copyright in the US)

@@ -43,7 +43,7 @@ const RealSources = [
   Source(name: "tpm", kind: kFile, device: "/dev/hwrng", note: "TPM RNG via kernel hwrng"),
   Source(name: "jitter", kind: kJitter,
          note: "CPU timing jitter: bits 1-8 of the TSC delta around a 64-step data-dependent walk of a 16 MiB buffer"),
-  # The old "hdd" source (kDisk: random O_DIRECT seeks on BACKUP-DISK every 12 s) is retired, Rob's
+  # The old "hdd" source (kDisk: random O_DIRECT seeks on BACKUP-DISK every 12 s) is retired, the maintainer's
   # call 2026-12-23: it kept the drive's heads busy all day for very little credit. In its place,
   # a passive reader that never touches the drive: tessa-diskwatch times activity something else
   # causes, from /sys/block/<dev>/stat. Experimental lane: stir only, zero credit, until assessed.
@@ -82,6 +82,12 @@ const RealSources = [
          note: "experimental: original ESP32 CSI sensor, on-board SHA3-512 blocks (RNG + CSI bits + CSI timing); stir only"),
   Source(name: "esp32-s3", kind: kFile, device: "~/Documents/tessa-bot/tessa-motion/esp32-s3.fifo",
          note: "experimental: ESP32-S3 CSI sensor, on-board SHA3-512 blocks (RNG + CSI bits + CSI timing); stir only"),
+  # Movement (tessa-motion, 2026-12-24): for every CSI packet on all 4 links, the low byte of
+  # Tessa's arrival time minus the board's own timestamp (drift tracked, so the boards' packet
+  # timing cancels), plus each link's 2 s motion feature and movement event times. Observable by
+  # anyone nearby, so never secret; experimental lane, stir only, zero credit.
+  Source(name: "movement", kind: kFile, device: "~/Documents/tessa-bot/tessa-motion/movement.fifo",
+         note: "experimental: movement sensing, Tessa-side USB delay of CSI packets (Tessa clock minus board clock, 4 links) + motion features + event times; observable, never secret; stir only"),
 ]
 
 when defined(capTest):
@@ -548,6 +554,15 @@ const
 # CWL1 post-quantum link, Tessa side (OpenSSL): see cwlink_tessa.c
 {.compile: "cwlink_tessa.c".}
 {.passL: "-lcrypto".}
+# EXPERIMENTAL LANE (keys lab, zero credit): Tessa's pool as additional input to the OpenSSL
+# DRBGs right before each CWL1 handshake. cwlink_tessa.c itself is unchanged.
+{.compile: "cwlt_pool.c".}
+type CwltPoolMeta {.importc: "cwlt_pool_meta", header: "cwlt_pool.h".} = object
+  result: cint
+  bytes_used: cint
+  ms: cdouble
+proc cwlt_pool_mix(sock: cstring, healthy: cint, timeoutMs: cint, meta: ptr CwltPoolMeta): cint {.importc, header: "cwlt_pool.h".}
+proc cwlt_pool_reason(r: cint): cstring {.importc, header: "cwlt_pool.h".}
 proc cwlt_identity(dir: cstring, pk: ptr uint8, err: cstring, errlen: csize_t): cint {.importc.}
 proc cwlt_fpr(pk: ptr uint8, outp: ptr uint8) {.importc.}
 proc cwlt_handshake(fd: cint, boardPk: ptr uint8, k: ptr uint8, ms: ptr cdouble, err: cstring,

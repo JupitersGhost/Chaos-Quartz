@@ -17,7 +17,12 @@
 # Reseed every 64 MiB (32 bytes each): 1 TiB of output uses about 0.5 MiB of Tessa's output.
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-O=$HOME/.local/opt/rngtests/usr
+O=${RNGTESTS:-$HOME/.local/opt/rngtests/usr}
+PRACTRAND=${PRACTRAND:-$HOME/src/practrand/RNG_test}
+DIEHARDER=${DIEHARDER:-dieharder}
+TU01=${TU01:-$here/tu01}
+DRBG=${DRBG:-$here/drbg}
+CAVP=${CAVP:-$(cd "$(dirname "$0")" && pwd)/vectors/cavp-drbg}   # from tests/fetch-vectors.sh
 export LD_LIBRARY_PATH=$O/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
 RESEED=$(( 64 << 20 ))
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
@@ -29,9 +34,9 @@ row() {
   python3 -I -c 'import json,sys; n,s,d,secs=sys.argv[1:5]
 print(json.dumps({"suite":n,"state":s,"detail":d,"seconds":round(float(secs),1)}))' "$@" >> "$rows"
 }
-source <(sed -n '/^tu01_state() {/,/^}/p' "$here/run-all.sh")
-"$here/drbg" --kat "$HOME/src/cavp-drbg/no_reseed/HMAC_DRBG.rsp" > "$out/cavp.txt" &&
-"$here/drbg" --kat "$HOME/src/cavp-drbg/pr_false/HMAC_DRBG.rsp" >> "$out/cavp.txt" || {
+. "$here/verdicts.sh"
+"$DRBG" --kat "$CAVP/no_reseed/HMAC_DRBG.rsp" > "$out/cavp.txt" &&
+"$DRBG" --kat "$CAVP/pr_false/HMAC_DRBG.rsp" >> "$out/cavp.txt" || {
   echo "drbg failed its NIST vectors: not running anything"; cat "$out/cavp.txt"; exit 1; }
 row "HMAC_DRBG vs NIST CAVP" pass "$(paste -sd' ' "$out/cavp.txt")" 0
 
@@ -40,18 +45,20 @@ for s in "${suites[@]}"; do
   t=$SECONDS
   case $s in
     crush|big)
-      "$here/drbg" -r $RESEED | run "$here/tu01" "$s" - > "$out/testu01-$s.txt" 2>&1
+      "$DRBG" -r $RESEED | run "$TU01" "$s" - > "$out/testu01-$s.txt" 2>&1; rc=${PIPESTATUS[1]}
       name=$([ $s = crush ] && echo Crush || echo BigCrush)
-      row "TestU01 $name (DRBG)" "$(tu01_state "$out/testu01-$s.txt")" "$(grep -m1 -o 'TU01-USED.*' "$out/testu01-$s.txt")" $((SECONDS-t)) ;;
+      row "TestU01 $name (DRBG)" "$(tu01_state "$out/testu01-$s.txt" $rc)" "$(grep -m1 -o 'TU01-USED.*' "$out/testu01-$s.txt")" $((SECONDS-t)) ;;
     dieharder)
-      "$here/drbg" -r $RESEED | run dieharder -a -g 200 > "$out/dieharder.txt" 2>&1
+      "$DRBG" -r $RESEED | run "$DIEHARDER" -a -g 200 > "$out/dieharder.txt" 2>&1; rc=${PIPESTATUS[1]}
       f=$(grep -c FAILED "$out/dieharder.txt"); w=$(grep -c WEAK "$out/dieharder.txt"); p=$(grep -c PASSED "$out/dieharder.txt")
-      row "Dieharder -a (DRBG)" "$([ "$f" -eq 0 ] && echo pass || echo fail)" "$p passed, $w weak, $f failed" $((SECONDS-t)) ;;
+      st=$(dh_state "$out/dieharder.txt" $rc)
+      row "Dieharder -a (DRBG)" "$st" "$([ $st = error ] && echo "did not finish (exit $rc)" || echo "$p passed, $w weak, $f failed")" $((SECONDS-t)) ;;
     practrand)
-      "$here/drbg" -r $RESEED | run "$HOME/src/practrand/RNG_test" stdin8 -tlmax 1TB -multithreaded > "$out/practrand.txt" 2>&1
-      st=pass; grep -q FAIL "$out/practrand.txt" && st=fail
-      [ $st = pass ] && grep -q suspicious "$out/practrand.txt" && st=look
-      row "PractRand (DRBG)" "$st" "to $(grep -oE 'length= [^(]+' "$out/practrand.txt" | tail -1 | cut -c9-)" $((SECONDS-t)) ;;
+      # PractRand stops when stdin closes; with -tlmax 1TB the run is complete only at 2^40 bytes.
+      # The drbg exits from SIGPIPE when PractRand is done, so only PractRand's status counts.
+      "$DRBG" -r $RESEED | run "$PRACTRAND" stdin8 -tlmax ${PR_TLMAX:-1TB} -multithreaded > "$out/practrand.txt" 2>&1; rc=${PIPESTATUS[1]}
+      st=$(pr_state "$out/practrand.txt" ${PR_LOG2:-40} $rc)
+      row "PractRand (DRBG)" "$st" "$([ $st = error ] && echo "did not reach 2^${PR_LOG2:-40} bytes (exit $rc)" || echo "to $(grep -oE 'length= [^(]+' "$out/practrand.txt" | tail -1 | cut -c9-)")" $((SECONDS-t)) ;;
   esac
 done
 

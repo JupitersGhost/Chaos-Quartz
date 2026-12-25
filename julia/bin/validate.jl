@@ -13,36 +13,11 @@
 # It never feeds the pool and never changes a claim.
 
 using ArgParse, JSON, SHA, Dates, Printf, Statistics
+include(joinpath(@__DIR__, "rattle_state.jl"))
 include(joinpath(@__DIR__, "..", "src", "Estimators.jl")); using .Estimators
 include(joinpath(@__DIR__, "..", "src", "Screens.jl")); using .Screens
 
-const KEYS = Dict(
-    "Most Common Value Estimate" => "mcv", "Collision Test Estimate" => "collision",
-    "Markov Test Estimate" => "markov", "Compression Test Estimate" => "compression",
-    "T-Tuple Test Estimate" => "t_tuple", "LRS Test Estimate" => "lrs",
-    "Multi Most Common in Window (MultiMCW) Prediction Test Estimate" => "multi_mcw",
-    "Lag Prediction Test Estimate" => "lag",
-    "Multi Markov Model with Counting (MultiMMC) Prediction Test Estimate" => "multi_mmc",
-    "LZ78Y Prediction Test Estimate" => "lz78y")
-
-"Parse an ea_non_iid output: estimator values, H values, sha, bits."
-function parse_ea(txt::AbstractString)
-    r = Dict{String,Float64}()
-    sha = match(r"SHA-256 hash ([0-9a-f]{64})", txt)
-    bits = match(r"distinct (\d+)-bit-wide", txt)
-    for m in eachmatch(r"^\s*(.+?) Estimate( \(bit string\))? = ([0-9.]+) /"m, txt)
-        name = m.captures[1] * " Estimate"
-        haskey(KEYS, name) || continue
-        r[KEYS[name]*(m.captures[2] === nothing ? "" : "_bits")] = parse(Float64, m.captures[3])
-    end
-    for (k, pat) in (("H_original", r"H_original: ([0-9.]+)"), ("H_bitstring", r"H_bitstring: ([0-9.]+)"),
-                     ("H", r"min\(H_original, \d+ X H_bitstring\): ([0-9.]+)"))
-        m = match(pat, txt); m === nothing || (r[k] = parse(Float64, m.captures[1]))
-    end
-    w = match(r"min\(H_original, (\d+) X", txt)
-    (vals = r, sha = sha === nothing ? nothing : sha.captures[1],
-     bits = bits !== nothing ? parse(Int, bits.captures[1]) : (w === nothing ? nothing : parse(Int, w.captures[1])))
-end
+include(joinpath(@__DIR__, "..", "src", "NistOut.jl")); using .NistOut
 
 function agree(j, n; tol = 1e-5)
     # ea_non_iid prints 6 decimals; anything within rounding is agreement
@@ -55,6 +30,7 @@ function main()
     @add_arg_table! s begin
         "--harvest"; default = joinpath(homedir(), "Documents/tessa-bot/tessa-harvest")
         "--out"; default = joinpath(@__DIR__, "..", "results")
+        "--rattle"; default = joinpath(@__DIR__, "..", "..", "rattle"); help = "folder with proof.json and replay.json"
         "--max-files"; arg_type = Int; default = 1000
         "--no-plots"; action = :store_true
         "--fresh"; action = :store_true; help = "ignore the per-file cache and recompute everything"
@@ -143,6 +119,7 @@ function main()
         syms[rel] = S.lit
         push!(results, Dict(
             "file" => rel, "source" => src, "bits" => job.bits, "samples" => length(data), "k" => S.k,
+            "below_90b_minimum" => length(data) < 1_000_000,   # lab dumps: compare only, never a claim
             "julia" => r, "nist_from" => job.nist_from, "compare" => cmp,
             "worst" => isempty(cmp) ? "julia only" : any(v["verdict"] == "differ" for v in values(cmp)) ? "differ" :
                        any(v["verdict"] == "close" for v in values(cmp)) ? "close" : "agree",
@@ -180,7 +157,7 @@ function main()
             "nist_cpp" => Dict("state" => "reference", "runs" => count(r -> r["nist_from"] !== nothing, results)),
             "julia" => Dict("state" => n_differ == 0 ? (n_close == 0 ? "agree" : "close") : "differ",
                             "agree" => n_agree, "close" => n_close, "differ" => n_differ, "files" => length(results)),
-            "rattle" => Dict("state" => "pending", "note" => "proven RCT/APT replay: compiler bootstrap first")),
+            "rattle" => rattle_state(a["rattle"])),
         "files" => results, "claims" => claimcmp, "nim_live" => nimlive, "shared_structure" => mi,
         "note" => "Read-only. Screens use the first 100k symbols and 200 shuffles: screening, not the 90B IID claim.")
     open(joinpath(out, "summary.json"), "w") do io

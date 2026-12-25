@@ -68,9 +68,9 @@ matter, and its signature is the smaller one (29.8 kB). Verification is under 1 
 The CWL1 link, its keys and its pairing stay as they are. Nothing here needs a new NIST
 assessment of any source: signatures protect records about the pool, not the entropy itself.
 
-## Suggested order, for Rob to decide
+## Suggested order, for the maintainer to decide
 
 1. Dual-signed manifests for the public snapshot (a `scripts/sign-release.sh` and
-   `scripts/verify-release.sh`; the keys made by Rob, offline).
+   `scripts/verify-release.sh`; the keys made by the maintainer, offline).
 2. The same for the firmware images in the flash scripts (verify before flashing).
 3. A hash-chained, dual-signed daily record of the assessment results and health counts.

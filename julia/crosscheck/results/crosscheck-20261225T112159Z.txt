@@ -1,0 +1,83 @@
+crosscheck 20261225T112159Z  tolerance 1.0e-5  samples 1000000  ea ~/.local/bin/ea_non_iid
+
+biased-bytes (8-bit, seed 0x5eed0001)
+  mcv                nist 1.722303  julia 1.722303  diff 2.36e-07  agree
+  t_tuple            nist 1.626141  julia 1.626141  diff 2.90e-07  agree
+  lrs                nist 3.167333  julia 3.167333  diff 1.13e-07  agree
+  multi_mcw          nist 1.722317  julia 1.722317  diff 2.68e-07  agree
+  lag                nist 3.413985  julia 3.413985  diff 4.94e-07  agree
+  multi_mmc          nist 1.724766  julia 1.724766  diff 3.04e-07  agree
+  lz78y              nist 1.724726  julia 1.724726  diff 4.14e-07  agree
+  mcv_bits           nist 0.621530  julia 0.621530  diff 2.65e-07  agree
+  collision_bits     nist 0.357254  julia 0.357254  diff 2.01e-07  agree
+  markov_bits        nist 0.474837  julia 0.474837  diff 3.81e-07  agree
+  compression_bits   nist 0.321640  julia 0.321640  diff 2.81e-07  agree
+  t_tuple_bits       nist 0.208919  julia 0.208919  diff 2.43e-07  agree
+  lrs_bits           nist 0.416316  julia 0.416316  diff 2.53e-07  agree
+  multi_mcw_bits     nist 0.273053  julia 0.273053  diff 1.99e-07  agree
+  lag_bits           nist 0.275982  julia 0.275982  diff 1.73e-07  agree
+  multi_mmc_bits     nist 0.273053  julia 0.273053  diff 3.16e-07  agree
+  lz78y_bits         nist 0.273053  julia 0.273053  diff 2.86e-07  agree
+  H_original         nist 1.626141  julia 1.626141  diff 2.90e-07  agree
+  H_bitstring        nist 0.208919  julia 0.208919  diff 2.43e-07  agree
+  H                  nist 1.626141  julia 1.626141  diff 2.90e-07  agree
+
+markov-walk-4bit (4-bit, seed 0x5eed0002)
+  mcv                nist 3.959039  julia 3.959039  diff 2.09e-08  agree
+  t_tuple            nist 1.168641  julia 1.168641  diff 4.20e-07  agree
+  lrs                nist 1.517471  julia 1.517471  diff 2.94e-07  agree
+  multi_mcw          nist 1.360868  julia 1.360868  diff 2.27e-07  agree
+  lag                nist 0.996990  julia 0.996990  diff 4.03e-07  agree
+  multi_mmc          nist 0.997129  julia 0.997129  diff 2.53e-07  agree
+  lz78y              nist 0.997102  julia 0.997102  diff 1.20e-07  agree
+  mcv_bits           nist 0.994538  julia 0.994538  diff 3.81e-07  agree
+  collision_bits     nist 0.582533  julia 0.582533  diff 4.19e-07  agree
+  markov_bits        nist 0.996944  julia 0.996944  diff 3.95e-07  agree
+  compression_bits   nist 0.198058  julia 0.198058  diff 3.09e-07  agree
+  t_tuple_bits       nist 0.288818  julia 0.288818  diff 2.75e-07  agree
+  lrs_bits           nist 0.405319  julia 0.405319  diff 1.12e-07  agree
+  multi_mcw_bits     nist 0.361571  julia 0.361571  diff 3.40e-07  agree
+  lag_bits           nist 0.300665  julia 0.300665  diff 4.40e-07  agree
+  multi_mmc_bits     nist 0.213101  julia 0.213101  diff 2.27e-07  agree
+  lz78y_bits         nist 0.332769  julia 0.332769  diff 4.82e-07  agree
+  H_original         nist 0.996990  julia 0.996990  diff 4.03e-07  agree
+  H_bitstring        nist 0.198058  julia 0.198058  diff 3.09e-07  agree
+  H                  nist 0.792231  julia 0.792231  diff 2.36e-07  agree
+
+sticky-bit (1-bit, seed 0x5eed0003)
+  mcv                nist 0.993810  julia 0.993810  diff 4.02e-08  agree
+  collision          nist 0.076861  julia 0.076861  diff 2.01e-07  agree
+  markov             nist 0.157913  julia 0.157913  diff 2.39e-07  agree
+  compression        nist 0.104800  julia 0.104800  diff 5.49e-08  agree
+  t_tuple            nist 0.142441  julia 0.142441  diff 4.62e-07  agree
+  lrs                nist 0.281144  julia 0.281144  diff 1.76e-07  agree
+  multi_mcw          nist 0.213572  julia 0.213572  diff 8.83e-08  agree
+  lag                nist 0.150341  julia 0.150341  diff 4.33e-07  agree
+  multi_mmc          nist 0.150342  julia 0.150342  diff 3.21e-07  agree
+  lz78y              nist 0.150345  julia 0.150345  diff 3.01e-07  agree
+  H_original         nist 0.076861  julia 0.076861  diff 2.01e-07  agree
+  H                  nist 0.076861  julia 0.076861  diff 2.01e-07  agree
+
+noisy-period-97 (8-bit, seed 0x5eed0004)
+  mcv                nist 5.120582  julia 5.120582  diff 2.43e-07  agree
+  t_tuple            nist 0.262660  julia 0.262660  diff 2.92e-07  agree
+  lrs                nist 0.389076  julia 0.389076  diff 2.62e-07  agree
+  multi_mcw          nist 5.195950  julia 5.195950  diff 1.88e-07  agree
+  lag                nist 0.301585  julia 0.301585  diff 1.46e-07  agree
+  multi_mmc          nist 0.266680  julia 0.266680  diff 1.56e-07  agree
+  lz78y              nist 0.506913  julia 0.506913  diff 3.36e-07  agree
+  mcv_bits           nist 0.981722  julia 0.981722  diff 8.68e-08  agree
+  collision_bits     nist 0.859644  julia 0.859644  diff 3.58e-08  agree
+  markov_bits        nist 0.964405  julia 0.964405  diff 2.46e-07  agree
+  compression_bits   nist 1.000000  julia 1.000000  diff 0.00e+00  agree
+  t_tuple_bits       nist 0.039429  julia 0.039429  diff 2.67e-07  agree
+  lrs_bits           nist 0.053472  julia 0.053472  diff 1.69e-07  agree
+  multi_mcw_bits     nist 0.987306  julia 0.987306  diff 3.17e-07  agree
+  lag_bits           nist 0.899850  julia 0.899850  diff 1.72e-07  agree
+  multi_mmc_bits     nist 0.076408  julia 0.076408  diff 4.57e-07  agree
+  lz78y_bits         nist 0.979311  julia 0.979311  diff 2.47e-07  agree
+  H_original         nist 0.262660  julia 0.262660  diff 2.92e-07  agree
+  H_bitstring        nist 0.039429  julia 0.039429  diff 2.67e-07  agree
+  H                  nist 0.262660  julia 0.262660  diff 2.92e-07  agree
+
+ALL AGREE (every estimator present, |diff| <= 1.0e-5)

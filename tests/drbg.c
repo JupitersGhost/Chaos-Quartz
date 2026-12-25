@@ -142,7 +142,7 @@ static int kat(const char *path)
     FILE *f = fopen(path, "r");
     if (!f) { perror(path); return 2; }
     char line[4096];
-    int in512 = 0, plain = 0, tests = 0, fails = 0;
+    int in512 = 0, plain = 0, tests = 0, fails = 0, reseeded = 0;
     uint8_t ent[256], nonce[256], pers[256], want[1024], rent[256];
     size_t el = 0, nl = 0, pl = 0, rl = 0;
     while (fgets(line, sizeof line, f)) {
@@ -167,7 +167,7 @@ static int kat(const char *path)
             drbg_t s;
             uint8_t got[1024];
             instantiate(&s, ent, el, nonce, nl, pers, pl);
-            if (rl) reseed(&s, rent, rl);   /* pr_false files: reseed once before generating */
+            if (rl) reseed(&s, rent, rl), reseeded++;   /* pr_false files: reseed once before generating */
             generate(&s, got, wl);      /* CAVP: generate twice, compare the second */
             generate(&s, got, wl);
             tests++;
@@ -175,7 +175,10 @@ static int kat(const char *path)
         }
     }
     fclose(f);
-    printf("HMAC_DRBG SHA-512 CAVP (no additional input): %d vectors, %d failed\n", tests, fails);
+    const char *tail = path + strlen(path);   /* last two path parts only: no home folder in reports */
+    for (int k = 0; tail > path && k < 2; ) if (*--tail == '/' && ++k == 2) tail++;
+    printf("HMAC_DRBG SHA-512 CAVP %s (no additional input, %d with a reseed): %d vectors, %d failed\n",
+           tail, reseeded, tests, fails);
     return fails || !tests;
 }
 
